@@ -180,3 +180,7 @@ Source-of-truth assets are in `docs/brand_assets/`. The logo SVG is embedded in 
 - **Email**: info@saiki.id
 - **Phone**: 087788980088
 - **Address**: Everywhere close to everyone who wants to move now.
+
+## Client portfolio demos
+
+See [Portfolio setup](docs/PORTFOLIO_SETUP.md) for the database migration, admin upload and public demo links.

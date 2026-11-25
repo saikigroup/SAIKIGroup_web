@@ -10,6 +10,8 @@ export function middleware(request: NextRequest) {
     pathname.startsWith('/api') ||
     pathname.startsWith('/admin') ||
     pathname.startsWith('/verify') ||
+    pathname === '/portfolio' ||
+    pathname.startsWith('/portfolio/') ||
     pathname.startsWith('/images') ||
     pathname.startsWith('/icons') ||
     pathname.includes('.') // static files
