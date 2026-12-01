@@ -135,7 +135,6 @@
 .jobseek.enhanced .scene.active .scene-copy{animation:js-reveal .5s var(--ease) both}
 .jobseek.enhanced .scene.active .scene-word{animation:js-wordin .7s var(--ease) both}
 .jobseek.enhanced .journey-sticky{height:calc(100svh - var(--nav));min-height:570px}
-.jobseek.enhanced .journey.pinned .journey-sticky{position:sticky;top:var(--nav)}
 @keyframes js-reveal{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes js-wordin{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
 .jobseek .lab{background:#fff}
@@ -542,7 +541,6 @@
 .jobseek.library-motion .ticker>div{transform:none!important}
 }
 .jobseek.library-motion .journey-sticky{height:calc(100svh - var(--nav));min-height:570px}
-.jobseek.library-motion .journey.pinned .journey-sticky{position:sticky;top:var(--nav)}
 @media(max-width:900px){
 .jobseek.library-motion .journey-sticky{height:auto;min-height:0}
 .jobseek.library-motion .stage{min-height:540px}

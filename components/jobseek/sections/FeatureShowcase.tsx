@@ -4,7 +4,7 @@ import { copy } from '../copy';
 
 export function FeatureShowcase({locale}: { locale: Locale }) {
   return (
-<section aria-label={"Product features"} className={"journey"} id={"discovery"}>
+<section aria-label={locale === "id" ? "Eksplorasi fitur produk" : "Product features"} className={"journey"} id={"discovery"} data-feature-navigation="manual">
 <div className={"journey-sticky"}>
 <div className={"journey-top"}>
 <div className={"chapter"}>

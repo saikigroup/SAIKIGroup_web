@@ -25,9 +25,9 @@ export function initializeAdvanced(root, native) {
   function destroy(){if(destroyed)return;destroyed=true;abort.abort();observer?.disconnect();feature?.destroy(true,true);persona?.destroy(true,true);context?.revert();split?.revert();mark(false);native.setAdapter(null);}
   try {
     mark(true);
-    feature = new Swiper(stage,{modules:[A11y,EffectCreative,Parallax],initialSlide:native.active,effect:'creative',speed:650,autoHeight:true,allowTouchMove:true,grabCursor:true,watchSlidesProgress:true,creativeEffect:{prev:{translate:['-26%',0,-300],rotate:[0,15,-4],scale:.87,opacity:.2},next:{translate:['100%',0,-90],rotate:[0,-9,3],scale:.96,opacity:.8}},on:{slideChange(s){if(!updating)native.sync(s.activeIndex);}}});
+    feature = new Swiper(stage,{modules:[A11y,EffectCreative,Parallax],initialSlide:native.active,effect:'creative',speed:650,autoHeight:true,allowTouchMove:false,simulateTouch:false,grabCursor:false,watchSlidesProgress:true,creativeEffect:{prev:{translate:['-26%',0,-300],rotate:[0,15,-4],scale:.87,opacity:.2},next:{translate:['100%',0,-90],rotate:[0,-9,3],scale:.96,opacity:.8}},on:{slideChange(s){if(!updating)native.sync(s.activeIndex);}}});
     persona = new Swiper(people,{modules:[A11y,EffectCoverflow,Parallax],initialSlide:native.personaIndex,effect:'coverflow',centeredSlides:true,slidesPerView:1.15,spaceBetween:14,grabCursor:true,speed:550,coverflowEffect:{rotate:0,stretch:0,depth:170,modifier:1.2,scale:.87,slideShadows:false},breakpoints:{761:{slidesPerView:2.35,spaceBetween:24}},on:{slideChange(s){native.syncPersona(s.activeIndex);}}});
-    native.setAdapter({go(i,fromScroll){updating=true;feature.slideTo(i,fromScroll?350:650);updating=false;},persona(i){persona.slideTo(i);}});
+    native.setAdapter({go(i){updating=true;feature.slideTo(i,650);updating=false;},persona(i){persona.slideTo(i);}});
     // Use native browser scrolling on all devices; ScrollTrigger observes it directly.
     context = gsap.context(()=>{
       gsap.timeline({defaults:{ease:'power3.out'}}).fromTo('.hero-title .hline',{y:30,opacity:.3},{y:0,opacity:1,duration:.85,stagger:.12}).fromTo('.hero-art img',{scale:.93,opacity:.5},{scale:1,opacity:1,duration:1.05},.12);

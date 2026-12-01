@@ -7,11 +7,10 @@ export function initializeNative(root, locale) {
   const listen = (el, event, fn, options = {}) => el?.addEventListener(event, fn, { ...options, signal: abort.signal });
   const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
   const scenes = $$('.scene'), films = $$('.film'), nodes = $$('.orbit-node'), tabs = $$('[role=tab]');
-  const stage = $('#stage'), prev = $('#prev'), next = $('#next'), journey = $('.journey'), sticky = $('.journey-sticky');
-  let active = 0, chosen = 0, personaIndex = 0, adapter = null, frame = 0, range = 0, pinned = false;
+  const stage = $('#stage'), prev = $('#prev'), next = $('#next'), journey = $('.journey');
+  let active = 0, chosen = 0, personaIndex = 0, adapter = null;
   let tickerObserver, personaObserver;
   const motion = () => reduced.matches ? 'auto' : 'smooth';
-  const header = () => parseFloat(getComputedStyle(root).getPropertyValue('--nav')) || 64;
   function sync(i) {
     active = clamp(i, 0, scenes.length - 1);
     scenes.forEach((scene, j) => { scene.classList.toggle('active', j === active); scene.setAttribute('aria-hidden', String(j !== active)); scene.inert = j !== active; if (j === active) { const img = scene.querySelector('img'); if(img) img.loading = 'eager'; } });
@@ -23,23 +22,19 @@ export function initializeNative(root, locale) {
     const f = films[active], strip = f.parentElement;
     strip.scrollTo({left: Math.max(0, f.offsetLeft - strip.offsetLeft - strip.clientWidth / 2 + f.clientWidth / 2), behavior: motion()});
   }
-  function activate(i, fromScroll = false) {
+  function activate(i) {
     i = clamp(i, 0, scenes.length - 1);
-    if (adapter) adapter.go(i, fromScroll);
+    if (adapter) adapter.go(i);
     sync(i);
   }
   function go(i) {
     i = clamp(i, 0, scenes.length - 1);
     activate(i);
-    if (pinned) window.scrollTo({ top: journey.getBoundingClientRect().top + window.scrollY - header() + range * i / (scenes.length - 1), behavior: 'instant' });
   }
   films.forEach((film, i) => listen(film, 'click', () => go(i)));
   listen(prev, 'click', () => go(active - 1)); listen(next, 'click', () => go(active + 1));
   stage.tabIndex = 0; stage.setAttribute('aria-label', locale === 'id' ? 'Galeri fitur' : 'Feature gallery');
   listen(stage, 'keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); go(active + (e.key === 'ArrowRight' ? 1 : -1)); }});
-  let touchX = 0, touchY = 0;
-  listen(stage, 'touchstart', e => { touchX = e.changedTouches[0].clientX; touchY = e.changedTouches[0].clientY; }, { passive: true });
-  listen(stage, 'touchend', e => { if (adapter) return; const x = e.changedTouches[0].clientX - touchX, y = e.changedTouches[0].clientY - touchY; if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(y) * 1.4) go(active + (x < 0 ? 1 : -1)); }, { passive: true });
   function choose(i) {
     chosen = i; nodes.forEach((node, j) => node.setAttribute('aria-pressed', String(i === j)));
     $('.orbit-count').textContent = String(i + 1).padStart(2, '0');
@@ -55,7 +50,7 @@ export function initializeNative(root, locale) {
     const dot = document.createElementNS('http://www.w3.org/2000/svg','circle'); dot.setAttribute('r','4'); dot.setAttribute('cx','520'); dot.setAttribute('cy','65'); dot.setAttribute('class','dial-dot'); dial.append(dot);
   }
   nodes.forEach((node, i) => { listen(node,'click',() => choose(i)); listen(node,'keydown',e => { if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)) return; e.preventDefault(); const j = (i + (['ArrowLeft','ArrowUp'].includes(e.key) ? nodes.length - 1 : 1)) % nodes.length; choose(j); nodes[j].focus(); }); });
-  listen($('.orbit-link'), 'click', e => { e.preventDefault(); go(chosen); if (!pinned) journey.scrollIntoView({behavior: motion(), block:'start'}); });
+  listen($('.orbit-link'), 'click', e => { e.preventDefault(); go(chosen); journey.scrollIntoView({behavior: motion(), block:'start'}); });
   function demo(i, focus = false) { tabs.forEach((b,j) => { b.setAttribute('aria-selected', String(i===j)); b.tabIndex = i===j ? 0 : -1; $(`#${b.getAttribute('aria-controls')}`).hidden = i !== j; }); const tab=tabs[i], strip=tab.parentElement; if(strip.scrollWidth>strip.clientWidth+2) strip.scrollTo({left:Math.max(0,tab.offsetLeft-strip.offsetLeft-strip.clientWidth/2+tab.clientWidth/2),behavior:motion()}); if(focus) tab.focus({preventScroll:true}); }
   tabs.forEach((tab,i) => { listen(tab,'click',()=>demo(i)); listen(tab,'keydown',e=>{let j=i;if(['ArrowRight','ArrowDown'].includes(e.key))j=(i+1)%tabs.length;else if(['ArrowLeft','ArrowUp'].includes(e.key))j=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=tabs.length-1;else return;e.preventDefault();demo(j,true);}); });
   initializePractice(root, locale, listen);
@@ -112,13 +107,9 @@ export function initializeNative(root, locale) {
     listen(reduced,'change',()=>{updatePause();scheduleReel();}); listen(document,'visibilitychange',scheduleReel);
     if('IntersectionObserver' in window){tickerObserver=new IntersectionObserver(entries=>{reelVisible=entries[0].isIntersecting;scheduleReel();});tickerObserver.observe(reel);}else scheduleReel();
   }
-  function layout() { pinned = innerWidth > 1024 && innerHeight >= 830 && !reduced.matches && sticky.offsetHeight <= innerHeight-header()+2; journey.classList.toggle('pinned',pinned); range=pinned?Math.round(innerHeight*.55*(scenes.length-1)):0; journey.style.height=pinned?`${sticky.offsetHeight+range}px`:''; schedule(); }
-  function onFrame() { frame=0; if(pinned){const progress=clamp((header()-journey.getBoundingClientRect().top)/Math.max(range,1),0,1); const i=Math.round(progress*(scenes.length-1)); if(i!==active)activate(i,true);} }
-  function schedule(){if(!frame)frame=requestAnimationFrame(onFrame);}
-  root.classList.add('enhanced'); sync(0); choose(0); demo(0); layout();
-  listen(window,'scroll',schedule,{passive:true});listen(window,'resize',layout,{passive:true});listen(reduced,'change',layout);
+  root.classList.add('enhanced'); sync(0); choose(0); demo(0);
   if('IntersectionObserver' in window){personaObserver=new IntersectionObserver(entries=>{if(adapter)return;entries.forEach(e=>{if(e.intersectionRatio>.75&&people.scrollWidth>people.clientWidth+2){personaIndex=persons.indexOf(e.target);pagination.textContent=`${personaIndex+1} / ${persons.length}`;}});},{root:people,threshold:.75});persons.forEach(p=>personaObserver.observe(p));}
-  return { get active(){return active;}, get personaIndex(){return personaIndex;}, sync, syncPersona(i){personaIndex=i;pagination.textContent=`${i+1} / ${persons.length}`;}, setAdapter(a){adapter=a;layout();}, layout, destroy(){abort.abort();if(frame)cancelAnimationFrame(frame);tickerObserver?.disconnect();personaObserver?.disconnect();root.classList.remove('enhanced','library-motion');journey.classList.remove('pinned');journey.style.height='';scenes.forEach(s=>{s.classList.remove('active');s.removeAttribute('aria-hidden');s.inert=false;});$('.dial-progress')?.remove();$('.dial-dot')?.remove();stopReel();if(reel){delete reel.dataset.ready;reelCards.forEach(c=>{delete c.dataset.slot;delete c.dataset.jump;c.removeAttribute('aria-hidden');});reelBack.hidden=true;reelControls.hidden=true;}controls.hidden=true; } };
+  return { get active(){return active;}, get personaIndex(){return personaIndex;}, sync, syncPersona(i){personaIndex=i;pagination.textContent=`${i+1} / ${persons.length}`;}, setAdapter(a){adapter=a;}, destroy(){abort.abort();tickerObserver?.disconnect();personaObserver?.disconnect();root.classList.remove('enhanced','library-motion');scenes.forEach(s=>{s.classList.remove('active');s.removeAttribute('aria-hidden');s.inert=false;});$('.dial-progress')?.remove();$('.dial-dot')?.remove();stopReel();if(reel){delete reel.dataset.ready;reelCards.forEach(c=>{delete c.dataset.slot;delete c.dataset.jump;c.removeAttribute('aria-hidden');});reelBack.hidden=true;reelControls.hidden=true;}controls.hidden=true; } };
 }
 
 // Public practice lab: deterministic, local-only text analysis. No network or storage.
