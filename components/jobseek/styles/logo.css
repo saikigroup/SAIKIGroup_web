@@ -1,0 +1,14 @@
+.jobseek .official-brand{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;flex:0 0 auto;gap:2px;line-height:1;text-decoration:none;width:clamp(164px,16vw,226px);max-width:100%;}
+.jobseek .official-brand .brand-logo{display:block;width:100%;height:auto;max-height:50px;object-fit:contain;}
+.jobseek .nav .official-brand{width:clamp(160px,16vw,212px)}
+.jobseek footer .official-brand{width:210px;align-self:center}
+@media(max-width:760px){
+.jobseek .nav .official-brand{width:clamp(142px,43vw,180px)}
+.jobseek .official-brand .brand-logo{max-height:42px}
+.jobseek footer .official-brand{width:min(195px,100%)}
+.jobseek footer{flex-wrap:wrap;gap:16px;}
+.jobseek footer>a,.jobseek footer>span{min-width:0;overflow-wrap:anywhere;}
+}
+@media(max-width:360px){
+.jobseek .nav .official-brand{width:136px;}
+}

@@ -66,24 +66,24 @@ export interface SaikiwebInquiry {
   saikiweb_inquiry_id?: number;
   saikiweb_name: string;
   saikiweb_email: string;
-  saikiweb_phone?: string;
-  saikiweb_company?: string;
+  saikiweb_phone?: string | null;
+  saikiweb_company?: string | null;
   saikiweb_category: string;
   saikiweb_message: string;
-  saikiweb_budget?: string;
+  saikiweb_budget?: string | null;
   saikiweb_locale: string;
-  saikiweb_utm_source?: string;
-  saikiweb_utm_medium?: string;
-  saikiweb_utm_campaign?: string;
-  saikiweb_utm_content?: string;
-  saikiweb_utm_term?: string;
-  saikiweb_gclid?: string;
-  saikiweb_fbclid?: string;
-  saikiweb_referrer?: string;
-  saikiweb_landing_page?: string;
-  saikiweb_current_page?: string;
-  saikiweb_visitor_id?: string;
-  saikiweb_created_at?: string;
+  saikiweb_utm_source?: string | null;
+  saikiweb_utm_medium?: string | null;
+  saikiweb_utm_campaign?: string | null;
+  saikiweb_utm_content?: string | null;
+  saikiweb_utm_term?: string | null;
+  saikiweb_gclid?: string | null;
+  saikiweb_fbclid?: string | null;
+  saikiweb_referrer?: string | null;
+  saikiweb_landing_page?: string | null;
+  saikiweb_current_page?: string | null;
+  saikiweb_visitor_id?: string | null;
+  saikiweb_created_at?: string | null;
 }
 
 // Type for the saikiweb_social_posts table

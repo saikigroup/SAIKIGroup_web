@@ -33,6 +33,7 @@ export const routeMap: Record<string, Record<Locale, string>> = {
   insights: { id: 'insights', en: 'insights' },
   projects: { id: 'proyek', en: 'projects' },
   contact: { id: 'kontak', en: 'contact' },
+  jobseek: { id: 'jobseek-studio', en: 'jobseek-studio' },
   privacy: { id: 'privacy-policy', en: 'privacy-policy' },
   terms: { id: 'terms', en: 'terms' },
 };

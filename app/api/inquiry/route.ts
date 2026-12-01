@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getSupabase, TABLES, type SaikiwebInquiry } from '@/lib/supabase';
 import { sendVisitorConfirmation, sendAdminNotification } from '@/lib/email';
+import { isInquiryCategory } from '@/lib/inquiry-categories';
 import { normalizePhoneToWA } from '@/lib/phone';
 
 export async function POST(request: NextRequest) {
@@ -8,16 +9,28 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
 
     // Input validation
-    if (!body.name?.trim() || typeof body.name !== 'string') {
+    if (typeof body?.name !== 'string' || !body.name.trim()) {
       return NextResponse.json({ success: false, error: 'Name is required' }, { status: 400 });
     }
-    if (!body.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email)) {
+    if (typeof body.email !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email)) {
       return NextResponse.json({ success: false, error: 'Valid email is required' }, { status: 400 });
     }
-    if (!body.message?.trim() || typeof body.message !== 'string') {
+    if (typeof body.message !== 'string' || body.message.trim().length < 10) {
       return NextResponse.json({ success: false, error: 'Message is required' }, { status: 400 });
     }
 
+    if (!isInquiryCategory(body.category)) {
+      return NextResponse.json({ success: false, error: 'Invalid category' }, { status: 400 });
+    }
+    if (body.locale !== undefined && body.locale !== 'id' && body.locale !== 'en') {
+      return NextResponse.json({ success: false, error: 'Invalid locale' }, { status: 400 });
+    }
+    // Reject malformed optional fields without changing the existing inquiry schema.
+    for (const field of ['phone', 'company', 'budget', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid', 'referrer', 'landing_page', 'current_page', 'visitor_id']) {
+      if (body[field] != null && typeof body[field] !== 'string') {
+        return NextResponse.json({ success: false, error: 'Invalid inquiry field' }, { status: 400 });
+      }
+    }
     const inquiry: SaikiwebInquiry = {
       saikiweb_name: body.name,
       saikiweb_email: body.email,
@@ -42,9 +55,8 @@ export async function POST(request: NextRequest) {
 
     const supabase = getSupabase();
     if (!supabase) {
-      console.warn('Supabase not configured. Inquiry logged but not stored.');
-      console.log('Inquiry data:', JSON.stringify(inquiry));
-      return NextResponse.json({ success: true, data: null });
+      console.warn('Supabase not configured. Inquiry not stored.');
+      return NextResponse.json({ success: false, error: 'Inquiry service unavailable' }, { status: 503 });
     }
 
     const { error } = await supabase
@@ -54,12 +66,12 @@ export async function POST(request: NextRequest) {
     if (error) {
       console.error('Supabase insert error:', error);
       return NextResponse.json(
-        { success: false, error: 'Failed to submit inquiry', detail: error.message, code: error.code },
+        { success: false, error: 'Failed to submit inquiry' },
         { status: 500 }
       );
     }
 
-    // Send email notifications (non-blocking - don't fail the API response)
+    // Wait for notification attempts; failures do not invalidate a stored inquiry.
     const emailData = {
       name: body.name,
       email: body.email,
@@ -71,7 +83,7 @@ export async function POST(request: NextRequest) {
       locale: body.locale || 'id',
     };
 
-    Promise.allSettled([
+    await Promise.allSettled([
       sendVisitorConfirmation(emailData),
       sendAdminNotification(emailData),
     ]).then((results) => {

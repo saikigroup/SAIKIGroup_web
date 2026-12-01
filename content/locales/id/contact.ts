@@ -1,3 +1,5 @@
+import { productCategories } from '@/lib/inquiry-categories';
+
 export const contact = {
   hero: {
     eyebrow: 'Hubungi Kami',
@@ -24,6 +26,7 @@ export const contact = {
       { value: 'technology', label: 'Butuh bantuan soal software & sistem' },
       { value: 'partnership', label: 'Tertarik kerja sama / kolaborasi' },
       { value: 'career', label: 'Mau gabung tim SAIKI' },
+      ...productCategories,
     ],
     message: 'Ceritakan Situasi kamu',
     messagePlaceholder: 'Misalnya: Saya lagi bingung mau pivot karier ke bidang tech, tapi nggak tahu harus mulai dari mana...',
@@ -70,6 +73,7 @@ export const contact = {
     decline: 'Tidak, Terima Kasih',
     thanks: 'Terima kasih sudah berlangganan!',
   },
+  submissionError: 'Pesan belum terkirim. Silakan coba lagi.',
   validation: {
     required: 'Wajib diisi',
     invalidEmail: 'Format email tidak valid',

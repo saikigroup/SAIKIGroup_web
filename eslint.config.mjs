@@ -12,7 +12,14 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored minified PDF.js worker, not authored application code.
+    "public/pdf.worker.min.mjs",
   ]),
+  {
+    // These standalone Node.js test harnesses intentionally use CommonJS.
+    files: ["tests/jobseek-fixture.cjs", "tests/jobseek-release.cjs", "tests/portfolio-routes.cjs"],
+    rules: { "@typescript-eslint/no-require-imports": "off" },
+  },
 ]);
 
 export default eslintConfig;

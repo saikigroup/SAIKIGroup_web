@@ -1,3 +1,4 @@
+import { productCategories } from '@/lib/inquiry-categories';
 import nodemailer from 'nodemailer';
 import type Mail from 'nodemailer/lib/mailer';
 import { normalizePhoneToWA } from '@/lib/phone';
@@ -28,7 +29,12 @@ const categoryLabels: Record<string, string> = {
   technology: 'Software & Sistem',
   partnership: 'Partnership / Kolaborasi',
   career: 'Gabung Tim SAIKI',
+  ...Object.fromEntries(productCategories.map(p => [p.value, p.label])),
 };
+
+function escapeInquiryHtml(value: string): string {
+  return value.replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character] || character));
+}
 
 export async function sendVisitorConfirmation(data: {
   name: string;
@@ -55,10 +61,10 @@ export async function sendVisitorConfirmation(data: {
           <h1 style="color: #ffffff; margin: 0; font-size: 24px; font-weight: 700;">SAIKI Group</h1>
         </div>
         <div style="padding: 32px;">
-          <h2 style="color: #1a1a2e; margin-top: 0;">Hi ${data.name},</h2>
+          <h2 style="color: #1a1a2e; margin-top: 0;">Hi ${escapeInquiryHtml(data.name)},</h2>
           <p style="color: #555; line-height: 1.7;">
             Thank you for reaching out to SAIKI Group! We've received your inquiry
-            under the <strong>${categoryLabels[data.category] || data.category}</strong> category.
+            under the <strong>${escapeInquiryHtml(categoryLabels[data.category] || data.category)}</strong> category.
           </p>
           <p style="color: #555; line-height: 1.7;">
             Our team will review your message and get back to you within <strong>1-2 business days</strong>.
@@ -92,10 +98,10 @@ export async function sendVisitorConfirmation(data: {
           <h1 style="color: #ffffff; margin: 0; font-size: 24px; font-weight: 700;">SAIKI Group</h1>
         </div>
         <div style="padding: 32px;">
-          <h2 style="color: #1a1a2e; margin-top: 0;">Halo ${data.name},</h2>
+          <h2 style="color: #1a1a2e; margin-top: 0;">Halo ${escapeInquiryHtml(data.name)},</h2>
           <p style="color: #555; line-height: 1.7;">
             Terima kasih sudah menghubungi SAIKI Group! Inquiry Anda pada kategori
-            <strong>${categoryLabels[data.category] || data.category}</strong> sudah kami terima.
+            <strong>${escapeInquiryHtml(categoryLabels[data.category] || data.category)}</strong> sudah kami terima.
           </p>
           <p style="color: #555; line-height: 1.7;">
             Tim kami akan membaca pesan Anda dan merespons dalam <strong>1-2 hari kerja</strong>.
@@ -148,7 +154,7 @@ export async function sendAdminNotification(data: {
     return;
   }
 
-  const subject = `[SAIKI Inquiry] ${categoryLabels[data.category] || data.category} - ${data.name}`;
+  const subject = `[SAIKI Inquiry] ${categoryLabels[data.category] || data.category} - ${data.name.replace(/[\r\n]/g, " ")}`;
 
   const html = `
     <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 600px; margin: 0 auto; background: #ffffff;">
@@ -160,19 +166,19 @@ export async function sendAdminNotification(data: {
         <table style="width: 100%; border-collapse: collapse;">
           <tr>
             <td style="padding: 10px 0; color: #94a3b8; font-size: 13px; width: 120px; vertical-align: top;">Name</td>
-            <td style="padding: 10px 0; color: #1a1a2e; font-weight: 600;">${data.name}</td>
+            <td style="padding: 10px 0; color: #1a1a2e; font-weight: 600;">${escapeInquiryHtml(data.name)}</td>
           </tr>
           <tr>
             <td style="padding: 10px 0; color: #94a3b8; font-size: 13px; vertical-align: top;">Email</td>
             <td style="padding: 10px 0; color: #1a1a2e;">
-              <a href="mailto:${data.email}" style="color: #0d9488;">${data.email}</a>
+              <a href="mailto:${escapeInquiryHtml(data.email)}" style="color: #0d9488;">${escapeInquiryHtml(data.email)}</a>
             </td>
           </tr>
           ${data.phone ? `
           <tr>
             <td style="padding: 10px 0; color: #94a3b8; font-size: 13px; vertical-align: top;">Phone</td>
             <td style="padding: 10px 0; color: #1a1a2e;">
-              ${data.phone}
+              ${escapeInquiryHtml(data.phone || "")}
               ${normalizePhoneToWA(data.phone) ? ` &nbsp;<a href="https://wa.me/${normalizePhoneToWA(data.phone)}" style="color: #0d9488; font-size: 12px;">[WhatsApp]</a>` : ''}
             </td>
           </tr>
@@ -180,21 +186,21 @@ export async function sendAdminNotification(data: {
           ${data.company ? `
           <tr>
             <td style="padding: 10px 0; color: #94a3b8; font-size: 13px; vertical-align: top;">Company</td>
-            <td style="padding: 10px 0; color: #1a1a2e;">${data.company}</td>
+            <td style="padding: 10px 0; color: #1a1a2e;">${escapeInquiryHtml(data.company || "")}</td>
           </tr>
           ` : ''}
           <tr>
             <td style="padding: 10px 0; color: #94a3b8; font-size: 13px; vertical-align: top;">Category</td>
             <td style="padding: 10px 0; color: #1a1a2e;">
               <span style="background: #f0fdfa; color: #0d9488; padding: 4px 10px; border-radius: 12px; font-size: 13px; font-weight: 600;">
-                ${categoryLabels[data.category] || data.category}
+                ${escapeInquiryHtml(categoryLabels[data.category] || data.category)}
               </span>
             </td>
           </tr>
           ${data.budget ? `
           <tr>
             <td style="padding: 10px 0; color: #94a3b8; font-size: 13px; vertical-align: top;">Budget</td>
-            <td style="padding: 10px 0; color: #1a1a2e;">${data.budget}</td>
+            <td style="padding: 10px 0; color: #1a1a2e;">${escapeInquiryHtml(data.budget || "")}</td>
           </tr>
           ` : ''}
           <tr>
@@ -205,11 +211,11 @@ export async function sendAdminNotification(data: {
 
         <div style="margin-top: 16px; padding: 16px; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0;">
           <p style="margin: 0 0 8px; color: #94a3b8; font-size: 13px;">Message</p>
-          <p style="margin: 0; color: #1a1a2e; line-height: 1.7; white-space: pre-wrap;">${data.message}</p>
+          <p style="margin: 0; color: #1a1a2e; line-height: 1.7; white-space: pre-wrap;">${escapeInquiryHtml(data.message)}</p>
         </div>
 
         <div style="margin-top: 24px; text-align: center;">
-          <a href="mailto:${data.email}" style="display: inline-block; background: #0d9488; color: #fff; padding: 10px 24px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px;">
+          <a href="mailto:${escapeInquiryHtml(data.email)}" style="display: inline-block; background: #0d9488; color: #fff; padding: 10px 24px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px;">
             Reply via Email
           </a>
           ${data.phone && normalizePhoneToWA(data.phone) ? `

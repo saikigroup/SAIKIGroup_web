@@ -86,8 +86,8 @@ export const home = {
   },
   products: {
     eyebrow: 'Produk Kami',
-    headline: 'Solusi yang Sudah\nBisa Kamu Gunakan.',
-    body: 'Kami tidak hanya bicara soal solusi, kami membangunnya. Ini adalah produk digital yang sudah live dan siap membantu kamu hari ini.',
+    headline: 'Produk Digital\nSAIKI.',
+    body: 'Jelajahi produk digital SAIKI untuk email marketing, pengelolaan usaha, persiapan karier, dan operasional logistik.',
     items: [
       {
         name: 'BlastMail',
@@ -104,6 +104,26 @@ export const home = {
         logo: '/images/products/apick-logo.svg',
         accent: '#2e7795',
         linkText: 'Kunjungi apick',
+      },
+      {
+        name: 'JobSeek Studio',
+        description: 'Persiapkan langkah karier berikutnya dengan lebih terarah. Analisis CV dan lowongan pekerjaan, eksplorasi kemungkinan pertanyaan interview, berlatih bersama AI, dan sempurnakan jawaban berdasarkan pengalamanmu.',
+        url: '/id/jobseek-studio',
+        logo: '/images/jobseek/brand/wordmark-dark.svg',
+        illustration: '/images/jobseek/illustrations/hero.webp',
+        accent: '#0263F4',
+        linkText: 'Jelajahi JobSeek Studio',
+        status: 'Informasi akses',
+      },
+      {
+        name: 'CargoGrid',
+        description: 'Sistem ERP end-to-end yang dirancang khusus untuk industri logistik, mencakup Lead Management, CRM, Sales & Quotation, Procurement & Vendor Management, Operations Management, TMS, WMS, Shipment Tracking, Customer Portal, Billing, Accounting, dan Financial Reporting dalam satu ekosistem terintegrasi.',
+        url: 'https://www.cargogrid.net/',
+        logo: '/images/products/cargogrid_vertical.svg',
+        logoLayout: 'vertical' as const,
+        accent: '#007B90',
+        linkText: 'Pelajari lebih lanjut',
+        status: 'ERP Logistik Terintegrasi',
       },
     ],
   },

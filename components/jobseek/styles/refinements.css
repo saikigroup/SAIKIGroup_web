@@ -1,0 +1,30 @@
+.jobseek .scene-copy{max-width:min(100%,480px);overflow:hidden}
+.jobseek .scene-copy h2{overflow-wrap:anywhere;word-break:normal;hyphens:auto;max-width:11ch;font-size:clamp(28px,3.6vw,58px);line-height:.96}
+.jobseek .scene-copy p,.jobseek .feature-list li,.jobseek .scene-copy small{overflow-wrap:anywhere}
+.jobseek .scene-copy p{max-width:44ch}
+.jobseek .scene-copy small{line-height:1.45}
+@media(min-width:1000px){
+.jobseek .scene.composition-poster .scene-copy{max-width:390px;width:min(100%,390px);padding:24px 24px 22px;background:linear-gradient(165deg,rgba(22,58,149,.96),rgba(5,20,89,.96));box-shadow:0 24px 48px rgba(2,16,76,.30);border-radius:30px;border:1px solid rgba(179,215,255,.16)}
+.jobseek .scene.composition-poster .scene-copy h2{font-size:clamp(28px,3.4vw,50px);max-width:8.8ch}
+.jobseek .scene.composition-split .scene-copy{max-width:460px;width:min(100%,460px);align-self:center;margin:4% 0 0 2%;padding:26px 28px;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(231,246,255,.93)) !important;border:1px solid rgba(178,215,245,.9)!important;box-shadow:0 22px 50px rgba(6,33,100,.18), inset 0 1px 0 rgba(255,255,255,.85)!important;backdrop-filter:blur(14px)!important;border-radius:28px}
+.jobseek .scene.composition-split .scene-copy h2{color:#041a63!important;max-width:7.7ch;font-size:clamp(30px,3.6vw,54px)}
+.jobseek .scene.composition-split .scene-copy p,.jobseek .scene.composition-split .feature-list,.jobseek .scene.composition-split .scene-copy small{color:#12325f!important}
+.jobseek .scene.composition-split .tick{background:#0263f412;color:#0263f4;box-shadow:inset 0 1px 1px rgba(255,255,255,.8),0 6px 12px rgba(3,28,90,.12)}
+.jobseek .scene.composition-archive .scene-copy{max-width:405px;width:min(100%,405px);padding:24px 24px 22px;background:linear-gradient(152deg,rgba(18,52,135,.96),rgba(6,22,87,.96));border-radius:28px;box-shadow:0 24px 48px rgba(3,14,63,.28);border:1px solid rgba(174,215,255,.16)}
+.jobseek .scene.composition-archive .scene-copy h2{font-size:clamp(29px,3.5vw,52px);max-width:8ch}
+.jobseek .scene.composition-dialogue .scene-copy,.jobseek .scene.composition-transform .scene-copy{width:calc(100% - 48px);max-width:1080px;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:16px 30px;padding:22px 26px;border-radius:28px;background:linear-gradient(150deg,rgba(9,30,98,.95),rgba(6,18,76,.93));border:1px solid rgba(170,212,255,.18);box-shadow:0 24px 48px rgba(4,16,70,.25)}
+.jobseek .scene.composition-dialogue .scene-copy h2,.jobseek .scene.composition-transform .scene-copy h2{font-size:clamp(28px,3vw,40px);max-width:10ch;margin:0 0 2px}
+.jobseek .scene.composition-dialogue .scene-copy p,.jobseek .scene.composition-transform .scene-copy p{font-size:.92rem;color:#dce8ff;max-width:36ch}
+.jobseek .scene.composition-dialogue .feature-list,.jobseek .scene.composition-transform .feature-list{font-size:.88rem;color:#fff}
+.jobseek .scene.composition-dialogue .scene-copy small,.jobseek .scene.composition-transform .scene-copy small{color:#bfd2ff}
+}
+@media(max-width:999px){
+.jobseek .scene-copy{width:min(100%,100%)!important;max-width:none!important;margin:0!important;padding:18px 18px 16px!important;border-radius:24px!important}
+.jobseek .scene-copy h2{font-size:clamp(26px,8vw,44px)!important;max-width:9ch}
+.jobseek .scene-copy p{font-size:.95rem!important}
+.jobseek .scene.composition-split .scene-copy,.jobseek .scene.composition-poster .scene-copy,.jobseek .scene.composition-archive .scene-copy,.jobseek .scene.composition-dialogue .scene-copy,.jobseek .scene.composition-transform .scene-copy{background:linear-gradient(155deg,rgba(10,28,96,.94),rgba(4,18,79,.92))!important;color:white!important;border:1px solid rgba(182,218,255,.2)!important;box-shadow:0 18px 38px rgba(3,17,72,.24)!important;backdrop-filter:blur(12px)!important}
+.jobseek .scene.composition-split .scene-copy h2,.jobseek .scene.composition-poster .scene-copy h2,.jobseek .scene.composition-archive .scene-copy h2,.jobseek .scene.composition-dialogue .scene-copy h2,.jobseek .scene.composition-transform .scene-copy h2{color:white!important}
+.jobseek .scene.composition-split .scene-copy p,.jobseek .scene.composition-poster .scene-copy p,.jobseek .scene.composition-archive .scene-copy p,.jobseek .scene.composition-dialogue .scene-copy p,.jobseek .scene.composition-transform .scene-copy p,.jobseek .scene.composition-split .feature-list,.jobseek .scene.composition-poster .feature-list,.jobseek .scene.composition-archive .feature-list,.jobseek .scene.composition-dialogue .feature-list,.jobseek .scene.composition-transform .feature-list,.jobseek .scene.composition-split .scene-copy small,.jobseek .scene.composition-poster .scene-copy small,.jobseek .scene.composition-archive .scene-copy small,.jobseek .scene.composition-dialogue .scene-copy small,.jobseek .scene.composition-transform .scene-copy small{color:#e6f0ff!important}
+.jobseek .scene.composition-dialogue .scene-copy,.jobseek .scene.composition-transform .scene-copy{display:block!important}
+.jobseek .scene.composition-dialogue .feature-list,.jobseek .scene.composition-transform .feature-list{margin-top:16px!important}
+}

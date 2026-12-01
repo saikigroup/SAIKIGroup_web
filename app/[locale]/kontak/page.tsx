@@ -1,4 +1,5 @@
 import { type Locale } from '@/lib/i18n';
+import { getPreselectedCategory } from '@/lib/inquiry-categories';
 import { getContact } from '@/lib/content';
 import { generatePageMetadata } from '@/lib/metadata';
 import { FadeIn } from '@/components/motion';
@@ -12,10 +13,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return generatePageMetadata('contact', locale as Locale);
 }
 
-export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function ContactPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ product?: string | string[] }> }) {
   const { locale: l } = await params;
   const locale = l as Locale;
   const t = getContact(locale);
+  const category = getPreselectedCategory((await searchParams).product);
 
   return (
     <>
@@ -49,7 +51,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
             {/* Form */}
             <div className="lg:col-span-7">
               <FadeIn>
-                <ContactForm locale={locale} />
+                <ContactForm key={`${locale}:${category}`} locale={locale} preselectedCategory={category} />
               </FadeIn>
             </div>
 

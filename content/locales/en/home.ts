@@ -86,8 +86,8 @@ export const home = {
   },
   products: {
     eyebrow: 'Our Products',
-    headline: 'Solutions You Can\nUse Right Now.',
-    body: 'We don\'t just talk about solutions, we build them. These are live digital products ready to help you today.',
+    headline: 'Explore Our\nDigital Products.',
+    body: 'Explore SAIKI digital products for email marketing, business management, career preparation, and logistics operations.',
     items: [
       {
         name: 'BlastMail',
@@ -104,6 +104,26 @@ export const home = {
         logo: '/images/products/apick-logo.svg',
         accent: '#2e7795',
         linkText: 'Visit apick',
+      },
+      {
+        name: 'JobSeek Studio',
+        description: 'Prepare for your next career move with AI-powered CV and job analysis, role-specific interview questions, interview practice, and personalized answer refinement built around your own experience.',
+        url: '/en/jobseek-studio',
+        logo: '/images/jobseek/brand/wordmark-dark.svg',
+        illustration: '/images/jobseek/illustrations/hero.webp',
+        accent: '#0263F4',
+        linkText: 'Explore JobSeek Studio',
+        status: 'Request access',
+      },
+      {
+        name: 'CargoGrid',
+        description: 'An end-to-end ERP system purpose-built for the logistics industry, integrating Lead Management, CRM, Sales & Quotation, Procurement & Vendor Management, Operations Management, TMS, WMS, Shipment Tracking, Customer Portal, Billing, Accounting, and Financial Reporting within a unified ecosystem.',
+        url: 'https://www.cargogrid.net/',
+        logo: '/images/products/cargogrid_vertical.svg',
+        logoLayout: 'vertical' as const,
+        accent: '#007B90',
+        linkText: 'Learn more',
+        status: 'Integrated Logistics ERP System',
       },
     ],
   },

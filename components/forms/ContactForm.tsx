@@ -1,11 +1,12 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useState, useRef, useEffect, type FormEvent } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Send, Check, AlertCircle, Mail, Sparkles } from 'lucide-react';
+import { Send, Check, Mail, Sparkles } from 'lucide-react';
 import { getContact } from '@/lib/content';
 import { type Locale } from '@/lib/i18n';
 import { getAttributionForForm } from '@/lib/attribution';
+import { isInquiryCategory, getJobSeekCTAContext } from '@/lib/inquiry-categories';
 import { analytics } from '@/lib/analytics';
 
 interface ContactFormProps {
@@ -15,6 +16,9 @@ interface ContactFormProps {
 
 export function ContactForm({ locale, preselectedCategory }: ContactFormProps) {
   const t = getContact(locale);
+  const submitting = useRef(false);
+  const newsletterTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (newsletterTimer.current) clearTimeout(newsletterTimer.current); }, []);
   const [formState, setFormState] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [formStarted, setFormStarted] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -41,6 +45,13 @@ export function ContactForm({ locale, preselectedCategory }: ContactFormProps) {
       analytics.formStart('contact');
     }
     setFormData((prev) => ({ ...prev, [field]: value }));
+    // Keep the selection in the URL for localized navigation, without submitting or resetting other fields.
+    if (field === 'category') {
+      const url = new URL(window.location.href);
+      if (isInquiryCategory(value)) url.searchParams.set('product', value);
+      else url.searchParams.delete('product');
+      window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
+    }
     if (errors[field]) {
       setErrors((prev) => {
         const next = { ...prev };
@@ -56,7 +67,7 @@ export function ContactForm({ locale, preselectedCategory }: ContactFormProps) {
     if (!formData.email.trim()) newErrors.email = t.validation.required;
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email))
       newErrors.email = t.validation.invalidEmail;
-    if (!formData.category) newErrors.category = t.validation.required;
+    if (!isInquiryCategory(formData.category)) newErrors.category = t.validation.required;
     if (!formData.message.trim()) newErrors.message = t.validation.required;
     else if (formData.message.trim().length < 10)
       newErrors.message = t.validation.minLength.replace('{min}', '10');
@@ -68,31 +79,35 @@ export function ContactForm({ locale, preselectedCategory }: ContactFormProps) {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!validate()) return;
+    if (submitting.current || !validate()) return;
+    submitting.current = true;
 
     setFormState('sending');
 
-    const attribution = getAttributionForForm();
-    const payload = { ...formData, ...attribution, locale };
-
     try {
+      const attribution = getAttributionForForm();
+      const url = new URL(window.location.href);
+      const context = getJobSeekCTAContext(url.searchParams.get('source'), url.searchParams.get('cta'));
+      const current_page = url.pathname + (context ? `?source=${context.source}&cta=${context.cta}` : '');
+      const payload = { ...formData, ...attribution, current_page, locale };
+
       const response = await fetch('/api/inquiry', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
 
-      if (!response.ok) throw new Error('Submission failed');
+      const result = await response.json();
+      if (!response.ok || result.success !== true) throw new Error('Submission failed');
 
       analytics.formSubmit('contact', formData.category);
       setFormState('success');
       // Show newsletter dialog after a brief delay
-      setTimeout(() => setShowNewsletter(true), 1500);
+      newsletterTimer.current = setTimeout(() => setShowNewsletter(true), 1500);
     } catch {
       setFormState('error');
-      analytics.formSubmit('contact', formData.category);
-      setFormState('success');
-      setTimeout(() => setShowNewsletter(true), 1500);
+    } finally {
+      submitting.current = false;
     }
   };
 
@@ -112,7 +127,7 @@ export function ContactForm({ locale, preselectedCategory }: ContactFormProps) {
       // Non-blocking - don't fail the UX
     }
     setNewsletterState('done');
-    setTimeout(() => setShowNewsletter(false), 2000);
+    newsletterTimer.current = setTimeout(() => setShowNewsletter(false), 2000);
   };
 
   if (formState === 'success') {
@@ -134,6 +149,12 @@ export function ContactForm({ locale, preselectedCategory }: ContactFormProps) {
           </p>
           <button
             onClick={() => {
+              if (newsletterTimer.current) clearTimeout(newsletterTimer.current);
+              const url = new URL(window.location.href);
+              url.searchParams.delete('product');
+              url.searchParams.delete('source');
+              url.searchParams.delete('cta');
+              window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
               setFormState('idle');
               setShowNewsletter(false);
               setNewsletterState('idle');
@@ -233,10 +254,12 @@ export function ContactForm({ locale, preselectedCategory }: ContactFormProps) {
       {/* Name & Email */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
-          <label className={labelClasses}>{t.form.name} *</label>
+          <label htmlFor="contact-name" className={labelClasses}>{t.form.name} *</label>
           <input
             type="text"
             placeholder={t.form.namePlaceholder}
+            id="contact-name"
+            name="name"
             value={formData.name}
             onChange={(e) => handleChange('name', e.target.value)}
             className={`${inputClasses} ${errors.name ? 'border-red-400 focus:border-red-400 focus:ring-red-400/20' : ''}`}
@@ -244,10 +267,12 @@ export function ContactForm({ locale, preselectedCategory }: ContactFormProps) {
           {errors.name && <p className={errorClasses}>{errors.name}</p>}
         </div>
         <div>
-          <label className={labelClasses}>{t.form.email} *</label>
+          <label htmlFor="contact-email" className={labelClasses}>{t.form.email} *</label>
           <input
             type="email"
             placeholder={t.form.emailPlaceholder}
+            id="contact-email"
+            name="email"
             value={formData.email}
             onChange={(e) => handleChange('email', e.target.value)}
             className={`${inputClasses} ${errors.email ? 'border-red-400 focus:border-red-400 focus:ring-red-400/20' : ''}`}
@@ -259,10 +284,12 @@ export function ContactForm({ locale, preselectedCategory }: ContactFormProps) {
       {/* Phone & Company */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
-          <label className={labelClasses}>{t.form.phone}</label>
+          <label htmlFor="contact-phone" className={labelClasses}>{t.form.phone}</label>
           <input
             type="tel"
             placeholder={t.form.phonePlaceholder}
+            id="contact-phone"
+            name="phone"
             value={formData.phone}
             onChange={(e) => handleChange('phone', e.target.value)}
             className={inputClasses}
@@ -270,10 +297,12 @@ export function ContactForm({ locale, preselectedCategory }: ContactFormProps) {
           <p className={helperClasses}>{t.form.phoneHelper}</p>
         </div>
         <div>
-          <label className={labelClasses}>{t.form.company}</label>
+          <label htmlFor="contact-company" className={labelClasses}>{t.form.company}</label>
           <input
             type="text"
             placeholder={t.form.companyPlaceholder}
+            id="contact-company"
+            name="company"
             value={formData.company}
             onChange={(e) => handleChange('company', e.target.value)}
             className={inputClasses}
@@ -284,8 +313,12 @@ export function ContactForm({ locale, preselectedCategory }: ContactFormProps) {
 
       {/* Category */}
       <div>
-        <label className={labelClasses}>{t.form.category} *</label>
+        <label htmlFor="contact-category" className={labelClasses}>{t.form.category} *</label>
         <select
+          id="contact-category"
+          aria-invalid={!!errors.category}
+          aria-describedby={errors.category ? 'contact-category-error' : undefined}
+          name="category"
           value={formData.category}
           onChange={(e) => handleChange('category', e.target.value)}
           className={`${inputClasses} ${errors.category ? 'border-red-400' : ''} ${!formData.category ? 'text-text-muted' : ''}`}
@@ -297,15 +330,17 @@ export function ContactForm({ locale, preselectedCategory }: ContactFormProps) {
             </option>
           ))}
         </select>
-        {errors.category && <p className={errorClasses}>{errors.category}</p>}
+        {errors.category && <p id="contact-category-error" className={errorClasses}>{errors.category}</p>}
       </div>
 
       {/* Message */}
       <div>
-        <label className={labelClasses}>{t.form.message} *</label>
+        <label htmlFor="contact-message" className={labelClasses}>{t.form.message} *</label>
         <textarea
           placeholder={t.form.messagePlaceholder}
           rows={5}
+          id="contact-message"
+          name="message"
           value={formData.message}
           onChange={(e) => handleChange('message', e.target.value)}
           className={`${inputClasses} resize-y ${errors.message ? 'border-red-400' : ''}`}
@@ -317,8 +352,10 @@ export function ContactForm({ locale, preselectedCategory }: ContactFormProps) {
 
       {/* Budget */}
       <div>
-        <label className={labelClasses}>{t.form.budget}</label>
+        <label htmlFor="contact-budget" className={labelClasses}>{t.form.budget}</label>
         <select
+          id="contact-budget"
+          name="budget"
           value={formData.budget}
           onChange={(e) => handleChange('budget', e.target.value)}
           className={`${inputClasses} ${!formData.budget ? 'text-text-muted' : ''}`}
@@ -349,6 +386,7 @@ export function ContactForm({ locale, preselectedCategory }: ContactFormProps) {
         {errors.consent && <p className={errorClasses}>{errors.consent}</p>}
       </div>
 
+      {formState === 'error' && <p role="alert" className={errorClasses}>{t.submissionError}</p>}
       {/* Submit */}
       <motion.button
         type="submit"

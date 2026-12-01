@@ -1,0 +1,57 @@
+/* Compact 3D feature reel; static horizontal cards when JavaScript is unavailable. */
+.jobseek .feature-reel {
+  --reel-width:clamp(194px,17vw,260px); --reel-step:clamp(222px,19vw,300px);
+  display:grid; grid-template-columns:1fr; align-items:center; position:relative;
+  height:92px; padding:0 12px; isolation:isolate;
+  background:radial-gradient(ellipse at 50% 110%,#b0eaff 0%,#eaf8ff 49%,#f4f9ff 100%);
+  border-block:1px solid #badcf5; color:#030f60; overflow:hidden;
+}
+.jobseek .feature-reel[data-ready=true] {grid-template-columns:38px minmax(0,1fr) 78px;gap:7px;}
+.jobseek .reel-viewport {min-width:0;height:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;}
+.jobseek .reel-deck {display:flex;align-items:center;gap:10px;height:100%;width:max-content; padding:7px;}
+.jobseek .reel-card {
+  width:var(--reel-width);height:68px;flex:none;display:flex;align-items:center;gap:9px;
+  position:relative;isolation:isolate;box-sizing:border-box;overflow:hidden;padding:6px 12px 6px 8px;
+  border:1px solid #a4c8ed;border-radius:14px;
+  background:linear-gradient(145deg,#fff,#deedff); color:#030f60;
+  box-shadow:0 4px 9px #173c7622,inset 0 1px 0 #fff;
+}
+.jobseek .reel-card img {flex:none;width:54px;height:54px;object-fit:contain;filter:drop-shadow(0 4px 5px #124c7826);}
+.jobseek .reel-copy {min-width:0;display:flex;flex-direction:column;gap:3px;position:relative;z-index:1;}
+.jobseek .reel-label {font-size:clamp(11px,.94vw,14px);font-weight:800;line-height:1.13;color:#030f60;}
+.jobseek .reel-detail {font-size:10px;line-height:1.14;font-weight:600;color:#284d78;}
+.jobseek .reel-index {position:absolute;right:5px;top:4px;font-size:8px;font-weight:700;color:#345d89;}
+.jobseek .feature-reel[data-ready=true] .reel-viewport {overflow:hidden;perspective:650px;perspective-origin:50% 45%;}
+.jobseek .feature-reel[data-ready=true] .reel-deck {display:block;position:relative;width:100%;padding:0;transform-style:preserve-3d;}
+.jobseek .feature-reel[data-ready=true] .reel-card {position:absolute;top:50%;left:50%;transform-style:preserve-3d;backface-visibility:hidden;
+  transform:translate3d(calc(-50% + var(--offset,0)*var(--reel-step)),-50%,var(--depth,0px)) rotateY(var(--angle,0deg)) scale(var(--scale,1));
+  transition:transform .76s cubic-bezier(.22,.72,.18,1),opacity .36s ease,background .35s,border-color .35s,box-shadow .35s;
+  opacity:1;z-index:var(--layer,1);}
+.jobseek .reel-card[data-slot="0"] {--offset:0;--depth:18px;--angle:0deg;--scale:1;--layer:5;background:linear-gradient(140deg,#fff 5%,#dcf8ff 65%,#b3eaff);border-color:#1899e2;box-shadow:0 7px 15px #175ebc36,inset 0 1px 0 #fff;}
+.jobseek .reel-card[data-slot="-1"] {--offset:-1;--depth:-42px;--angle:28deg;--scale:.94;--layer:4;}
+.jobseek .reel-card[data-slot="1"] {--offset:1;--depth:-42px;--angle:-28deg;--scale:.94;--layer:4;}
+.jobseek .reel-card[data-slot="-2"] {--offset:-2;--depth:-105px;--angle:40deg;--scale:.88;--layer:2;}
+.jobseek .reel-card[data-slot="2"] {--offset:2;--depth:-105px;--angle:-40deg;--scale:.88;--layer:2;}
+.jobseek .reel-card[data-slot="3"],.jobseek .reel-card[data-slot="-3"] {--offset:3;--depth:-160px;--angle:-45deg;--scale:.8;--layer:0;opacity:0!important;pointer-events:none;}
+.jobseek .reel-card[data-slot="-3"] {--offset:-3;--angle:45deg;}
+.jobseek .reel-card[data-jump=true] {transition:none!important;}
+.jobseek .reel-controls {display:flex;gap:4px;align-items:center;justify-content:flex-end;}
+.jobseek .feature-reel [hidden] {display:none!important;}
+.jobseek .feature-reel button {width:36px;height:44px;display:grid;place-items:center;background:#f7fbff;border:1px solid #a7c7eb;border-radius:12px;color:#06449e;padding:0;box-shadow:0 2px 5px #19457a12;}
+.jobseek .feature-reel button:hover {background:#d9f2ff;border-color:#1899e2;}
+.jobseek .feature-reel button:focus-visible {outline:2px solid #0752c6;outline-offset:2px;}
+.jobseek .feature-reel button svg {width:18px;height:18px;}
+.jobseek .reel-pause .play-icon,.jobseek .reel-pause[data-paused=true] .pause-icon {display:none;}
+.jobseek .reel-pause[data-paused=true] .play-icon {display:block;}
+@media(max-width:760px){
+  .jobseek .feature-reel {--reel-width:clamp(174px,46vw,210px);--reel-step:clamp(155px,42vw,195px);height:78px;padding-inline:5px;}
+  .jobseek .feature-reel[data-ready=true] {grid-template-columns:30px minmax(0,1fr) 64px;gap:3px;}
+  .jobseek .reel-card {height:60px;gap:5px;padding:5px 10px 5px 5px;border-radius:11px;}
+  .jobseek .reel-card img {width:39px;height:39px;}
+  .jobseek .reel-label {font-size:11px;}.jobseek .reel-detail {font-size:9px;}
+  .jobseek .feature-reel button {width:30px;min-height:44px;border-radius:9px;}
+  .jobseek .reel-controls {gap:2px;}
+  .jobseek .reel-card[data-slot="0"] {--depth:0px;}
+  .jobseek .reel-card[data-slot="-2"],.jobseek .reel-card[data-slot="2"] {opacity:0;pointer-events:none;}
+}
+@media(prefers-reduced-motion:reduce){.jobseek .feature-reel .reel-card{transition:none!important;}}

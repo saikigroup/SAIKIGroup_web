@@ -13,6 +13,9 @@ interface Product {
   logo: string;
   accent: string;
   linkText: string;
+  illustration?: string;
+  logoLayout?: 'vertical';
+  status?: string;
 }
 
 interface ProductShowcaseProps {
@@ -44,7 +47,7 @@ export function ProductShowcase({ eyebrow, headline, body, products }: ProductSh
             <StaggerItem key={i}>
               <motion.a
                 href={product.url}
-                target="_blank"
+                target={product.url.startsWith('/') ? undefined : '_blank'}
                 rel="noopener noreferrer"
                 whileHover={{ y: -6, scale: 1.02 }}
                 transition={{ duration: 0.3 }}
@@ -58,7 +61,7 @@ export function ProductShowcase({ eyebrow, headline, body, products }: ProductSh
                   }}
                 />
 
-                <div className="relative">
+                <div className="relative flex flex-col h-full">
                   {/* Logo */}
                   <div className="mb-6">
                     <div
@@ -69,16 +72,20 @@ export function ProductShowcase({ eyebrow, headline, body, products }: ProductSh
                       <img
                         src={product.logo}
                         alt={product.name}
-                        className="h-8 w-auto object-contain"
+                        className={product.logoLayout === 'vertical' ? 'h-36 md:h-44 w-auto max-w-full object-contain' : 'h-8 w-auto object-contain'}
                       />
                     </div>
                     <div>
                       <span className="text-[11px] font-semibold uppercase tracking-widest block" style={{ color: product.accent }}>
-                        Live Product
+                        {product.status || 'Live Product'}
                       </span>
                     </div>
                   </div>
 
+                  {product.illustration && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={product.illustration} alt="" loading="lazy" decoding="async" width={1400} height={933} className="w-full h-40 object-contain mb-5" />
+                  )}
                   {/* Description */}
                   <p className="text-text-secondary leading-relaxed mb-6">
                     {product.description}
@@ -86,7 +93,7 @@ export function ProductShowcase({ eyebrow, headline, body, products }: ProductSh
 
                   {/* Link */}
                   <div
-                    className="inline-flex items-center gap-2 text-sm font-semibold px-4 py-2 rounded-full transition-all duration-300 group-hover:shadow-md"
+                    className="inline-flex self-start mt-auto items-center gap-2 text-sm font-semibold px-4 py-2 rounded-full transition-all duration-300 group-hover:shadow-md"
                     style={{
                       color: product.accent,
                       backgroundColor: `${product.accent}10`,

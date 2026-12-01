@@ -1,0 +1,198 @@
+[
+  {
+    "file": "public/images/jobseek/illustrations/hero.webp",
+    "size": [
+      1400,
+      933
+    ],
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "bytes": 147712,
+    "sha256": "a0640b6d668dd8926528cb81b998935ceddc837e92eb793f0ba7c5e14c970e50"
+  },
+  {
+    "file": "public/images/jobseek/illustrations/challenges.webp",
+    "size": [
+      850,
+      662
+    ],
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "bytes": 104244,
+    "sha256": "2f46d835dfef415cef0e751ea9bcf6fe4c80a4046a2cc4f05f4e86c674da1f00"
+  },
+  {
+    "file": "public/images/jobseek/illustrations/signature-sculpture.webp",
+    "size": [
+      820,
+      850
+    ],
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "bytes": 77152,
+    "sha256": "3ca3947cc3aae71fab07444f0019c5d30d7234c2e840e2eee9288a62d0494ac2"
+  },
+  {
+    "file": "public/images/jobseek/illustrations/cv-intelligence.webp",
+    "size": [
+      850,
+      791
+    ],
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "bytes": 100304,
+    "sha256": "eded2b31f60e33c5d6bb2c0401642c88a2f3140be2e9fab50b45c874d9e7b5af"
+  },
+  {
+    "file": "public/images/jobseek/illustrations/vacancy-intelligence.webp",
+    "size": [
+      850,
+      785
+    ],
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "bytes": 99222,
+    "sha256": "e497e2493575d114e8f07e8e8ac094c4a79300a0d77c0a7ef38bee6f74b8256e"
+  },
+  {
+    "file": "public/images/jobseek/illustrations/career-knowledge.webp",
+    "size": [
+      850,
+      709
+    ],
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "bytes": 102144,
+    "sha256": "aecfc9f41898525ff61e0e9aee78be8258716b7c1a8f6d0fd06bb14bd11a861c"
+  },
+  {
+    "file": "public/images/jobseek/illustrations/interview-preparation.webp",
+    "size": [
+      819,
+      850
+    ],
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "bytes": 96666,
+    "sha256": "7a49426764096e5bf6fefdd5ce50e4f7bfa457ae61119c534f8e7e184e74c398"
+  },
+  {
+    "file": "public/images/jobseek/illustrations/mock-interview.webp",
+    "size": [
+      850,
+      823
+    ],
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "bytes": 110554,
+    "sha256": "ee2122ae64af93e44d5cd1efa54dbf20bb1a30133fcd2adffe06006f894c371e"
+  },
+  {
+    "file": "public/images/jobseek/illustrations/answer-refinement.webp",
+    "size": [
+      831,
+      850
+    ],
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "bytes": 81690,
+    "sha256": "657470982dcfdbc79d597e8f32a7a16a06607d0b3cec0fe7e1357a06bd149434"
+  },
+  {
+    "file": "public/images/jobseek/illustrations/fresh-graduate.webp",
+    "size": [
+      850,
+      828
+    ],
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "bytes": 103804,
+    "sha256": "8d6ca175ecbe8d993a7a9a994c7fcd7ac9bb69c04071cec07d90b88249e2c606"
+  },
+  {
+    "file": "public/images/jobseek/illustrations/experienced-professional.webp",
+    "size": [
+      850,
+      775
+    ],
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "bytes": 82814,
+    "sha256": "71d9ef85030f04d2ec0a2ec4759129ef5aabc36c81f6d6712ab2d73b638c0fd2"
+  },
+  {
+    "file": "public/images/jobseek/illustrations/career-switcher.webp",
+    "size": [
+      850,
+      782
+    ],
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "bytes": 84844,
+    "sha256": "983d2e574b380bd7b159048dcdfda104c6004beb4a3c98756a4431fc8bdd96b4"
+  },
+  {
+    "file": "public/images/jobseek/illustrations/career-intelligence.webp",
+    "size": [
+      850,
+      763
+    ],
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "bytes": 89960,
+    "sha256": "b9c49c90e519eaf466d6e776f668612ac5171b8f9ce5a24727dfd58fb638d1a6"
+  },
+  {
+    "file": "public/images/jobseek/illustrations/career-growth.webp",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "bytes": 201982,
+    "sha256": "58b7f80472a70ddc93910bbc054655b98b14ac0aea896b104cd232474100952d"
+  }
+]

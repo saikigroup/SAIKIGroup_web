@@ -11,6 +11,10 @@ type PageSeo = {
 type SeoMap = Record<string, Record<Locale, PageSeo>>;
 
 export const seoData: SeoMap = {
+  jobseek: {
+    id: { title: 'JobSeek Studio | Persiapan Karier & Interview dengan AI', description: 'Analisis CV dan lowongan, siapkan pertanyaan interview dan latih jawaban berdasarkan pengalamanmu dengan JobSeek Studio.' },
+    en: { title: 'JobSeek Studio | AI Career & Interview Preparation', description: 'Analyze your CV and target vacancy, prepare interview questions and practice answers based on your career experience with JobSeek Studio.' },
+  },
   home: {
     id: {
       title: 'SAIKI Group | Konsultansi, Branding & Teknologi',

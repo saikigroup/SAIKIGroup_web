@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
+import { productCategories } from '@/lib/inquiry-categories';
 import { buildWhatsAppURL } from '@/lib/phone';
 
 interface Inquiry {
@@ -30,6 +31,7 @@ const categoryLabels: Record<string, { label: string; color: string }> = {
   technology: { label: 'Technology', color: 'bg-teal-100 text-teal-700' },
   partnership: { label: 'Partnership', color: 'bg-amber-100 text-amber-700' },
   career: { label: 'Career', color: 'bg-green-100 text-green-700' },
+  ...Object.fromEntries(productCategories.map(p => [p.value, { label: p.label, color: 'bg-indigo-100 text-indigo-700' }])),
 };
 
 export default function AdminPage() {

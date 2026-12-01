@@ -2,6 +2,8 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { ScrollProgress } from '@/components/interactive/ScrollProgress';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { Logo } from './Logo';
@@ -12,6 +14,14 @@ import { getCommon } from '@/lib/content';
 
 interface SiteHeaderProps {
   locale: Locale;
+}
+
+// JobSeek has its own product navigation. Do not mount the SAIKI header,
+// its mobile overlay or the global scroll progress bar on that route.
+export function LocaleChrome({ locale }: SiteHeaderProps) {
+  const pathname = usePathname();
+  if (/^\/(id|en)\/jobseek-studio\/?$/.test(pathname ?? '')) return null;
+  return <><ScrollProgress /><SiteHeader locale={locale} /></>;
 }
 
 export function SiteHeader({ locale }: SiteHeaderProps) {
@@ -40,7 +50,7 @@ export function SiteHeader({ locale }: SiteHeaderProps) {
 
   return (
     <>
-      <header
+      <header data-saiki-header="true"
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           isScrolled
             ? 'glass-strong shadow-sm'

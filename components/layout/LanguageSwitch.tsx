@@ -1,6 +1,7 @@
 'use client';
 
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { Suspense } from 'react';
 import Link from 'next/link';
 import { switchLocale, type Locale } from '@/lib/i18n';
 import { analytics } from '@/lib/analytics';
@@ -10,8 +11,25 @@ interface LanguageSwitchProps {
   className?: string;
 }
 
-export function LanguageSwitch({ locale, className = '' }: LanguageSwitchProps) {
+export function LanguageSwitch(props: LanguageSwitchProps) {
+  return <Suspense fallback={<LanguageSwitchLinks {...props} query="" />}><LanguageSwitchWithQuery {...props} /></Suspense>;
+}
+
+function LanguageSwitchWithQuery(props: LanguageSwitchProps) {
+  const query = useSearchParams().toString();
+  return <LanguageSwitchLinks {...props} query={query ? `?${query}` : ''} />;
+}
+
+function LanguageSwitchLinks({ locale, className = '', query }: LanguageSwitchProps & { query: string }) {
   const pathname = usePathname();
+  const router = useRouter();
+  function handleLanguage(event: React.MouseEvent<HTMLAnchorElement>, target: Locale) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    if (target === locale) return;
+    analytics.languageSwitch(locale, target);
+    router.push(switchLocale(pathname, target) + window.location.search + window.location.hash);
+  }
 
   return (
     <div
@@ -20,8 +38,8 @@ export function LanguageSwitch({ locale, className = '' }: LanguageSwitchProps) 
       aria-label="Language selector"
     >
       <Link
-        href={locale === 'id' ? pathname : switchLocale(pathname, 'id')}
-        onClick={() => locale !== 'id' && analytics.languageSwitch(locale, 'id')}
+        href={(locale === 'id' ? pathname : switchLocale(pathname, 'id')) + query}
+        onClick={(event) => handleLanguage(event, 'id')}
         className={`
           relative px-3.5 py-1.5 text-xs font-semibold tracking-wider rounded-full transition-all duration-300
           ${locale === 'id'
@@ -35,8 +53,8 @@ export function LanguageSwitch({ locale, className = '' }: LanguageSwitchProps) 
         ID
       </Link>
       <Link
-        href={locale === 'en' ? pathname : switchLocale(pathname, 'en')}
-        onClick={() => locale !== 'en' && analytics.languageSwitch(locale, 'en')}
+        href={(locale === 'en' ? pathname : switchLocale(pathname, 'en')) + query}
+        onClick={(event) => handleLanguage(event, 'en')}
         className={`
           relative px-3.5 py-1.5 text-xs font-semibold tracking-wider rounded-full transition-all duration-300
           ${locale === 'en'
