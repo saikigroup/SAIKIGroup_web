@@ -1,0 +1,613 @@
+{
+  "version": "approved-spec-2026-12-01-staging",
+  "commercialEnabled": false,
+  "features": [
+    {
+      "key": "cv_import",
+      "group": "Career Intelligence",
+      "label": {
+        "en": "AI CV Import",
+        "id": "Impor CV dengan AI"
+      },
+      "description": {
+        "en": "Analyze an uploaded CV into career records.",
+        "id": "Analisis CV yang diunggah menjadi data karier."
+      },
+      "unit": {
+        "en": "completed import",
+        "id": "impor selesai"
+      }
+    },
+    {
+      "key": "career_gap",
+      "group": "Career Intelligence",
+      "label": {
+        "en": "Career Profile Gap Analysis",
+        "id": "Analisis Kelengkapan Profil"
+      },
+      "description": {
+        "en": "Identify missing responsibilities, achievements, competencies and experiences.",
+        "id": "Identifikasi tanggung jawab, pencapaian, kompetensi dan pengalaman yang belum lengkap."
+      },
+      "unit": {
+        "en": "completed analysis",
+        "id": "analisis selesai"
+      }
+    },
+    {
+      "key": "career_conversation",
+      "group": "Career Intelligence",
+      "label": {
+        "en": "AI Career Conversation",
+        "id": "Percakapan Karier AI"
+      },
+      "description": {
+        "en": "Enrich career experiences through AI-assisted conversation.",
+        "id": "Perkaya data pengalaman melalui percakapan berbantuan AI."
+      },
+      "unit": {
+        "en": "completed AI response",
+        "id": "respons AI selesai"
+      }
+    },
+    {
+      "key": "experience_structuring",
+      "group": "Career Intelligence",
+      "label": {
+        "en": "Professional Experience Structuring",
+        "id": "Strukturisasi Pengalaman"
+      },
+      "description": {
+        "en": "Organize experiences into STAR, problem-solving or achievement narratives.",
+        "id": "Susun pengalaman dengan STAR, pemecahan masalah atau narasi pencapaian."
+      },
+      "unit": {
+        "en": "completed operation",
+        "id": "operasi selesai"
+      }
+    },
+    {
+      "key": "excel_mapping",
+      "group": "Career Intelligence",
+      "label": {
+        "en": "Bulk Experience Import",
+        "id": "Impor Pengalaman Massal"
+      },
+      "description": {
+        "en": "Map an Excel experience file into structured career records.",
+        "id": "Petakan file Excel ke data pengalaman terstruktur."
+      },
+      "unit": {
+        "en": "completed file mapping",
+        "id": "pemetaan file selesai"
+      }
+    },
+    {
+      "key": "general_knowledge",
+      "group": "Knowledge Center",
+      "label": {
+        "en": "AI Knowledge Builder",
+        "id": "Pengembangan Pengetahuan AI"
+      },
+      "description": {
+        "en": "Generate professional knowledge about skills, frameworks and implementation.",
+        "id": "Bangun pengetahuan tentang kompetensi, framework dan implementasi."
+      },
+      "unit": {
+        "en": "completed generation",
+        "id": "pembuatan selesai"
+      }
+    },
+    {
+      "key": "web_research",
+      "group": "Knowledge Center",
+      "label": {
+        "en": "AI Web Research",
+        "id": "Riset Web AI"
+      },
+      "description": {
+        "en": "Research a professional topic using online sources; individual search queries do not count separately.",
+        "id": "Riset topik profesional dari sumber online; kueri individual tidak dihitung terpisah."
+      },
+      "unit": {
+        "en": "completed research",
+        "id": "riset selesai"
+      }
+    },
+    {
+      "key": "job_search",
+      "group": "Job Discovery",
+      "label": {
+        "en": "AI Job Discovery",
+        "id": "Pencarian Lowongan AI"
+      },
+      "description": {
+        "en": "Find opportunities based on role, industry, location and preferences; result count is not guaranteed.",
+        "id": "Cari lowongan sesuai posisi, industri, lokasi dan preferensi; jumlah hasil tidak dijamin."
+      },
+      "unit": {
+        "en": "completed search",
+        "id": "pencarian selesai"
+      }
+    },
+    {
+      "key": "job_fit",
+      "group": "Job Discovery",
+      "label": {
+        "en": "Job Compatibility Analysis",
+        "id": "Analisis Kesesuaian Lowongan"
+      },
+      "description": {
+        "en": "Evaluate one vacancy against the career profile.",
+        "id": "Evaluasi satu lowongan terhadap profil karier."
+      },
+      "unit": {
+        "en": "one vacancy analyzed",
+        "id": "satu lowongan dianalisis"
+      }
+    },
+    {
+      "key": "cv_optimization",
+      "group": "CV Studio",
+      "label": {
+        "en": "AI CV Optimization",
+        "id": "Optimasi CV AI"
+      },
+      "description": {
+        "en": "Optimize an existing CV for a target position.",
+        "id": "Optimalkan CV untuk posisi target."
+      },
+      "unit": {
+        "en": "completed optimization",
+        "id": "optimasi selesai"
+      }
+    },
+    {
+      "key": "cv_generation",
+      "group": "CV Studio",
+      "label": {
+        "en": "AI CV Builder",
+        "id": "Pembuatan CV AI"
+      },
+      "description": {
+        "en": "Generate a targeted CV from professional information.",
+        "id": "Buat CV terarah dari informasi profesional."
+      },
+      "unit": {
+        "en": "completed CV generation",
+        "id": "pembuatan CV selesai"
+      }
+    },
+    {
+      "key": "question_prediction",
+      "group": "Interview Preparation",
+      "label": {
+        "en": "Interview Question Preparation",
+        "id": "Persiapan Pertanyaan Interview"
+      },
+      "description": {
+        "en": "Generate one batch of likely questions and recommended answers (5, 10 or 15 where supported).",
+        "id": "Buat satu batch prediksi pertanyaan dan saran jawaban (5, 10 atau 15 jika didukung)."
+      },
+      "unit": {
+        "en": "completed question batch",
+        "id": "batch pertanyaan selesai"
+      }
+    },
+    {
+      "key": "answer_generation",
+      "group": "Interview Preparation",
+      "label": {
+        "en": "AI Answer Refinement",
+        "id": "Penyempurnaan Jawaban AI"
+      },
+      "description": {
+        "en": "Generate or refine a practice answer using actual experience.",
+        "id": "Buat atau sempurnakan jawaban latihan berdasarkan pengalaman aktual."
+      },
+      "unit": {
+        "en": "completed answer operation",
+        "id": "operasi jawaban selesai"
+      }
+    },
+    {
+      "key": "stt_minutes",
+      "group": "Interview Preparation",
+      "label": {
+        "en": "Speech-to-Text",
+        "id": "Speech-to-Text"
+      },
+      "description": {
+        "en": "Actual processed audio duration, not time the app is open.",
+        "id": "Durasi audio yang benar-benar diproses, bukan waktu aplikasi terbuka."
+      },
+      "unit": {
+        "en": "minute of audio",
+        "id": "menit audio"
+      }
+    },
+    {
+      "key": "connection_test",
+      "group": "AI Diagnostics",
+      "label": {
+        "en": "AI Connection Test",
+        "id": "Tes Koneksi AI"
+      },
+      "description": {
+        "en": "Run a diagnostic check of the AI service.",
+        "id": "Jalankan pemeriksaan diagnostik layanan AI."
+      },
+      "unit": {
+        "en": "completed diagnostic",
+        "id": "diagnostik selesai"
+      }
+    }
+  ],
+  "plans": [
+    {
+      "code": "BASIC",
+      "price": 54900,
+      "currency": "IDR",
+      "available": true,
+      "positioning": {
+        "en": "Start Your Journey",
+        "id": "Mulai perjalanan karier"
+      },
+      "recommended": false,
+      "quotas": {
+        "cv_import": {
+          "limit": 1,
+          "period": "monthly"
+        },
+        "career_gap": {
+          "limit": 1,
+          "period": "monthly"
+        },
+        "career_conversation": {
+          "limit": 5,
+          "period": "monthly"
+        },
+        "experience_structuring": {
+          "limit": 1,
+          "period": "monthly"
+        },
+        "excel_mapping": {
+          "limit": 1,
+          "period": "monthly"
+        },
+        "general_knowledge": {
+          "limit": 3,
+          "period": "monthly"
+        },
+        "web_research": {
+          "limit": 1,
+          "period": "monthly"
+        },
+        "job_search": {
+          "limit": 3,
+          "period": "monthly"
+        },
+        "job_fit": {
+          "limit": 3,
+          "period": "monthly"
+        },
+        "cv_optimization": {
+          "limit": 1,
+          "period": "monthly"
+        },
+        "cv_generation": {
+          "limit": 1,
+          "period": "monthly"
+        },
+        "question_prediction": {
+          "limit": 3,
+          "period": "monthly"
+        },
+        "answer_generation": {
+          "limit": 25,
+          "period": "monthly"
+        },
+        "stt_minutes": {
+          "limit": 25,
+          "period": "monthly"
+        },
+        "connection_test": {
+          "limit": 3,
+          "period": "monthly"
+        }
+      }
+    },
+    {
+      "code": "PLUS",
+      "price": 124900,
+      "currency": "IDR",
+      "available": true,
+      "positioning": {
+        "en": "Build Momentum",
+        "id": "Bangun momentum karier"
+      },
+      "recommended": true,
+      "quotas": {
+        "cv_import": {
+          "limit": 3,
+          "period": "monthly"
+        },
+        "career_gap": {
+          "limit": 3,
+          "period": "monthly"
+        },
+        "career_conversation": {
+          "limit": 10,
+          "period": "monthly"
+        },
+        "experience_structuring": {
+          "limit": 5,
+          "period": "monthly"
+        },
+        "excel_mapping": {
+          "limit": 1,
+          "period": "monthly"
+        },
+        "general_knowledge": {
+          "limit": 10,
+          "period": "monthly"
+        },
+        "web_research": {
+          "limit": 3,
+          "period": "monthly"
+        },
+        "job_search": {
+          "limit": 10,
+          "period": "monthly"
+        },
+        "job_fit": {
+          "limit": 10,
+          "period": "monthly"
+        },
+        "cv_optimization": {
+          "limit": 5,
+          "period": "monthly"
+        },
+        "cv_generation": {
+          "limit": 3,
+          "period": "monthly"
+        },
+        "question_prediction": {
+          "limit": 5,
+          "period": "monthly"
+        },
+        "answer_generation": {
+          "limit": 75,
+          "period": "monthly"
+        },
+        "stt_minutes": {
+          "limit": 100,
+          "period": "monthly"
+        },
+        "connection_test": {
+          "limit": 5,
+          "period": "monthly"
+        }
+      }
+    },
+    {
+      "code": "PRO",
+      "price": 399900,
+      "currency": "IDR",
+      "available": true,
+      "positioning": {
+        "en": "Accelerate Your Career",
+        "id": "Percepat perkembangan karier"
+      },
+      "recommended": false,
+      "quotas": {
+        "cv_import": {
+          "limit": 5,
+          "period": "monthly"
+        },
+        "career_gap": {
+          "limit": 5,
+          "period": "monthly"
+        },
+        "career_conversation": {
+          "limit": 25,
+          "period": "monthly"
+        },
+        "experience_structuring": {
+          "limit": 10,
+          "period": "monthly"
+        },
+        "excel_mapping": {
+          "limit": 3,
+          "period": "monthly"
+        },
+        "general_knowledge": {
+          "limit": 25,
+          "period": "monthly"
+        },
+        "web_research": {
+          "limit": 5,
+          "period": "monthly"
+        },
+        "job_search": {
+          "limit": 25,
+          "period": "monthly"
+        },
+        "job_fit": {
+          "limit": 25,
+          "period": "monthly"
+        },
+        "cv_optimization": {
+          "limit": 10,
+          "period": "monthly"
+        },
+        "cv_generation": {
+          "limit": 10,
+          "period": "monthly"
+        },
+        "question_prediction": {
+          "limit": 10,
+          "period": "monthly"
+        },
+        "answer_generation": {
+          "limit": 200,
+          "period": "monthly"
+        },
+        "stt_minutes": {
+          "limit": 300,
+          "period": "monthly"
+        },
+        "connection_test": {
+          "limit": 10,
+          "period": "monthly"
+        }
+      }
+    },
+    {
+      "code": "MAX",
+      "price": 999000,
+      "currency": "IDR",
+      "available": true,
+      "positioning": {
+        "en": "Maximum Performance",
+        "id": "Kapasitas maksimal"
+      },
+      "recommended": false,
+      "quotas": {
+        "cv_import": {
+          "limit": 10,
+          "period": "monthly"
+        },
+        "career_gap": {
+          "limit": 10,
+          "period": "monthly"
+        },
+        "career_conversation": {
+          "limit": 75,
+          "period": "monthly"
+        },
+        "experience_structuring": {
+          "limit": 25,
+          "period": "monthly"
+        },
+        "excel_mapping": {
+          "limit": 5,
+          "period": "monthly"
+        },
+        "general_knowledge": {
+          "limit": 75,
+          "period": "monthly"
+        },
+        "web_research": {
+          "limit": 10,
+          "period": "monthly"
+        },
+        "job_search": {
+          "limit": 50,
+          "period": "monthly"
+        },
+        "job_fit": {
+          "limit": 100,
+          "period": "monthly"
+        },
+        "cv_optimization": {
+          "limit": 50,
+          "period": "monthly"
+        },
+        "cv_generation": {
+          "limit": 25,
+          "period": "monthly"
+        },
+        "question_prediction": {
+          "limit": 75,
+          "period": "monthly"
+        },
+        "answer_generation": {
+          "limit": 500,
+          "period": "monthly"
+        },
+        "stt_minutes": {
+          "limit": 750,
+          "period": "monthly"
+        },
+        "connection_test": {
+          "limit": 25,
+          "period": "monthly"
+        }
+      }
+    },
+    {
+      "code": "CUSTOM",
+      "price": null,
+      "currency": "IDR",
+      "available": true,
+      "positioning": {
+        "en": "Tailored Capacity",
+        "id": "Kapasitas sesuai kebutuhan"
+      },
+      "recommended": false,
+      "quotas": {
+        "cv_import": {
+          "limit": null,
+          "period": "monthly"
+        },
+        "career_gap": {
+          "limit": null,
+          "period": "monthly"
+        },
+        "career_conversation": {
+          "limit": null,
+          "period": "monthly"
+        },
+        "experience_structuring": {
+          "limit": null,
+          "period": "monthly"
+        },
+        "excel_mapping": {
+          "limit": null,
+          "period": "monthly"
+        },
+        "general_knowledge": {
+          "limit": null,
+          "period": "monthly"
+        },
+        "web_research": {
+          "limit": null,
+          "period": "monthly"
+        },
+        "job_search": {
+          "limit": null,
+          "period": "monthly"
+        },
+        "job_fit": {
+          "limit": null,
+          "period": "monthly"
+        },
+        "cv_optimization": {
+          "limit": null,
+          "period": "monthly"
+        },
+        "cv_generation": {
+          "limit": null,
+          "period": "monthly"
+        },
+        "question_prediction": {
+          "limit": null,
+          "period": "monthly"
+        },
+        "answer_generation": {
+          "limit": null,
+          "period": "monthly"
+        },
+        "stt_minutes": {
+          "limit": null,
+          "period": "monthly"
+        },
+        "connection_test": {
+          "limit": null,
+          "period": "monthly"
+        }
+      }
+    }
+  ]
+}

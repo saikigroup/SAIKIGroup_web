@@ -1,0 +1,11 @@
+export type Language = 'en'|'id';
+export type Feature = {key:string; group:string; label:Record<Language,string>; description:Record<Language,string>; unit:Record<Language,string>};
+export type Plan = {code:string;price:number|null;currency:string;available:boolean;positioning:Record<Language,string>;recommended:boolean;displayOrder?:number;displayName?:string;description?:string;quotas:Record<string,{limit:number|null;period:string}>};
+export type Catalog = {version:string;commercialEnabled:boolean;defaultDuration?:number;features:Feature[];plans:Plan[]};
+export type Usage = Record<string,number>;
+export type Assessment={sufficient:boolean;gaps:string[];unknown:string[];remaining:Record<string,number|null>};
+export function normalizedUsage(features:Feature[],input:Usage):Usage;
+export function requirementWithBuffer(features:Feature[],usage:Usage,buffer?:number):Usage;
+export function evaluatePlan(features:Feature[],plan:Plan,usage:Usage):Assessment;
+export function recommend(catalog:Catalog,input:Usage,buffer?:number):{usage:Usage;buffered:Usage;minimum:Plan|null;recommended:Plan|null;alternative:Plan|null;rows:(Assessment&{plan:Plan})[]};
+export function quickUsage(features:Feature[],quick:Usage,base?:Usage):Usage;
