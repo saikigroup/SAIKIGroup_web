@@ -20,7 +20,7 @@ interface SiteHeaderProps {
 // its mobile overlay or the global scroll progress bar on that route.
 export function LocaleChrome({ locale }: SiteHeaderProps) {
   const pathname = usePathname();
-  if (/^\/(id|en)\/jobseek-studio\/?$/.test(pathname ?? '')) return null;
+  if (/^\/(id|en)\/jobseek-studio(?:\/(?:pricing|demo|checkout))?\/?$/.test(pathname ?? '')) return null;
   return <><ScrollProgress /><SiteHeader locale={locale} /></>;
 }
 

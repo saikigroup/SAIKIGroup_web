@@ -8,9 +8,9 @@
 .jobseek .jp button,.jobseek .jp summary{cursor:pointer;}
 .jobseek .jp :focus-visible{outline:3px solid #007bff;outline-offset:4px;}
 .jp-intro{display:grid;grid-template-columns:1.25fr .75fr;align-items:end;gap:24px;margin-bottom:24px;}
-.jp-kicker{display:block;font-size:11px;letter-spacing:.17em;font-weight:700;text-transform:uppercase;margin-bottom:16px;}
+.jp-kicker{display:block;font-size:15px;letter-spacing:.17em;font-weight:700;text-transform:uppercase;margin-bottom:16px;}
 .jp-link{display:inline-flex;margin-top:16px;text-decoration:underline!important;text-underline-offset:4px;font-weight:650;}
-.jp-notice{padding:13px 16px;border:1px solid #b9d3f4;border-radius:12px;background:#e8f2ff;color:#183c68!important;margin-bottom:22px!important;font-size:13px!important;}
+.jp-notice{padding:13px 16px;border:1px solid #b9d3f4;border-radius:12px;background:#e8f2ff;color:#183c68!important;margin-bottom:22px!important;font-size:15px!important;}
 .jp-collection{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:start;}
 .jp-plan{display:flex;flex-direction:column;gap:16px;padding:18px;border:1px solid #d9e4f1;border-radius:22px;background:#fff;min-width:0;overflow:hidden;position:relative;}
 .jp-plan-plus{background:#e5f2ff;border-color:#86b9ff;}
@@ -19,19 +19,19 @@
 .jp-plan-custom{background:#0f2440;color:#fff;border-color:#567187;}
 .jp-capacity{color:inherit;position:relative;aspect-ratio:2.05;overflow:hidden;border-radius:12px;background:#0c3d8c0a;}
 .jp-capacity svg{width:100%;height:100%;display:block;transform-origin:center;}
-.jp-capacity span{position:absolute;right:8px;bottom:4px;font-size:10px;letter-spacing:.14em;}
+.jp-capacity span{position:absolute;right:8px;bottom:4px;font-size:15px;letter-spacing:.14em;}
 .jp-plan:hover .jp-capacity svg,.jp-plan:focus-within .jp-capacity svg{transform:perspective(500px) rotateX(8deg) rotateY(-8deg) scale(1.03);}
 .jp-capacity svg{transition:transform 420ms cubic-bezier(.2,.7,.2,1);}
 .jp-plan-head{min-height:145px;display:flex;flex-direction:column;gap:7px;}
 .jp-code{font-weight:800;font-size:22px;letter-spacing:.06em;}
-.jp-rec{font-size:10px;line-height:1.4;background:#d0e5ff;color:#17427b;border-radius:5px;align-self:start;padding:5px 7px;}
+.jp-rec{font-size:15px;line-height:1.4;background:#d0e5ff;color:#17427b;border-radius:5px;align-self:start;padding:5px 7px;}
 .jp-price{font-size:clamp(20px,1.75vw,34px);font-weight:750;letter-spacing:-.05em;overflow-wrap:anywhere;}
-.jp-plan-head small,.jp-details small,.jp-comparison small,.jp-meter-row small,.jp-result-summary small{display:block;font-size:11px;line-height:1.4;opacity:.84;}
+.jp-plan-head small,.jp-details small,.jp-comparison small,.jp-meter-row small,.jp-result-summary small{display:block;font-size:15px;line-height:1.4;opacity:.84;}
 .jp-feature-list,.jp-details dl{margin:0;display:grid;gap:8px;}
 .jp-feature-list>div,.jp-details dl>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;padding:8px 0;border-bottom:1px solid currentColor;border-bottom-color:#8198bf44;}
-.jp-feature-list dt,.jp-details dt{font-size:12px;line-height:1.5;overflow-wrap:anywhere;}
-.jp-feature-list dd,.jp-details dd{font-size:12px;font-weight:750;margin:0;text-align:right;}
-.jp-details summary{font-size:13px;font-weight:650;padding:10px 0;}
+.jp-feature-list dt,.jp-details dt{font-size:15px;line-height:1.5;overflow-wrap:anywhere;}
+.jp-feature-list dd,.jp-details dd{font-size:15px;font-weight:750;margin:0;text-align:right;}
+.jp-details summary{font-size:15px;font-weight:650;padding:10px 0;}
 .jp-details dt small{margin-top:5px;font-weight:400;}
 .jobseek .jp .jp-button{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;border:0;padding:12px 14px;min-height:44px;background:#0263f4;color:#fff;border-radius:10px;font-weight:650;text-align:left;transition:transform 180ms,background 180ms;white-space:normal;}
 .jobseek .jp .jp-button:hover{transform:translateY(-2px);background:#0754c7;}
@@ -42,9 +42,9 @@
 .jp-segment{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:#e8eef8;border-radius:12px;margin-bottom:16px;}
 .jp-segment button{border:0;border-radius:8px;background:transparent;color:#23446f;min-height:44px;padding:8px;font-weight:650;}
 .jp-segment button[aria-pressed=true]{background:#fff;color:#030f60;box-shadow:0 2px 8px #051b3b19;}
-.jp-help{font-size:12px!important;margin-bottom:16px!important;}
+.jp-help{font-size:15px!important;margin-bottom:16px!important;}
 .jp-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px;}
-.jp-control{display:flex;flex-direction:column;gap:8px;font-size:13px;font-weight:600;}
+.jp-control{display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:600;}
 .jp-control input:not([type=range]),.jp-control select{background:#f8faff;border:1px solid #bacde7;border-radius:8px;color:#102146;min-height:44px;padding:10px;width:100%;}
 .jp-control input[type=range]{width:100%;min-height:36px;accent-color:#0263f4;}
 .jp-control small{font-weight:400;line-height:1.3;}
@@ -57,29 +57,29 @@
 .jp-result-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:16px 0 24px;}
 .jp-result-summary>div{background:#ffffff0d;border:1px solid #7296c447;padding:10px;border-radius:10px;display:flex;flex-direction:column;gap:6px;}
 .jp-result-summary strong{font-size:16px;overflow-wrap:anywhere;}
-.jp-result-summary span{font-size:10px;}
+.jp-result-summary span{font-size:15px;}
 .jp-result h4{font-size:17px!important;margin:16px 0!important;}
 .jp-meter-list{display:grid;gap:11px;}
-.jp-meter-row>div:first-child{display:flex;gap:10px;justify-content:space-between;font-size:12px;align-items:start;}
+.jp-meter-row>div:first-child{display:flex;gap:10px;justify-content:space-between;font-size:15px;align-items:start;}
 .jp-meter-row strong{white-space:nowrap;text-align:right;font-weight:650;}
 .jp-meter{height:6px;background:#ffffff24;border-radius:12px;overflow:hidden;margin:6px 0 4px;}
 .jp-meter i{display:block;height:100%;border-radius:12px;background:linear-gradient(90deg,#0263f4,#54edff);transition:width 420ms cubic-bezier(.2,.7,.2,1);}
-.jp-gap{font-size:12px!important;margin:8px 0!important;color:#c5d9fc!important;}
+.jp-gap{font-size:15px!important;margin:8px 0!important;color:#c5d9fc!important;}
 .jp-result .jp-button{margin-top:18px;}
 .jp-table-scroll{overflow:auto;max-width:100%;max-height:75vh;margin-top:24px;border:1px solid var(--jp-line);border-radius:18px;background:white;}
-.jp-table-scroll table{border-collapse:separate;border-spacing:0;min-width:930px;width:100%;font-size:13px;}
+.jp-table-scroll table{border-collapse:separate;border-spacing:0;min-width:930px;width:100%;font-size:15px;}
 .jp-table-scroll th,.jp-table-scroll td{padding:13px;border-bottom:1px solid #d9e4f1;text-align:left;vertical-align:top;background:#fff;}
 .jp-table-scroll thead th{position:sticky;top:0;z-index:3;background:#e8f0fc;}
 .jp-table-scroll th:first-child{position:sticky;left:0;z-index:2;min-width:185px;width:24%;box-shadow:2px 0 3px #10214613;}
 .jp-table-scroll thead th:first-child{z-index:4;}
 .jp-table-scroll th:not(:first-child),.jp-table-scroll td{text-align:center;min-width:130px;}
 .jp-table-scroll th small,.jp-table-scroll td small{margin-top:5px;}
-.jp-table-scroll th button{border:1px solid #b3cbed;background:white;color:#0c3880;border-radius:7px;padding:8px;font-size:11px;min-height:40px;margin-top:8px;}
+.jp-table-scroll th button{border:1px solid #b3cbed;background:white;color:#0c3880;border-radius:7px;padding:8px;font-size:15px;min-height:40px;margin-top:8px;}
 .jp-table-scroll .jp-highlight{background:#e2f1ff!important;}
 .jp-table-scroll .jp-insufficient{color:#9b2d20;}
 .jp-table-scroll .jp-group th{background:#dce8f8;font-weight:750;}
 .jp-table-scroll summary{font-weight:650;}
-.jp-table-scroll details p{font-size:12px!important;margin-top:8px!important;}
+.jp-table-scroll details p{font-size:15px!important;margin-top:8px!important;}
 .jp-policy{margin-top:24px;padding:22px;border-left:3px solid #0263f4;background:#e6effb;display:grid;gap:10px;}
 .jp-how ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 0;}
 .jp-how li{border-top:2px solid #0263f4;padding:16px 4px;line-height:1.55;}
@@ -93,14 +93,43 @@
 @keyframes jp-result-in{from{opacity:.3;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
 @media(max-width:1350px){.jp-collection{grid-template-columns:repeat(3,minmax(0,1fr));}.jp-plan-max{grid-column:span 2;}.jp-plan-max .jp-capacity{aspect-ratio:4;}.jp-plan-head{min-height:125px;}}
 @media(max-width:900px){.jp-intro,.jp-assessment-grid{grid-template-columns:1fr;}.jp-collection{grid-template-columns:repeat(2,minmax(0,1fr));}.jp-plan-max{grid-column:auto;}.jp-plan-max .jp-capacity{aspect-ratio:2.05;}.jp-plan-custom{grid-column:span 2;}.jp-plan-custom .jp-capacity{aspect-ratio:4;}.jp-how ol{grid-template-columns:repeat(2,1fr);}}
-@media(max-width:560px){.jobseek .jp{padding:22px 16px 44px;}.jp-collection{grid-template-columns:1fr;}.jp-plan-custom{grid-column:auto;}.jp-plan-custom .jp-capacity,.jp-capacity{aspect-ratio:2.8;}.jp-plan-head{min-height:0;}.jp-price{font-size:32px;}.jp-fields,.jp-result-summary{grid-template-columns:1fr;}.jp-result-summary>div{display:grid;grid-template-columns:1fr 1fr;}.jp-how ol{grid-template-columns:1fr;}.jp-meter-row>div:first-child{font-size:11px;}.jp-table-scroll th:first-child{min-width:145px;}.jp-table-scroll table{min-width:835px;}}
+@media(max-width:560px){.jobseek .jp{padding:22px 16px 44px;}.jp-collection{grid-template-columns:1fr;}.jp-plan-custom{grid-column:auto;}.jp-plan-custom .jp-capacity,.jp-capacity{aspect-ratio:2.8;}.jp-plan-head{min-height:0;}.jp-price{font-size:32px;}.jp-fields,.jp-result-summary{grid-template-columns:1fr;}.jp-result-summary>div{display:grid;grid-template-columns:1fr 1fr;}.jp-how ol{grid-template-columns:1fr;}.jp-meter-row>div:first-child{font-size:15px;}.jp-table-scroll th:first-child{min-width:145px;}.jp-table-scroll table{min-width:835px;}}
 @media(prefers-reduced-motion:reduce){.jobseek .jp *, .jobseek .jp *::before,.jobseek .jp *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
 .jobseek .jp-preview-entry{background:#f3f7fd;display:flex;justify-content:center;padding:14px 20px;}
 .jp-collection{align-items:stretch;}
-.jp-feature-list dt small{display:block;font-size:10px;opacity:.8;margin-top:3px;}
+.jp-feature-list dt small{display:block;font-size:15px;opacity:.8;margin-top:3px;}
 .jp-plan>.jp-button{margin-top:auto;}
 .jp-table-scroll .jp-selected{box-shadow:inset 0 2px #0263f4;}
 
 .jp-guided{display:grid;gap:8px;margin:1rem 0}.jp-guided h3{margin:0;font-size:1.15rem}.jp-guided progress{width:100%;height:6px;accent-color:#1684f8}.jp-stage-nav{display:flex;gap:10px;margin:1rem 0}.jp-stage-nav button{flex:1;padding:12px;border:1px solid currentColor;border-radius:10px;background:transparent;color:inherit;font:inherit;cursor:pointer}.jp button:disabled{opacity:.45;cursor:not-allowed}
 
-.jp-dialog textarea{min-height:78px;resize:vertical;width:100%;padding:10px;border:1px solid #8795a9;border-radius:8px;background:#fff;color:#15243c}.jp-terms{display:flex;gap:5px;flex-wrap:wrap;align-items:center;font-size:13px;line-height:1.6}.jp-terms input{width:auto;accent-color:#066b95}.jp-dialog{max-height:90dvh;overflow:auto}.jp-dialog .jp-text-button{margin-top:8px}
+.jp-dialog textarea{min-height:78px;resize:vertical;width:100%;padding:10px;border:1px solid #8795a9;border-radius:8px;background:#fff;color:#15243c}.jp-terms{display:flex;gap:5px;flex-wrap:wrap;align-items:center;font-size:15px;line-height:1.6}.jp-terms input{width:auto;accent-color:#066b95}.jp-dialog{max-height:90dvh;overflow:auto}.jp-dialog .jp-text-button{margin-top:8px}
+
+/* Quota dialog and checkout */
+body:has(.jp-quota-dialog[open]){overflow:hidden;scrollbar-gutter:stable}
+.jobseek .jp .jp-quota-button{border:1px solid currentColor;color:inherit;background:transparent;border-radius:10px;padding:12px;min-height:48px;text-align:left;font-weight:650}.jp-plan .jp-quota-button{margin-top:auto}.jp-plan>.jp-button{margin-top:0}.jp-slider-line{display:grid;grid-template-columns:minmax(0,1fr) 82px;gap:12px;align-items:center}.jobseek .jp .jp-quota-dialog{width:min(94vw,790px);max-height:90dvh;padding:0;overflow:hidden;display:none}.jobseek .jp .jp-quota-dialog[open]{display:flex;flex-direction:column}.jp-quota-head,.jp-quota-dialog footer{padding:20px;flex:none;border-bottom:1px solid #d9e4f1;background:#fff}.jp-quota-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}.jp-quota-head h3{font-size:clamp(24px,4vw,38px)!important}.jp-quota-head .jp-kicker{margin-bottom:6px}.jp-quota-close{border:1px solid #bed2f0;border-radius:10px;padding:10px 14px;min-height:44px;background:#f3f7fd;color:#102146}.jp-quota-scroll{overflow-y:auto;overscroll-behavior:contain;min-height:0;padding:20px;display:grid;gap:24px}.jp-quota-scroll h4{font-size:20px;margin-bottom:12px!important}.jp-quota-scroll dl{margin:0}.jp-quota-scroll dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,27%);gap:14px;padding:12px 0;border-bottom:1px solid #d9e4f1}.jp-quota-scroll dt p{margin:5px 0!important}.jp-quota-scroll dd{margin:0;font-weight:700;text-align:right;overflow-wrap:anywhere}.jp-quota-dialog footer{border-top:1px solid #d9e4f1;border-bottom:0}.jp-checkout{min-height:60vh}.jp-checkout-card{max-width:720px;margin:24px auto;padding:clamp(20px,4vw,40px);background:#fff;border:1px solid #d9e4f1;border-radius:24px}.jp-checkout-card form{display:grid;gap:18px}.jp-checkout-card textarea{width:100%;min-height:90px;padding:12px;border:1px solid #bacde7;border-radius:8px;font:inherit}.jp-checkout-card h3{font-size:clamp(30px,5vw,52px)}.jp-meter-row strong{white-space:normal;overflow-wrap:anywhere}.jp-feature-list>div{grid-template-columns:minmax(0,1fr)}.jp-feature-list dd{text-align:left}.jp-result-summary{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.jp-fields{grid-template-columns:1fr}.jp-collection{grid-template-columns:repeat(3,minmax(0,1fr))}.jp-plan-max,.jp-plan-custom{grid-column:auto}.jp-plan-max .jp-capacity,.jp-plan-custom .jp-capacity{aspect-ratio:2.05}.jp-plan-head{min-height:155px}.jp-table-scroll th p{font-weight:400;margin-top:6px!important}.jobseek .jp :is(small,summary,label,button,input,select,textarea){font-size:max(15px,1em)}
+@media(max-width:900px){.jp-collection{grid-template-columns:repeat(2,minmax(0,1fr))}.jp-plan-head{min-height:0}}@media(max-width:560px){.jp-collection{grid-template-columns:1fr}.jp-quota-head,.jp-quota-scroll,.jp-quota-dialog footer{padding:15px}.jp-quota-scroll dl>div{grid-template-columns:1fr}.jp-quota-scroll dd{text-align:left}.jp-slider-line{grid-template-columns:minmax(0,1fr) 75px}.jp-table-scroll th:first-child{min-width:145px;width:145px}.jp-table-scroll th:first-child p{overflow-wrap:anywhere}}
+
+/* Claymorphism comparison: one semantic grid, five equal plan columns. */
+.jobseek .jp .jp-clay-wrap{background:radial-gradient(ellipse at 0% 0%,#b7d3ff80,transparent 42%),radial-gradient(ellipse at 100% 100%,#95baff70,transparent 40%),linear-gradient(150deg,#e9f2ff,#d7e6fd);border:1px solid #d5e3fa;border-radius:28px;padding:18px 12px;overflow-x:auto;overflow-y:hidden;max-width:100%;max-height:none;margin-top:24px;box-shadow:inset 0 1px 1px #fff,0 10px 28px #335c9b19;scrollbar-color:#8ab2ed #e3edfc;scrollbar-width:thin}
+.jobseek .jp .jp-clay-table{border-collapse:separate;border-spacing:9px 0;table-layout:fixed;width:100%;min-width:1110px;font-size:15px;color:#102146}
+.jobseek .jp .jp-clay-table col:first-child{width:26%}.jobseek .jp .jp-clay-table col:not(:first-child){width:14.8%}
+.jobseek .jp .jp-clay-table :is(th,td){position:static;min-width:0;width:auto;padding:3px 9px;background:linear-gradient(105deg,#f7fbff,#e7effc);border:0;box-shadow:none;text-align:center;vertical-align:middle;line-height:1.35}
+.jobseek .jp .jp-clay-table :is(th,td):first-child{text-align:left;position:sticky;left:0;z-index:2;background:#eaf2ff}
+.jobseek .jp .jp-clay-table thead th{vertical-align:top;padding:15px 9px 12px;border-radius:25px 25px 0 0;box-shadow:inset 0 1px 1px #fff}
+.jobseek .jp .jp-clay-table thead th:first-child{vertical-align:middle;padding:16px}
+.jobseek .jp .jp-clay-title{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.jobseek .jp .jp-clay-title strong{display:block;font-size:clamp(22px,2.1vw,30px);line-height:1.1;color:#102146}.jobseek .jp .jp-clay-title small{color:#405e89;display:block;margin-top:6px}
+.jobseek .jp .jp-clay-icon{display:grid;place-items:center;width:52px;height:52px;flex:none;border-radius:17px;background:linear-gradient(145deg,#fff,#dce9fe);box-shadow:5px 6px 12px #4b77bc27,-3px -3px 8px #ffffffd9,inset 0 1px 1px #fff;color:#075ad8;margin:0 auto 10px}.jobseek .jp .jp-clay-title .jp-clay-icon{margin:0}.jobseek .jp .jp-clay-icon svg{width:29px;height:29px}
+.jobseek .jp .jp-clay-plan-name{font-weight:800;font-size:21px;letter-spacing:-.035em;line-height:1.2;overflow-wrap:anywhere}.jobseek .jp .jp-clay-position{min-height:62px;display:grid;place-items:center;font-size:15px;line-height:1.3;margin:7px 0!important}.jobseek .jp .jp-clay-price{display:grid;align-content:center;min-height:62px;padding:8px 4px;border-radius:18px;background:linear-gradient(150deg,#fff,#e2ecfc);box-shadow:4px 5px 9px #4d76bb25,inset 0 1px 1px #fff;font-weight:800;font-size:clamp(16px,1.4vw,21px);overflow-wrap:anywhere;color:#102146}.jobseek .jp .jp-clay-price small{font-weight:500;font-size:15px;margin:0}
+.jobseek .jp .jp-clay-pill{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1px;min-height:43px;height:100%;padding:6px 8px;border-radius:15px;background:linear-gradient(145deg,#f9fcff,#e6eefc);box-shadow:2px 3px 6px #4d76bb17,inset 0 1px 1px #fff;font-weight:700;overflow-wrap:anywhere}.jobseek .jp .jp-clay-pill small{font-weight:500;margin:0;color:#46648c;opacity:1}.jobseek .jp .jp-clay-feature{display:flex;flex-direction:row;justify-content:flex-start;gap:8px;text-align:left;font-weight:650}.jobseek .jp .jp-clay-no{font-variant-numeric:tabular-nums;color:#4b6892;background:#dfeafb;border-radius:20px;padding:3px 6px;flex:none;font-size:15px}.jobseek .jp .jp-clay-feature svg{width:19px;height:19px;color:#1265db;flex:none}.jobseek .jp .jp-clay-feature span:last-child{flex:1;min-width:0}
+.jobseek .jp .jp-clay-table .jp-clay-popular{background:linear-gradient(120deg,#1968e2,#0846bb);color:#fff}.jobseek .jp .jp-clay-table .jp-clay-popular .jp-clay-pill{background:linear-gradient(140deg,#518cf0,#3274de);box-shadow:inset 0 1px 1px #8bb7ff80,0 3px 7px #00338136;color:#fff}.jobseek .jp .jp-clay-table .jp-clay-popular .jp-clay-pill small{color:#fff}.jobseek .jp .jp-clay-table .jp-clay-popular .jp-clay-icon{background:linear-gradient(145deg,#c9e3ff,#76adff);color:#064db5}.jobseek .jp .jp-clay-badge{min-height:24px;display:block;font-weight:700;color:#20569c;margin-bottom:7px;font-size:15px}.jobseek .jp .jp-clay-popular .jp-clay-badge{color:#fff}.jobseek .jp .jp-clay-insufficient .jp-clay-pill{outline:2px solid #b34534;outline-offset:-2px}.jobseek .jp .jp-clay-match .jp-clay-price{outline:2px solid #0876f0;outline-offset:2px}
+.jobseek .jp .jp-clay-table tfoot :is(th,td){padding:12px 9px 16px;border-radius:0 0 25px 25px}.jobseek .jp .jp-clay-table tfoot th{font-weight:500;color:#365581}.jobseek .jp .jp-clay-table .jp-clay-action{display:block;width:100%;border:0;background:linear-gradient(145deg,#fff,#dbe9fd);color:#12376c;border-radius:999px;min-height:46px;padding:10px 6px;font-size:15px;font-weight:750;box-shadow:3px 5px 10px #183a7629,inset 0 1px 1px #fff;white-space:normal}.jobseek .jp .jp-clay-popular .jp-clay-action{color:#0646bb;background:#fff}.jobseek .jp .jp-clay-table .jp-clay-action:disabled{opacity:.5}.jobseek .jp .jp-clay-check{color:#105acb;font-size:22px}.jobseek .jp .jp-clay-popular .jp-clay-check{color:#fff}.jobseek .jp .jp-clay-note{margin:12px 0!important;color:#34547d!important}
+/* Paginated quota dialog, not an expanded card or a long scrolling list. */
+.jobseek .jp .jp-quota-dialog{width:min(94vw,720px);max-height:calc(100dvh - 24px);border:1px solid #bdd4f7;box-shadow:0 20px 70px #051f604d}.jobseek .jp .jp-quota-body{padding:20px;min-height:0;overflow:auto;overscroll-behavior:contain;background:#f5f9ff}.jobseek .jp .jp-quota-body h4{font-size:20px;line-height:1.3;margin:0 0 10px}.jobseek .jp .jp-quota-body dl{margin:0;display:grid;gap:9px}.jobseek .jp .jp-quota-body dl>div{border:1px solid #d2e2f7;border-radius:14px;background:#fff;padding:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,25%);gap:10px;align-items:start}.jobseek .jp .jp-quota-body dt p{margin:5px 0!important}.jobseek .jp .jp-quota-body dt small{display:block;color:#48658c}.jobseek .jp .jp-quota-body dd{margin:0;text-align:right;font-weight:750;color:#0754bf;overflow-wrap:anywhere}.jobseek .jp .jp-quota-nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;margin:0 0 12px}.jobseek .jp .jp-quota-nav button{background:#eaf2ff;border:1px solid #b9d2f7;border-radius:10px;color:#123b7d;min-height:44px;padding:8px 12px;font-weight:700}.jobseek .jp .jp-quota-nav select{width:100%;min-height:44px;border:1px solid #b9d2f7;background:#fff;border-radius:10px;color:#102146;padding:7px}.jobseek .jp .jp-quota-head{gap:8px}.jobseek .jp .jp-quota-head h3{font-size:clamp(24px,4vw,36px)!important}.jobseek .jp .jp-quota-head .jp-kicker{letter-spacing:.05em}.jobseek .jp .jp-quota-body .jp-quota-count{margin:12px 0 0!important;color:#48658c;font-size:15px}.jobseek .jp .jp-quota-close{white-space:nowrap}.jobseek .jp .jp-quota-dialog footer{padding:12px 20px}.jobseek .jp .jp-quota-dialog footer p{margin-bottom:8px!important}
+@media(max-width:767px){.jobseek .jp .jp-clay-wrap{padding:10px 5px;border-radius:18px}.jobseek .jp .jp-clay-table{min-width:1040px}.jobseek .jp .jp-clay-table col:first-child{width:190px}.jobseek .jp .jp-clay-table col:not(:first-child){width:160px}.jobseek .jp .jp-clay-table :is(th,td):first-child{left:0;box-shadow:4px 0 7px #22498120}.jobseek .jp .jp-clay-title strong{font-size:21px}.jobseek .jp .jp-clay-feature{gap:5px;padding:6px}.jobseek .jp .jp-clay-feature svg{display:none}.jobseek .jp .jp-clay-feature span:last-child{overflow-wrap:anywhere}.jobseek .jp .jp-clay-no{padding:2px 4px}.jobseek .jp .jp-quota-body{padding:12px}.jobseek .jp .jp-quota-body dl>div{grid-template-columns:minmax(0,1fr);gap:4px;padding:10px}.jobseek .jp .jp-quota-body dd{text-align:left}.jobseek .jp .jp-quota-dialog footer{padding:12px}.jobseek .jp .jp-quota-nav{gap:4px}.jobseek .jp .jp-quota-nav button{padding:6px 9px}}
+
+.jobseek .jp .jp-capacity-lucide{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,#d4e8ff80,transparent 68%);min-height:92px}.jobseek .jp .jp-plan-icon{display:grid;place-items:center;width:76px;height:76px;max-width:100%;border-radius:22px;color:#0863da;background:linear-gradient(145deg,#fff,#d9e9ff);box-shadow:5px 7px 16px #4778ba38,-3px -3px 9px #ffffffaa,inset 0 1px 1px #fff}.jobseek .jp .jp-plan-icon svg{width:39px;height:39px;max-width:100%;max-height:100%}.jobseek .jp .jp-clay-badge{display:flex;justify-content:center;align-items:center;gap:5px}.jobseek .jp .jp-clay-badge svg{flex:none;color:#ffdc87}.jobseek .jp .jp-clay-check{width:21px;height:21px;flex:none}.jobseek .jp .jp-quota-close{display:flex;align-items:center;gap:5px}.jobseek .jp .jp-quota-nav button{display:grid;place-items:center}
+
+.jobseek .jp .jp-quota-dialog[open]{box-sizing:border-box;width:75vw;height:75vh;height:75dvh;max-width:75vw;max-height:75dvh;display:flex;flex-direction:column;overflow:hidden;margin:auto;inset:0;padding:0;border-radius:22px}
+.jobseek .jp .jp-quota-head{flex:none;padding:14px 20px;align-items:flex-start}.jobseek .jp .jp-quota-head .jp-kicker{font-size:15px;letter-spacing:.04em;margin:0 0 4px}.jobseek .jp .jp-quota-head h3{font-size:clamp(24px,3vw,34px)!important}.jobseek .jp .jp-quota-head p{margin:3px 0 0!important}.jobseek .jp .jp-quota-dialog footer{flex:none;padding:10px 20px}.jobseek .jp .jp-quota-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:14px 18px;scrollbar-width:thin}.jobseek .jp .jp-quota-body .jp-quota-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:start}.jobseek .jp .jp-quota-body .jp-quota-grid>div{display:flex;flex-direction:column;gap:5px;padding:10px 12px;border-radius:13px;min-width:0;min-height:88px;background:linear-gradient(145deg,#fff,#f1f6ff);box-shadow:2px 4px 9px #345a8b13;border:1px solid #d2e2f7}.jobseek .jp .jp-quota-grid dt{font-size:15px;line-height:1.3}.jobseek .jp .jp-quota-grid dd{font-size:15px;text-align:left;color:#0754bf;line-height:1.3;overflow-wrap:anywhere}.jobseek .jp .jp-quota-grid dd strong{font-size:21px}.jobseek .jp .jp-quota-grid dd small{display:inline;font-size:15px;font-weight:500;color:#48658c;opacity:1}.jobseek .jp .jp-quota-grid details{font-size:15px;color:#3b587e}.jobseek .jp .jp-quota-grid summary{font-size:15px;color:#1859a7;cursor:pointer}.jobseek .jp .jp-quota-grid details p{font-size:15px;margin:5px 0 0!important}.jobseek .jp .jp-quota-body .jp-quota-count{margin:0 0 10px!important;color:#48658c;font-size:15px}.jobseek .jp .jp-quota-close{padding:8px 10px;min-height:40px;flex:none}.jobseek .jp .jp-quota-dialog footer .jp-button{min-height:44px}
+@media(max-width:1050px){.jobseek .jp .jp-quota-body .jp-quota-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.jobseek .jp .jp-quota-body .jp-quota-grid{grid-template-columns:1fr}.jobseek .jp .jp-quota-head{padding:12px;gap:5px}.jobseek .jp .jp-quota-head .jp-kicker{letter-spacing:0}.jobseek .jp .jp-quota-body{padding:10px}.jobseek .jp .jp-quota-dialog footer{padding:10px}.jobseek .jp .jp-quota-close{padding:6px;gap:4px}.jobseek .jp .jp-quota-grid>div{min-height:0}}

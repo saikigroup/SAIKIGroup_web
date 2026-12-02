@@ -14,8 +14,8 @@
 .jobseek .scene.composition-archive .scene-copy h2{font-size:clamp(29px,3.5vw,52px);max-width:8ch}
 .jobseek .scene.composition-dialogue .scene-copy,.jobseek .scene.composition-transform .scene-copy{width:calc(100% - 48px);max-width:1080px;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:16px 30px;padding:22px 26px;border-radius:28px;background:linear-gradient(150deg,rgba(9,30,98,.95),rgba(6,18,76,.93));border:1px solid rgba(170,212,255,.18);box-shadow:0 24px 48px rgba(4,16,70,.25)}
 .jobseek .scene.composition-dialogue .scene-copy h2,.jobseek .scene.composition-transform .scene-copy h2{font-size:clamp(28px,3vw,40px);max-width:10ch;margin:0 0 2px}
-.jobseek .scene.composition-dialogue .scene-copy p,.jobseek .scene.composition-transform .scene-copy p{font-size:.92rem;color:#dce8ff;max-width:36ch}
-.jobseek .scene.composition-dialogue .feature-list,.jobseek .scene.composition-transform .feature-list{font-size:.88rem;color:#fff}
+.jobseek .scene.composition-dialogue .scene-copy p,.jobseek .scene.composition-transform .scene-copy p{font-size:max(15px,.92rem);color:#dce8ff;max-width:36ch}
+.jobseek .scene.composition-dialogue .feature-list,.jobseek .scene.composition-transform .feature-list{font-size:max(15px,.88rem);color:#fff}
 .jobseek .scene.composition-dialogue .scene-copy small,.jobseek .scene.composition-transform .scene-copy small{color:#bfd2ff}
 }
 @media(max-width:999px){

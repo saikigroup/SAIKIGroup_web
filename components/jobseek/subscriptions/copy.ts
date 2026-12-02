@@ -5,90 +5,91 @@ export const translations = {
 export const quickFields = [
   [
     "searches",
-    "How many times will you search for jobs per month?",
-    "Berapa kali Anda mencari lowongan pekerjaan dalam sebulan?"
+    "How often will you look for new jobs this month?",
+    "Dalam sebulan, kira-kira berapa kali kamu akan mencari lowongan baru?"
   ],
   [
     "vacancies",
-    "How many vacancies will you analyze per month?",
-    "Berapa lowongan yang ingin Anda analisis dalam sebulan?"
+    "How many vacancies do you want to check against your experience?",
+    "Berapa lowongan yang ingin kamu cek kecocokannya dengan pengalamanmu?"
   ],
   [
     "optimizations",
-    "How many times will you optimize your CV per month?",
-    "Berapa kali Anda ingin mengoptimasi CV dalam sebulan?"
+    "How many applications need your existing CV adjusted?",
+    "Untuk berapa lamaran kamu perlu menyesuaikan CV yang sudah ada?"
   ],
   [
     "cvs",
-    "How many targeted CVs will you create per month?",
-    "Berapa CV sesuai posisi target yang ingin Anda buat dalam sebulan?"
+    "How many new versions of your CV will you create?",
+    "Berapa versi CV baru yang ingin kamu buat untuk posisi berbeda?"
   ],
   [
     "positions",
-    "How many positions will you prepare interviews for per month?",
-    "Berapa posisi yang akan Anda persiapkan untuk interview dalam sebulan?"
+    "How many positions do you expect to prepare for this month?",
+    "Berapa posisi yang kira-kira akan kamu persiapkan untuk interview bulan ini?"
   ],
   [
     "batches",
-    "How many question sets will you generate per position?",
-    "Berapa set pertanyaan yang ingin Anda buat untuk setiap posisi?"
+    "How many sets of practice questions per position?",
+    "Untuk setiap posisi, berapa set pertanyaan latihan yang kamu butuhkan?"
   ],
   [
     "answers",
-    "How many answers will you prepare per position?",
-    "Berapa jawaban yang ingin Anda siapkan untuk setiap posisi?"
+    "How many answers would you like to practise or refine per position?",
+    "Untuk setiap posisi, berapa jawaban yang ingin kamu latih atau perbaiki?"
   ],
   [
     "audioSessions",
-    "How many audio practice sessions per month?",
-    "Berapa kali Anda akan berlatih dengan audio dalam sebulan?"
+    "How often will you practise with audio this month?",
+    "Dalam sebulan, berapa kali kamu ingin latihan menggunakan audio?"
   ],
   [
     "audioMinutes",
-    "How many minutes per audio session?",
-    "Berapa menit durasi setiap sesi audio?"
+    "How long is a typical audio session, in minutes?",
+    "Biasanya berapa menit durasi satu sesi latihan audio?"
   ],
   [
     "knowledge",
-    "How many professional topics will you study per month?",
-    "Berapa topik pengetahuan profesional yang ingin Anda pelajari dalam sebulan?"
+    "How many professional topics do you want to study this month?",
+    "Berapa topik profesional yang ingin kamu pelajari bulan ini?"
   ],
   [
     "research",
-    "How many web research requests per month?",
-    "Berapa kali Anda membutuhkan riset web dalam sebulan?"
+    "How many topics need additional online research?",
+    "Berapa topik yang perlu kamu riset dari sumber online?"
   ],
   [
     "imports",
-    "How many CV imports per month?",
-    "Berapa kali Anda akan mengimpor CV dalam sebulan?"
+    "How often will you add or update your CV in the app?",
+    "Berapa kali kamu akan memasukkan atau memperbarui CV di aplikasi?"
   ],
   [
     "gaps",
-    "How often will you analyze gaps in your career profile per month?",
-    "Berapa kali Anda ingin menganalisis kelengkapan profil karier dalam sebulan?"
+    "How often will you check for gaps in your career profile?",
+    "Berapa kali kamu ingin mengecek informasi karier yang masih kurang?"
   ],
   [
     "conversations",
-    "How many AI career discussion responses per month?",
-    "Berapa respons AI yang Anda perlukan untuk diskusi karier dalam sebulan?"
+    "How many AI replies might you need to discuss your career experiences?",
+    "Saat berdiskusi tentang pengalaman karier, kira-kira berapa respons AI yang kamu perlukan?"
   ],
   [
     "experiences",
-    "How many experiences will you structure per month?",
-    "Berapa pengalaman kerja yang ingin Anda susun dengan AI dalam sebulan?"
+    "How many work or project experiences will you organize?",
+    "Berapa pengalaman kerja atau proyek yang ingin kamu susun agar siap diceritakan?"
   ],
   [
     "excel",
-    "How many Excel experience files will you map per month?",
-    "Berapa file Excel pengalaman kerja yang ingin Anda petakan dalam sebulan?"
+    "How many Excel experience files will you import?",
+    "Berapa file Excel riwayat pengalaman yang ingin kamu masukkan?"
   ],
   [
     "connectionTests",
-    "How many AI connection tests per month?",
-    "Berapa kali Anda ingin menguji koneksi AI dalam sebulan?"
+    "How often will you check the AI connection?",
+    "Berapa kali kamu kira-kira perlu mengecek koneksi AI?"
   ]
 ] as const;
+export const quickLimits:Record<string,number> = {"searches":50,"vacancies":100,"optimizations":50,"cvs":25,"positions":30,"batches":15,"answers":50,"audioSessions":30,"audioMinutes":60,"knowledge":75,"research":15,"imports":10,"gaps":10,"conversations":75,"experiences":25,"excel":10,"connectionTests":25};
 export const presets = [
  {en:'First-time Job Seeker',id:'Pencari kerja pemula',v:[3,3,1,1,1,1,10,1,15,2,1,1,1,3,1,0,1]},
  {en:'Fresh Graduate',id:'Fresh Graduate',v:[6,6,3,2,3,1,15,4,15,5,2,1,1,3,1,0,1]},

@@ -21,6 +21,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
+  for(const locale of locales){pages.push({url:`${baseUrl}/${locale}/jobseek-studio/demo`,lastModified:new Date(),changeFrequency:'monthly',priority:0.7});if(process.env.JOBSEEK_WEB_ENABLED==='1')pages.push({url:`${baseUrl}/${locale}/jobseek-studio/pricing`,lastModified:new Date(),changeFrequency:'monthly',priority:0.8});}
+
   // Dynamic project detail pages
   const projectSlugs = getAllProjectSlugs();
   for (const slug of projectSlugs) {

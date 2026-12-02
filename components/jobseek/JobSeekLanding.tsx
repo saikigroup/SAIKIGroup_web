@@ -9,12 +9,10 @@ import { Challenge } from './sections/Challenge';
 import { Manifesto } from './sections/Manifesto';
 import { FeatureAtlas } from './sections/FeatureAtlas';
 import { FeatureShowcase } from './sections/FeatureShowcase';
-import { ProductWalkthrough } from './sections/ProductWalkthrough';
 import { CareerWorkflow } from './sections/CareerWorkflow';
 import { PersonaShowcase } from './sections/PersonaShowcase';
 import { Technology } from './sections/Technology';
 import { Access } from './sections/Access';
-import { PricingPreview } from './subscriptions/PricingPreview';
 import { FAQ } from './sections/FAQ';
 import { FinalCTA } from './sections/FinalCTA';
 import './styles/reference.css';
@@ -22,6 +20,7 @@ import './styles/ticker.css';
 import './styles/refinements.css';
 import './styles/logo.css';
 import './styles/integration.css';
+import './styles/subpages.css';
 
 export function JobSeekLanding({ locale }: { locale: Locale }) {
   const id = locale === 'id';
@@ -35,8 +34,8 @@ export function JobSeekLanding({ locale }: { locale: Locale }) {
         </a>
         <nav aria-label={id ? 'Navigasi produk' : 'Product navigation'}>
           <a href="#discovery">{id ? 'Fitur' : 'Features'}</a>
-          <a href="#walkthrough">{id ? 'Simulasi' : 'Explore demo'}</a>
-          <a href="#access">{id ? 'Akses' : 'Access'}</a>{subscriptionEnabled && <a href="#pricing">{id ? 'Paket' : 'Pricing'}</a>}
+          <Link href={`/${locale}/jobseek-studio/demo`}>{id ? 'Simulasi' : 'Explore demo'}</Link>
+          <a href="#access">{id ? 'Akses' : 'Access'}</a>{subscriptionEnabled && <Link href={`/${locale}/jobseek-studio/pricing`}>{id ? 'Paket' : 'Pricing'}</Link>}
         </nav>
         <div className="navright">
           <LanguageSwitch locale={locale} className="nav-language" />
@@ -44,17 +43,17 @@ export function JobSeekLanding({ locale }: { locale: Locale }) {
         </div>
       </div>
       <Hero locale={locale} />
-      {subscriptionEnabled && <div className="jp-preview-entry"><a href="#pricing" className="button">{id ? 'Lihat paket langganan' : 'Explore subscription plans'}</a></div>}
+      {subscriptionEnabled && <div className="jp-preview-entry"><Link href={`/${locale}/jobseek-studio/pricing`} className="button">{id ? 'Lihat paket langganan' : 'Explore subscription plans'}</Link></div>}
       <Ticker locale={locale} />
       <Challenge locale={locale} />
       <Manifesto locale={locale} />
       <FeatureAtlas locale={locale} />
       <FeatureShowcase locale={locale} />
-      <ProductWalkthrough locale={locale} />
+      <section className="pad js-page-entry" id="walkthrough"><div><span className="chapter">{id?'SIMULASI INTERAKTIF':'INTERACTIVE DEMO'}</span><h2>{id?'Coba JobSeek Studio langsung.':'Try JobSeek Studio for yourself.'}</h2><p>{id?'Analisis CV dan lowongan, latihan interview, serta susun jawaban dalam Practice Lab.':'Explore CV and vacancy analysis, interview practice and answer refinement in the Practice Lab.'}</p><Link className="button" href={`/${locale}/jobseek-studio/demo`}>{id?'Buka Practice Lab':'Open Practice Lab'} ↗</Link></div>{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/images/jobseek/illustrations/mock-interview.webp" alt="" loading="lazy" width={850} height={600}/></section>
       <CareerWorkflow locale={locale} />
       <PersonaShowcase locale={locale} />
       <Technology locale={locale} />
-      {subscriptionEnabled && <PricingPreview locale={locale} />}
+      {subscriptionEnabled && <section className="pad js-page-entry" id="pricing"><div><span className="chapter">{id?'PAKET LISENSI':'LICENSE PLANS'}</span><h2>{id?'Pilih kapasitas yang sesuai.':'Choose the capacity you need.'}</h2><p>{id?'Bandingkan lima paket, lihat semua kuota AI dan hitung perkiraan kebutuhanmu.':'Compare five plans, inspect every AI quota and estimate your needs.'}</p><Link className="button" href={`/${locale}/jobseek-studio/pricing`}>{id?'Bandingkan paket':'Compare plans'} ↗</Link></div>{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/images/jobseek/illustrations/career-growth.webp" alt="" loading="lazy" width={850} height={600}/></section>}
       <Access locale={locale} />
       <FAQ locale={locale} />
       <FinalCTA locale={locale} />
