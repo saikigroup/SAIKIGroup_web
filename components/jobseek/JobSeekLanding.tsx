@@ -21,12 +21,13 @@ import './styles/refinements.css';
 import './styles/logo.css';
 import './styles/integration.css';
 import './styles/subpages.css';
+import './styles/route-motion.css';
 
 export function JobSeekLanding({ locale }: { locale: Locale }) {
   const id = locale === 'id';
   const subscriptionEnabled = process.env.JOBSEEK_WEB_ENABLED === '1';
   return (
-    <div className="jobseek" id="jobseek-landing" lang={locale}>
+    <div className="jobseek js-route-enter" id="jobseek-landing" lang={locale}>
       <div className="nav" data-jobseek-header="true" aria-label="JobSeek Studio">
         <a href="#top" className="official-brand" aria-label="JobSeek Studio">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -35,7 +36,7 @@ export function JobSeekLanding({ locale }: { locale: Locale }) {
         <nav aria-label={id ? 'Navigasi produk' : 'Product navigation'}>
           <a href="#discovery">{id ? 'Fitur' : 'Features'}</a>
           <Link href={`/${locale}/jobseek-studio/demo`}>{id ? 'Simulasi' : 'Explore demo'}</Link>
-          <a href="#access">{id ? 'Akses' : 'Access'}</a>{subscriptionEnabled && <Link href={`/${locale}/jobseek-studio/pricing`}>{id ? 'Paket' : 'Pricing'}</Link>}
+          {subscriptionEnabled && <Link href={`/${locale}/jobseek-studio/pricing`}>{id ? 'Paket' : 'Pricing'}</Link>}
         </nav>
         <div className="navright">
           <LanguageSwitch locale={locale} className="nav-language" />

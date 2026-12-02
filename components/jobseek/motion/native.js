@@ -8,8 +8,8 @@ export function initializeNative(root, locale) {
   const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
   const scenes = $$('.scene'), films = $$('.film'), nodes = $$('.orbit-node'), tabs = $$('[role=tab]');
   const stage = $('#stage'), prev = $('#prev'), next = $('#next'), journey = $('.journey');
-  let active = 0, chosen = 0, personaIndex = 0, adapter = null;
-  let tickerObserver, personaObserver;
+  let active = 0, chosen = 0, adapter = null;
+  let tickerObserver;
   const motion = () => reduced.matches ? 'auto' : 'smooth';
   function sync(i) {
     active = clamp(i, 0, scenes.length - 1);
@@ -54,17 +54,6 @@ export function initializeNative(root, locale) {
   function demo(i, focus = false) { if(!tabs.length)return; tabs.forEach((b,j) => { b.setAttribute('aria-selected', String(i===j)); b.tabIndex = i===j ? 0 : -1; $(`#${b.getAttribute('aria-controls')}`).hidden = i !== j; }); const tab=tabs[i], strip=tab.parentElement; if(strip.scrollWidth>strip.clientWidth+2) strip.scrollTo({left:Math.max(0,tab.offsetLeft-strip.offsetLeft-strip.clientWidth/2+tab.clientWidth/2),behavior:motion()}); if(focus) tab.focus({preventScroll:true}); }
   tabs.forEach((tab,i) => { listen(tab,'click',()=>demo(i)); listen(tab,'keydown',e=>{let j=i;if(['ArrowRight','ArrowDown'].includes(e.key))j=(i+1)%tabs.length;else if(['ArrowLeft','ArrowUp'].includes(e.key))j=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=tabs.length-1;else return;e.preventDefault();demo(j,true);}); });
   initializePractice(root, locale, listen);
-  const people = $('.people'), persons = $$('.person');
-  const controls = $('.persona-controls');
-  const pagination = $('.persona-pagination');
-  function personaGo(i) {
-    personaIndex = clamp(i, 0, persons.length-1);
-    if(adapter) adapter.persona(personaIndex);
-    else if (people.scrollWidth > people.clientWidth + 2) people.scrollTo({left:persons[personaIndex].offsetLeft - people.offsetLeft,behavior:motion()});
-    pagination.textContent = `${personaIndex + 1} / ${persons.length}`;
-  }
-  listen($('.persona-prev'),'click',()=>personaGo(personaIndex-1)); listen($('.persona-next'),'click',()=>personaGo(personaIndex+1));
-  controls.hidden = false; personaGo(0);
   const reel = $('.feature-reel'), reelCards = $$('.reel-card'), reelBack = $('.reel-back'), reelControls = $('.reel-controls'), reelPause = $('.reel-pause');
   let reelIndex = 0, reelTimer = 0, reelVisible = !('IntersectionObserver' in window), reelPaused = false, reelHover = false, reelFocus = false, reelTouchX = 0, reelTouchY = 0;
   const reelCount = reelCards.length;
@@ -108,8 +97,7 @@ export function initializeNative(root, locale) {
     if('IntersectionObserver' in window){tickerObserver=new IntersectionObserver(entries=>{reelVisible=entries[0].isIntersecting;scheduleReel();});tickerObserver.observe(reel);}else scheduleReel();
   }
   root.classList.add('enhanced'); sync(0); choose(0); demo(0);
-  if('IntersectionObserver' in window){personaObserver=new IntersectionObserver(entries=>{if(adapter)return;entries.forEach(e=>{if(e.intersectionRatio>.75&&people.scrollWidth>people.clientWidth+2){personaIndex=persons.indexOf(e.target);pagination.textContent=`${personaIndex+1} / ${persons.length}`;}});},{root:people,threshold:.75});persons.forEach(p=>personaObserver.observe(p));}
-  return { get active(){return active;}, get personaIndex(){return personaIndex;}, sync, syncPersona(i){personaIndex=i;pagination.textContent=`${i+1} / ${persons.length}`;}, setAdapter(a){adapter=a;}, destroy(){abort.abort();tickerObserver?.disconnect();personaObserver?.disconnect();root.classList.remove('enhanced','library-motion');scenes.forEach(s=>{s.classList.remove('active');s.removeAttribute('aria-hidden');s.inert=false;});$('.dial-progress')?.remove();$('.dial-dot')?.remove();stopReel();if(reel){delete reel.dataset.ready;reelCards.forEach(c=>{delete c.dataset.slot;delete c.dataset.jump;c.removeAttribute('aria-hidden');});reelBack.hidden=true;reelControls.hidden=true;}controls.hidden=true; } };
+  return { get active(){return active;}, sync, setAdapter(a){adapter=a;}, destroy(){abort.abort();tickerObserver?.disconnect();root.classList.remove('enhanced','library-motion');scenes.forEach(s=>{s.classList.remove('active');s.removeAttribute('aria-hidden');s.inert=false;});$('.dial-progress')?.remove();$('.dial-dot')?.remove();stopReel();if(reel){delete reel.dataset.ready;reelCards.forEach(c=>{delete c.dataset.slot;delete c.dataset.jump;c.removeAttribute('aria-hidden');});reelBack.hidden=true;reelControls.hidden=true;}} };
 }
 
 // Public practice lab: deterministic, local-only text analysis. No network or storage.

@@ -3,13 +3,15 @@ import { db,bucket,rpc,unseal,origin } from './server';
 import { renderMail } from './mail-render.mjs';
 type SecretRow={ciphertext:string;nonce:string;auth_tag:string;encryption_key_version:string};
 type Claim={event:{id:string;lease_id:string;template_code:string;recipient_email:string;cc:string[];recipient_kind:string};order:{id:string;status:string;customer_id:string;customer_email:string};vault:(SecretRow&{customer_id:string})|null;envelope:(SecretRow&{outbox_id:string})|null;assignment:unknown;template:unknown;payment:unknown;proof:unknown};
+function smtpTransport(){const user=process.env.SMTP_USER,pass=process.env.SMTP_PASS;if(!user||!pass)return null;const port=Number(process.env.SMTP_PORT||587);if(!Number.isInteger(port)||port<1||port>65535)return null;return nodemailer.createTransport({host:process.env.SMTP_HOST||'smtp.gmail.com',port,secure:process.env.SMTP_SECURE==='true'||port===465,auth:{user,pass},connectionTimeout:10000,greetingTimeout:10000,socketTimeout:20000});}
+export async function verifySmtpConnection(){const transport=smtpTransport();if(!transport)return 'NOT_CONFIGURED';try{await transport.verify();return 'PASS';}catch{return 'FAIL';}finally{transport.close();}}
 export async function runWorker(){
  const tick=await rpc('tick');let cleaned=0,accepted=0,failed=0;
  const stale=await rpc<{id:string;object_path:string}[]>('stale_uploads');
  for(const x of stale){const {error}=await db().storage.from(bucket).remove([x.object_path]);if(!error){await rpc('mark_upload_clean',{p_id:x.id});cleaned++;}}
  if(process.env.JOBSEEK_EMAIL_ENABLED!=='1')return {tick,cleaned,accepted,failed,email:'disabled'};
- const user=process.env.SMTP_USER,pass=process.env.SMTP_PASS;if(!user||!pass)return {tick,cleaned,accepted,failed,email:'not_configured'};
- const port=Number(process.env.SMTP_PORT||587);const transport=nodemailer.createTransport({host:process.env.SMTP_HOST||'smtp.gmail.com',port,secure:process.env.SMTP_SECURE==='true'||port===465,auth:{user,pass},connectionTimeout:10000,greetingTimeout:10000,socketTimeout:20000});
+ const transport=smtpTransport();if(!transport)return {tick,cleaned,accepted,failed,email:'not_configured'};
+ const user=process.env.SMTP_USER!;
  // One event per invocation: avoids a serverless deadline during SMTP transfer.
  const c=await rpc<Claim|null>('claim_email');if(!c)return {tick,cleaned,accepted,failed,email:'empty'};
  let result='PERMANENT_FAILURE',error:string|null='RENDER_FAILED';let message:ReturnType<typeof renderMail>|null=null;
