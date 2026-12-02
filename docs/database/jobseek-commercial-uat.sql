@@ -44,7 +44,7 @@ BEGIN
 END;$$;
 CREATE OR REPLACE FUNCTION public.saikiweb_jobseek_uat_scenario(p_actor uuid) RETURNS jsonb
 LANGUAGE plpgsql SECURITY DEFINER SET search_path='' AS $$
-DECLARE ord uuid; req uuid:=gen_random_uuid(); bank uuid; outbox uuid:=gen_random_uuid(); tok bytea:=sha256(convert_to(gen_random_uuid()::text,'UTF8')); tok2 bytea:=sha256(convert_to(gen_random_uuid()::text,'UTF8')); u uuid; proof uuid; a uuid; res jsonb; claim jsonb; version text; start_j timestamp:=(now() AT TIME ZONE 'Asia/Jakarta')::date::timestamp; end_j timestamp; today_j date:=(now() AT TIME ZONE 'Asia/Jakarta')::date; n integer:=0; email_id uuid; email_lease uuid; status_code text; qa_ok boolean:=false;
+DECLARE ord uuid; req uuid:=gen_random_uuid(); bank uuid; outbox uuid:=gen_random_uuid(); tok bytea:=sha256(convert_to(gen_random_uuid()::text,'UTF8')); tok2 bytea:=sha256(convert_to(gen_random_uuid()::text,'UTF8')); u uuid; proof uuid; a uuid; res jsonb; claim jsonb; version text; start_j timestamp:=(now() AT TIME ZONE 'Asia/Jakarta')::date::timestamp; end_j timestamp; today_j date:=(now() AT TIME ZONE 'Asia/Jakarta')::date; n integer:=0; email_id uuid; email_lease uuid; status_code text; qa_ok boolean:=false; qa_stage text:='order_payment_license'; settled boolean; observed_status text; observed_next timestamptz; observed_lease uuid; second_id uuid;
 BEGIN
  PERFORM saikiweb_jobseek_private.require_admin(p_actor);
  SELECT current_catalog_version INTO STRICT version FROM public.saikiweb_jobseek_settings WHERE singleton AND NOT ordering_enabled AND NOT email_delivery_enabled AND current_catalog_version=desktop_reviewed_version FOR UPDATE;
@@ -81,12 +81,35 @@ BEGIN
   PERFORM public.saikiweb_jobseek_tick(); PERFORM public.saikiweb_jobseek_tick();
   IF (SELECT status FROM public.saikiweb_jobseek_orders WHERE id=ord)<>'ACTIVE' OR (SELECT count(*) FROM saikiweb_jobseek_private.email_outbox WHERE license_assignment_id=a AND template_code='RENEWAL_REMINDER')<>1 THEN RAISE EXCEPTION 'QA renewal idempotency'; END IF; n:=n+1;
   IF public.saikiweb_jobseek_claim_email() IS NOT NULL THEN RAISE EXCEPTION 'QA disabled delivery'; END IF; n:=n+1;
+  -- Retry and ambiguous-settlement assertions use only synthetic outbox rows.
+  -- Explicit fixture allowance keeps this scenario independent of the commercial max-attempts setting.
+  qa_stage:='retry_fixture';
+  UPDATE saikiweb_jobseek_private.email_outbox SET max_attempts=GREATEST(max_attempts,2) WHERE order_id=ord AND status='QUEUED';
   UPDATE public.saikiweb_jobseek_settings SET email_delivery_enabled=true WHERE singleton;
-  claim:=public.saikiweb_jobseek_claim_email(); IF claim IS NULL THEN RAISE EXCEPTION 'QA claim'; END IF;
-  email_id:=(claim->'event'->>'id')::uuid;email_lease:=(claim->'event'->>'lease_id')::uuid;
-  IF NOT public.saikiweb_jobseek_settle_email(email_id,email_lease,'RETRYABLE','SMTP_TEMPORARY') OR (SELECT status FROM saikiweb_jobseek_private.email_outbox WHERE id=email_id)<>'RETRY_WAIT' THEN RAISE EXCEPTION 'QA retry'; END IF; n:=n+1;
-  claim:=public.saikiweb_jobseek_claim_email(); IF claim IS NULL THEN RAISE EXCEPTION 'QA second claim'; END IF;
-  IF NOT public.saikiweb_jobseek_settle_email((claim->'event'->>'id')::uuid,(claim->'event'->>'lease_id')::uuid,'AMBIGUOUS','ACCEPTANCE_UNKNOWN') THEN RAISE EXCEPTION 'QA ambiguous'; END IF; n:=n+1;
+  qa_stage:='first_claim';
+  claim:=public.saikiweb_jobseek_claim_email();
+  IF claim IS NULL OR (claim->'event'->>'order_id')::uuid IS DISTINCT FROM ord THEN RAISE EXCEPTION 'QA claim'; END IF;
+  email_id:=(claim->'event'->>'id')::uuid; email_lease:=(claim->'event'->>'lease_id')::uuid;
+  qa_stage:='retry_settlement';
+  settled:=public.saikiweb_jobseek_settle_email(email_id,email_lease,'RETRYABLE','SMTP_TEMPORARY');
+  IF settled IS DISTINCT FROM true THEN RAISE EXCEPTION 'QA retry settlement rejected'; END IF;
+  -- Separate statement is essential: do not combine a mutating function and a status subquery in one expression.
+  qa_stage:='retry_state';
+  SELECT status,next_attempt_at,lease_id INTO STRICT observed_status,observed_next,observed_lease FROM saikiweb_jobseek_private.email_outbox WHERE id=email_id;
+  IF observed_status IS DISTINCT FROM 'RETRY_WAIT' OR observed_next IS NULL OR observed_next<=clock_timestamp() OR observed_lease IS NOT NULL THEN RAISE EXCEPTION 'QA retry state'; END IF;
+  n:=n+1;
+  qa_stage:='second_claim';
+  claim:=public.saikiweb_jobseek_claim_email();
+  IF claim IS NULL OR (claim->'event'->>'order_id')::uuid IS DISTINCT FROM ord THEN RAISE EXCEPTION 'QA second claim'; END IF;
+  second_id:=(claim->'event'->>'id')::uuid;
+  IF second_id IS NOT DISTINCT FROM email_id THEN RAISE EXCEPTION 'QA premature retry'; END IF;
+  qa_stage:='ambiguous_settlement';
+  settled:=public.saikiweb_jobseek_settle_email(second_id,(claim->'event'->>'lease_id')::uuid,'AMBIGUOUS','ACCEPTANCE_UNKNOWN');
+  IF settled IS DISTINCT FROM true THEN RAISE EXCEPTION 'QA ambiguous settlement rejected'; END IF;
+  qa_stage:='ambiguous_state';
+  SELECT status,next_attempt_at,lease_id INTO STRICT observed_status,observed_next,observed_lease FROM saikiweb_jobseek_private.email_outbox WHERE id=second_id;
+  IF observed_status IS DISTINCT FROM 'AMBIGUOUS' OR observed_next IS NOT NULL OR observed_lease IS NOT NULL THEN RAISE EXCEPTION 'QA ambiguous state'; END IF;
+  n:=n+1;
   IF n<>13 THEN RAISE EXCEPTION 'QA counter'; END IF;
   qa_ok:=true;
   RAISE EXCEPTION USING ERRCODE='ZX001',MESSAGE='rollback synthetic scenario';
@@ -94,7 +117,7 @@ BEGIN
  END;
  IF EXISTS(SELECT 1 FROM public.saikiweb_jobseek_orders) OR EXISTS(SELECT 1 FROM saikiweb_jobseek_private.email_outbox) OR EXISTS(SELECT 1 FROM saikiweb_jobseek_private.upload_reservations) OR EXISTS(SELECT 1 FROM public.saikiweb_jobseek_settings WHERE ordering_enabled OR email_delivery_enabled) THEN RAISE EXCEPTION 'Synthetic scenario left changes'; END IF;
  PERFORM public.saikiweb_jobseek_uat_record(p_actor,'database_scenario',CASE WHEN qa_ok THEN 'PASS' ELSE 'FAIL' END);
- RETURN jsonb_build_object('status',CASE WHEN qa_ok THEN 'PASS' ELSE 'FAIL' END,'checks_passed',n,'checks_expected',13,'rolled_back',true,'sqlstate',status_code);
+ RETURN jsonb_build_object('status',CASE WHEN qa_ok THEN 'PASS' ELSE 'FAIL' END,'checks_passed',n,'checks_expected',13,'rolled_back',true,'sqlstate',status_code,'failure_stage',CASE WHEN qa_ok THEN NULL ELSE qa_stage END);
 END;$$;
 REVOKE ALL ON FUNCTION public.saikiweb_jobseek_uat_record(uuid,text,text),public.saikiweb_jobseek_uat_read(uuid),public.saikiweb_jobseek_uat_disable(uuid),public.saikiweb_jobseek_uat_scenario(uuid) FROM PUBLIC,anon,authenticated,service_role;
 GRANT EXECUTE ON FUNCTION public.saikiweb_jobseek_uat_record(uuid,text,text),public.saikiweb_jobseek_uat_read(uuid),public.saikiweb_jobseek_uat_disable(uuid),public.saikiweb_jobseek_uat_scenario(uuid) TO service_role;
