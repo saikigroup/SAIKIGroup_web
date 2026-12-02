@@ -1,7 +1,6 @@
 import Link from 'next/link';
-import { LanguageSwitch } from '@/components/layout/LanguageSwitch';
 import type { Locale } from '@/lib/i18n';
-import { jobseekContactHref } from './links';
+import { JobSeekHeader } from './JobSeekHeader';
 import { MotionController } from './motion/MotionController';
 import { Hero } from './sections/Hero';
 import { Ticker } from './sections/Ticker';
@@ -28,21 +27,7 @@ export function JobSeekLanding({ locale }: { locale: Locale }) {
   const subscriptionEnabled = process.env.JOBSEEK_WEB_ENABLED === '1';
   return (
     <div className="jobseek js-route-enter" id="jobseek-landing" lang={locale}>
-      <div className="nav" data-jobseek-header="true" aria-label="JobSeek Studio">
-        <a href="#top" className="official-brand" aria-label="JobSeek Studio">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/jobseek/brand/wordmark-dark.svg" alt="JobSeek Studio" width={200} height={50} />
-        </a>
-        <nav aria-label={id ? 'Navigasi produk' : 'Product navigation'}>
-          <a href="#discovery">{id ? 'Fitur' : 'Features'}</a>
-          <Link href={`/${locale}/jobseek-studio/demo`}>{id ? 'Simulasi' : 'Explore demo'}</Link>
-          {subscriptionEnabled && <Link href={`/${locale}/jobseek-studio/pricing`}>{id ? 'Paket' : 'Pricing'}</Link>}
-        </nav>
-        <div className="navright">
-          <LanguageSwitch locale={locale} className="nav-language" />
-          <Link className="navcta" href={jobseekContactHref(locale, 'navigation')}>{id ? 'Hubungi kami' : 'Contact us'}</Link>
-        </div>
-      </div>
+      <JobSeekHeader locale={locale} view="landing" subscriptionEnabled={subscriptionEnabled} />
       <Hero locale={locale} />
       {subscriptionEnabled && <div className="jp-preview-entry"><Link href={`/${locale}/jobseek-studio/pricing`} className="button">{id ? 'Lihat paket langganan' : 'Explore subscription plans'}</Link></div>}
       <Ticker locale={locale} />
