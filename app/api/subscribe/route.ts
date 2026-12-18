@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getSupabase, TABLES } from '@/lib/supabase';
+import { getSupabaseAdmin, TABLES } from '@/lib/supabase';
 import crypto from 'crypto';
 
 export async function POST(request: NextRequest) {
@@ -17,7 +17,7 @@ export async function POST(request: NextRequest) {
     const validLocales = ['id', 'en'];
     const safeLocale = validLocales.includes(locale) ? locale : 'id';
 
-    const supabase = getSupabase();
+    const supabase = getSupabaseAdmin();
     if (!supabase) {
       console.warn('Supabase not configured. Subscription logged.');
       console.log('Subscribe:', { email: normalizedEmail, name, locale });
