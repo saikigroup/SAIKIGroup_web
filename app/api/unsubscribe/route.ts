@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getSupabase, TABLES } from '@/lib/supabase';
+import { getSupabaseAdmin, TABLES } from '@/lib/supabase';
 
 export async function GET(request: NextRequest) {
   const token = request.nextUrl.searchParams.get('token');
@@ -10,7 +10,7 @@ export async function GET(request: NextRequest) {
     );
   }
 
-  const supabase = getSupabase();
+  const supabase = getSupabaseAdmin();
   if (!supabase) {
     return NextResponse.redirect(
       new URL('/id/unsubscribe?status=success', request.url)
