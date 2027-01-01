@@ -25,10 +25,10 @@ export default async function Halaman({ params }: Props) {
   const berikut = p.nextProject && getProjectDetail(p.nextProject.slug, locale);
   return (
     <>
-      <Adegan pose={rincian('layanan', p.category)?.pose ?? 'bungkus'}>
+      <Adegan pose={rincian('layanan', p.category)?.pose ?? 'gembok'} kelas={`warna ${p.category}`}>
         <p className="asal"><Link href={getLocalizedPath('projects', locale)}>{t.proyek.kembali}</Link></p>
         <Judul sebagai="h1" kelas="kecil">{p.title}</Judul>
-        <p className="lead" data-muncul>{p.subtitle}</p>
+        <p className="lead">{p.subtitle}</p>
         <dl className="data">{[[t.proyek.layanan, t.kategori[p.category]], [t.proyek.bidang, p.industry], [t.proyek.tahun, p.year], [t.proyek.durasi, p.duration]].map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
       </Adegan>
       <Lembar>

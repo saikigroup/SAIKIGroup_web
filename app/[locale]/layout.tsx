@@ -3,10 +3,11 @@ import { isValidLocale } from '@/lib/i18n';
 import { AnalyticsProvider } from '@/components/layout/Analytics';
 import { Kepala } from '@/components/situs/Kepala';
 import { Kaki } from '@/components/situs/Kaki';
-import { Latar } from '@/components/situs/Latar';
+import { Potong } from '@/components/potong/Potong';
 import { organizationSchema, websiteSchema } from '@/lib/metadata';
 import { jsonLd } from '@/lib/jalur';
 import '../situs.css';
+import '../potong.css';
 
 export function generateStaticParams() {
   return [{ locale: 'id' }, { locale: 'en' }];
@@ -30,10 +31,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       <body className="situs">
         <AnalyticsProvider locale={locale} />
         <Kepala locale={locale} />
-        <main id="saiki-locale-main"><div id="isi" tabIndex={-1}>{children}</div></main>
+        <main id="saiki-locale-main"><div id="isi" tabIndex={-1}><Potong>{children}</Potong></div></main>
         <Kaki locale={locale} />
-        {/* Sesudah isi: bagian halaman sudah ada saat bentuk kain dipilih. */}
-        <Latar />
       </body>
     </html>
   );

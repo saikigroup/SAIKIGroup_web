@@ -8,14 +8,14 @@ import { teks } from '@/content/antarmuka';
 import { analytics } from '@/lib/analytics';
 import { Lambang } from './Lambang';
 import { Pencarian } from './Pencarian';
-import { tanpaKain } from './Latar';
+import { tanpaPotong } from '@/lib/jalur';
 
 const URUT = ['pagi', 'siang', 'sore', 'malam'] as const;
 const TAUTAN = [['produk', 'products'], ['layanan', 'services'], ['proyek', 'projects'], ['insights', 'insights'], ['tentang', 'about']] as const;
 
 export function Kepala({ locale }: { locale: Locale }) {
   const jalur = usePathname();
-  return tanpaKain(jalur) ? null : <Isi locale={locale} jalur={jalur ?? `/${locale}`} />;
+  return tanpaPotong(jalur) ? null : <Isi locale={locale} jalur={jalur ?? `/${locale}`} />;
 }
 
 function Isi({ locale, jalur }: { locale: Locale; jalur: string }) {

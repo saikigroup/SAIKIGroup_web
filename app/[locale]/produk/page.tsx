@@ -1,10 +1,11 @@
 import Link from 'next/link';
-import type { Locale } from '@/lib/i18n';
+import { getLocalizedPath, type Locale } from '@/lib/i18n';
 import { generatePageMetadata } from '@/lib/metadata';
 import { jalurRincian } from '@/lib/jalur';
 import { teks } from '@/content/antarmuka';
+import { teksBeranda } from '@/content/beranda';
 import { PRODUK, rincian } from '@/content/rincian';
-import { Adegan, Ajakan, DaftarSorot, Judul, Lembar } from '@/components/situs/Dasar';
+import { Ajakan, Babak, Judul, Lembar, Papan } from '@/components/situs/Dasar';
 
 type Props = { params: Promise<{ locale: string }> };
 export const generateMetadata = async ({ params }: Props) => generatePageMetadata('products', (await params).locale as Locale);
@@ -14,11 +15,10 @@ export default async function Halaman({ params }: Props) {
   const t = teks(locale).produk;
   return (
     <>
-      <Adegan pose={PRODUK[0].pose}>
-        <Judul sebagai="h1" kelas="sedang">{t.judul}</Judul>
-        <p className="lead" data-muncul>{t.isi}</p>
-        <DaftarSorot butir={PRODUK.map((r) => ({ href: jalurRincian(r, locale), nama: r.nama.replace('SAIKI ', ''), isi: r.isi[locale].ringkas, pose: r.pose }))} />
-      </Adegan>
+      <Babak nama="pembuka-produk" kelas="" simbol="lambang">
+        <div className="kepala-bagian"><Judul sebagai="h1">{t.judul}</Judul><p className="lead">{t.isi}</p></div>
+        <Papan jenis="produk" data={PRODUK} locale={locale} tambahan={[{ href: getLocalizedPath('contact', locale), isi: teksBeranda(locale).layanan.hubungi }]} />
+      </Babak>
       <Lembar>
         <section className="bagian">
           <h2>{t.pilih}</h2>
