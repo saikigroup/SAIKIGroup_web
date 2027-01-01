@@ -1,10 +1,11 @@
 import { MetadataRoute } from 'next';
 import { locales, routeMap, type Locale } from '@/lib/i18n';
+import { ALAMAT } from '@/lib/alamat';
 import { getArticles } from '@/lib/articles';
 import { getAllProjectSlugs } from '@/content/projects';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://saiki.id';
+  const baseUrl = ALAMAT;
 
   const pages: MetadataRoute.Sitemap = [];
 
@@ -14,14 +15,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       const path = paths[locale];
       pages.push({
         url: `${baseUrl}/${locale}${path ? `/${path}` : ''}`,
-        lastModified: new Date(),
         changeFrequency: routeKey === 'home' ? 'weekly' : 'monthly',
         priority: routeKey === 'home' ? 1 : routeKey === 'services' ? 0.9 : 0.8,
       });
     }
   }
 
-  for(const locale of locales){pages.push({url:`${baseUrl}/${locale}/jobseek-studio/demo`,lastModified:new Date(),changeFrequency:'monthly',priority:0.7});if(process.env.JOBSEEK_WEB_ENABLED==='1')pages.push({url:`${baseUrl}/${locale}/jobseek-studio/pricing`,lastModified:new Date(),changeFrequency:'monthly',priority:0.8});}
+  for(const locale of locales){pages.push({url:`${baseUrl}/${locale}/jobseek-studio/demo`,changeFrequency:'monthly',priority:0.7});if(process.env.JOBSEEK_WEB_ENABLED==='1')pages.push({url:`${baseUrl}/${locale}/jobseek-studio/pricing`,changeFrequency:'monthly',priority:0.8});}
 
   // Dynamic project detail pages
   const projectSlugs = getAllProjectSlugs();
@@ -30,7 +30,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       const subPath = locale === 'id' ? 'proyek' : 'projects';
       pages.push({
         url: `${baseUrl}/${locale}/${subPath}/${slug}`,
-        lastModified: new Date(),
         changeFrequency: 'monthly',
         priority: 0.7,
       });
@@ -44,7 +43,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       for (const article of articles) {
         pages.push({
           url: `${baseUrl}/${locale}/insights/${article.slug}`,
-          lastModified: article.date ? new Date(article.date) : new Date(),
+          lastModified: article.date ? new Date(article.date) : undefined,
           changeFrequency: 'monthly',
           priority: 0.7,
         });

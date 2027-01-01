@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { alamatUtama } from '@/lib/alamat';
 import { getSeoConfig } from '@/lib/seo-config';
 import './globals.css';
 
@@ -10,8 +11,8 @@ export async function generateMetadata(): Promise<Metadata> {
       default: config.global.siteName || 'SAIKI Group',
       template: `%s | ${config.global.siteName || 'SAIKI Group'}`,
     },
-    description: config.global.defaultDescription || 'SAIKI Group | Consultancy, Branding & Technology',
-    metadataBase: new URL(config.global.siteUrl || process.env.NEXT_PUBLIC_SITE_URL || 'https://saiki.id'),
+    description: config.global.defaultDescription || 'SAIKI Group | Software, brand, karier, dan produk digital',
+    metadataBase: new URL(alamatUtama(config.global.siteUrl)),
     verification: {
       google: config.verification.google || undefined,
       other: {

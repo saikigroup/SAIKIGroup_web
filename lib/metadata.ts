@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import type { Locale } from './i18n';
 import { routeMap } from './i18n';
+import { ALAMAT, alamatUtama } from './alamat';
 import { getPageSeo } from '@/content/seo';
 import { getSeoConfig, type SeoConfig } from './seo-config';
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://saiki.id';
+const BASE_URL = ALAMAT;
 
 function getPageUrl(page: string, locale: Locale, siteUrl?: string): string {
   const base = siteUrl || BASE_URL;
@@ -14,7 +15,7 @@ function getPageUrl(page: string, locale: Locale, siteUrl?: string): string {
 
 export async function generatePageMetadata(page: string, locale: Locale): Promise<Metadata> {
   const config = await getSeoConfig();
-  const siteUrl = config.global.siteUrl || BASE_URL;
+  const siteUrl = alamatUtama(config.global.siteUrl);
 
   // DB page SEO takes priority, static as fallback
   const dbPageSeo = config.pages[page]?.[locale];
@@ -81,7 +82,7 @@ export async function generatePageMetadata(page: string, locale: Locale): Promis
 
 export async function organizationSchema(): Promise<Record<string, unknown>> {
   const config = await getSeoConfig();
-  const siteUrl = config.global.siteUrl || BASE_URL;
+  const siteUrl = alamatUtama(config.global.siteUrl);
 
   return {
     '@context': 'https://schema.org',
@@ -103,7 +104,7 @@ export async function organizationSchema(): Promise<Record<string, unknown>> {
 
 export async function websiteSchema(): Promise<Record<string, unknown>> {
   const config = await getSeoConfig();
-  const siteUrl = config.global.siteUrl || BASE_URL;
+  const siteUrl = alamatUtama(config.global.siteUrl);
 
   return {
     '@context': 'https://schema.org',
@@ -111,47 +112,6 @@ export async function websiteSchema(): Promise<Record<string, unknown>> {
     name: config.global.siteName,
     url: siteUrl,
     inLanguage: ['id', 'en'],
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: `${siteUrl}/search?q={search_term_string}`,
-      'query-input': 'required name=search_term_string',
-    },
-  };
-}
-
-export async function serviceSchema(name: string, description: string): Promise<Record<string, unknown>> {
-  const config = await getSeoConfig();
-  const siteUrl = config.global.siteUrl || BASE_URL;
-
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    name,
-    description,
-    provider: {
-      '@type': 'Organization',
-      name: config.organization.name,
-      url: siteUrl,
-    },
-  };
-}
-
-export async function articleSchema(title: string, description: string, date: string, slug: string): Promise<Record<string, unknown>> {
-  const config = await getSeoConfig();
-  const siteUrl = config.global.siteUrl || BASE_URL;
-
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: title,
-    description,
-    datePublished: date,
-    url: `${siteUrl}/insights/${slug}`,
-    publisher: {
-      '@type': 'Organization',
-      name: config.organization.name,
-      url: siteUrl,
-    },
   };
 }
 

@@ -23,36 +23,36 @@ export const seoData: SeoMap = {
     id: {
       title: 'SAIKI Group | Software, brand, karier, dan produk digital',
       description: 'SAIKI membangun CargoGrid, JobSeek Studio, apick, dan LulusCPNS, serta mengerjakan identitas brand, sistem bisnis, dan arah karier untuk klien.',
-      keywords: ['konsultansi karier', 'branding', 'teknologi', 'SAIKI Group', 'pengembangan bisnis', 'pemasaran digital', 'software development'],
+      keywords: ['SAIKI Group', 'jasa pembuatan software', 'jasa branding', 'konsultasi karier', 'CargoGrid', 'JobSeek Studio', 'apick', 'LulusCPNS'],
     },
     en: {
       title: 'SAIKI Group | Software, brands, careers and digital products',
       description: 'SAIKI builds CargoGrid, JobSeek Studio, apick and LulusCPNS, and works with clients on brand identity, business systems and career direction.',
-      keywords: ['career consultancy', 'branding', 'technology', 'SAIKI Group', 'business development', 'digital marketing', 'software development'],
+      keywords: ['SAIKI Group', 'software development', 'branding', 'career consultancy', 'CargoGrid', 'JobSeek Studio', 'apick', 'LulusCPNS'],
     },
   },
   about: {
     id: {
       title: 'Tentang SAIKI | Saiki artinya sekarang',
       description: 'Cerita di balik nama SAIKI, kenapa logonya lima potong, dan cara kami bekerja dengan klien.',
-      keywords: ['tentang SAIKI', 'profil perusahaan', 'ekosistem bisnis', 'konsultansi Indonesia'],
+      keywords: ['tentang SAIKI', 'profil perusahaan', 'arti nama SAIKI', 'logo SAIKI'],
     },
     en: {
       title: 'About SAIKI | Saiki means now',
       description: 'The story behind the SAIKI name, why the logo has five pieces and how we work with clients.',
-      keywords: ['about SAIKI', 'company profile', 'business ecosystem', 'Indonesia consultancy'],
+      keywords: ['about SAIKI', 'company profile', 'SAIKI name meaning', 'SAIKI logo'],
     },
   },
   services: {
     id: {
       title: 'Layanan SAIKI | Technology, Imagery, Consultancy',
       description: 'Tiga layanan SAIKI: pembuatan aplikasi dan sistem, identitas brand dan kampanye, serta pendampingan arah karier.',
-      keywords: ['layanan konsultansi', 'jasa branding', 'pengembangan software', 'layanan teknologi', 'SAIKI services'],
+      keywords: ['jasa pembuatan aplikasi', 'jasa branding', 'konsultasi karier', 'SAIKI Technology', 'SAIKI Imagery', 'SAIKI Consultancy'],
     },
     en: {
       title: 'SAIKI services | Technology, Imagery, Consultancy',
       description: 'Three SAIKI services: applications and systems, brand identity and campaigns, and career direction.',
-      keywords: ['consultancy services', 'branding services', 'software development', 'technology services', 'SAIKI services'],
+      keywords: ['software development', 'branding services', 'career consultancy', 'SAIKI Technology', 'SAIKI Imagery', 'SAIKI Consultancy'],
     },
   },
   consultancy: {
@@ -95,12 +95,12 @@ export const seoData: SeoMap = {
     id: {
       title: 'Insights SAIKI | Karier, brand, dan teknologi',
       description: 'Catatan tim SAIKI soal karier, brand, dan teknologi, ditulis dari pekerjaan sehari-hari.',
-      keywords: ['artikel bisnis', 'insight karier', 'branding tips', 'teknologi terbaru', 'blog SAIKI'],
+      keywords: ['artikel karier', 'artikel branding', 'artikel teknologi', 'blog SAIKI'],
     },
     en: {
       title: 'SAIKI insights | Careers, brands and technology',
       description: 'Notes from the SAIKI team on careers, brands and technology, written from everyday work.',
-      keywords: ['business articles', 'career insights', 'branding tips', 'latest technology', 'SAIKI blog'],
+      keywords: ['career articles', 'branding articles', 'technology articles', 'SAIKI blog'],
     },
   },
   projects: {
@@ -143,12 +143,12 @@ export const seoData: SeoMap = {
     id: {
       title: 'Kontak SAIKI | Ceritakan kebutuhan kamu',
       description: 'Isi formulir atau chat lewat WhatsApp. Kami balas dalam 1 sampai 2 hari kerja, dan obrolan pertama gratis.',
-      keywords: ['kontak SAIKI', 'hubungi kami', 'konsultasi gratis', 'kolaborasi bisnis'],
+      keywords: ['kontak SAIKI', 'WhatsApp SAIKI', 'konsultasi gratis'],
     },
     en: {
       title: 'Contact SAIKI | Tell us what you need',
       description: 'Fill in the form or chat on WhatsApp. We reply within 1 to 2 working days, and the first conversation is free.',
-      keywords: ['contact SAIKI', 'get in touch', 'free consultation', 'business collaboration'],
+      keywords: ['contact SAIKI', 'SAIKI WhatsApp', 'free consultation'],
     },
   },
 };
