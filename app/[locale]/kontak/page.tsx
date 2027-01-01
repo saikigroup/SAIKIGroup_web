@@ -23,11 +23,11 @@ export default async function Kontak({ params, searchParams }: Props) {
       </Babak>
       <section className="kontak-kanan" aria-label={t.kontak.form}>
         <FormKontak key={`${locale}:${kategori}`} locale={locale} kategori={kategori} />
-        <div className="kontak-info">
-          <div><h2>{t.kontak.setelah}</h2><ol>{t.kontak.langkah.map((x) => <li key={x}>{x}</li>)}</ol></div>
-          <div><h2>{t.kontak.lain}</h2><div className="aksi"><Tombol href={WA} garis>{t.tombol.wa}</Tombol><Tombol href="mailto:info@saiki.id" garis>info@saiki.id</Tombol></div></div>
-        </div>
       </section>
+      <div className="kontak-info">
+        <div><h2>{t.kontak.setelah}</h2><ol>{t.kontak.langkah.map((x) => <li key={x}>{x}</li>)}</ol></div>
+        <div><h2>{t.kontak.lain}</h2><div className="aksi"><Tombol href={WA}>{t.tombol.wa}</Tombol><Tombol href="mailto:info@saiki.id" garis>info@saiki.id</Tombol></div></div>
+      </div>
     </div>
   );
 }

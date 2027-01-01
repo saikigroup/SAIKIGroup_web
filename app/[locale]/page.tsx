@@ -47,19 +47,19 @@ export default async function Beranda({ params }: Props) {
         <Gambar nama="lambang" />
       </Babak>
 
-      <Babak nama="bagian-cargogrid" kelas="warna cargogrid" simbol="truk" satu>
+      <Babak nama="bagian-cargogrid" kelas="warna cargogrid" satu>
         {kop(cargo)}
         <ul className="tumpuk">{b.cargogrid.map(([judul, isi], k) => <li key={judul} className="p" data-p={k}><div className="dalam"><h3>{judul}</h3><p>{isi}</p></div></li>)}</ul>
       </Babak>
 
-      <Babak nama="bagian-jobseek" kelas="warna jobseek-studio" simbol="suara" satu>
+      <Babak nama="bagian-jobseek" kelas="warna jobseek-studio" satu>
         {kop(jobseek)}
         <p className="soal-kecil">{b.jobseek.soal}</p>
         <div className="kalimat">{b.jobseek.jawab.map((x, k) => <p key={k} className={`p ${k % 2 ? '' : 'sela'}`} data-p={k}><span className="dalam">{x}</span></p>)}</div>
         <div className="aksi"><Ubah awal={b.jobseek.potong} akhir={b.jobseek.balik} /></div>
       </Babak>
 
-      <Babak nama="bagian-apick" kelas="warna apick" simbol="tertutup" satu>
+      <Babak nama="bagian-apick" kelas="warna apick" satu>
         <div className="lensa">
           {SIMBOL.diafragma.map((d, k) => <div key={k} className="p" data-p={k}><Garis d={d} lain={SIMBOL.tertutup[k]} /></div>)}
           <p data-lain={b.apick.tutup}>{b.apick.tanya}</p>
@@ -71,7 +71,7 @@ export default async function Beranda({ params }: Props) {
         </div>
       </Babak>
 
-      <Babak nama="bagian-cpns" kelas="warna luluscpns" simbol="pensil" satu>
+      <Babak nama="bagian-cpns" kelas="warna luluscpns" satu>
         {kop(cpns)}
         <p className="soal-kecil">{b.cpns.soal}</p>
         <p className="deret" aria-label="3, 5, 9, 17, 33, ...">{['3', '5', '9', '17', '33', '?'].map((x) => <span key={x}>{x}</span>)}</p>
@@ -79,23 +79,23 @@ export default async function Beranda({ params }: Props) {
         <p className="hasil-cpns" aria-live="polite" data-hasil data-tepat={soal.tepat} data-belum={soal.belum} data-bahas={soal.bahas}>{b.cpns.contoh}</p>
       </Babak>
 
-      <Babak nama="bagian-layanan" kelas="terang" simbol="lambang" satu>
+      <Babak nama="bagian-layanan" kelas="terang" satu>
         <h2>{b.layanan.judul}</h2>
         <Papan jenis="layanan" data={LAYANAN} locale={locale} tambahan={[{ href: getLocalizedPath('services', locale), isi: b.layanan.semua }, { href: kontak, isi: b.layanan.hubungi }]} />
       </Babak>
 
-      <Babak nama="bagian-proyek" kelas="gelap" simbol="gembok" satu>
+      <Babak nama="bagian-proyek" kelas="gelap" satu>
         <div className="kepala-bagian"><h2>{b.proyek.judul}</h2><p className="lead">{b.proyek.isi}</p></div>
         <ul className="daftar">{proyek.map((p, k) => <li key={p.slug}><Link href={jalurProyek(p.slug, locale)}><span className="wadah"><span className="p" data-p={k}><span className="dalam">{b.proyek.tutup}</span></span></span><strong>{p.title}</strong><span>{p.industry}</span></Link></li>)}</ul>
         <div className="aksi"><Tombol garis href={getLocalizedPath('projects', locale)}>{t.tombol.semuaProyek}</Tombol></div>
       </Babak>
 
-      <Babak nama="bagian-insights" simbol="buku" satu>
+      <Babak nama="bagian-insights" satu>
         <div className="kepala-bagian"><h2>{b.insights.judul}</h2><p className="lead">{b.insights.isi}</p></div>
         <div className="rak">{artikel.map((a, k) => <Link key={a.slug} href={`/${locale}/insights/${a.slug}`} className="p" data-p={k}><span className="dalam"><span>{a.category}</span><strong>{a.title}</strong><span>{a.readTime}</span></span></Link>)}<Link href={getLocalizedPath('insights', locale)} className="p semua" data-p="4"><span className="dalam"><strong>{t.tombol.semuaInsights}</strong></span></Link></div>
       </Babak>
 
-      <Babak nama="ajakan" bebas simbol="amplop" satu>
+      <Babak nama="ajakan" bebas satu>
         <h2>{b.kontak.judul}</h2>
         <div className="bawah"><p className="lead">{b.kontak.isi}</p><div className="aksi"><Tombol href={kontak}>{t.tombol.kontak}</Tombol><Tombol garis href={WA}>{t.tombol.wa}</Tombol></div></div>
         <Huruf kelas="akhir" />

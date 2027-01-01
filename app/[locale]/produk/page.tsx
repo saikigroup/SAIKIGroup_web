@@ -15,7 +15,7 @@ export default async function Halaman({ params }: Props) {
   const t = teks(locale).produk;
   return (
     <>
-      <Babak nama="pembuka-produk" kelas="" simbol="lambang">
+      <Babak nama="pembuka-produk" kelas="netral">
         <div className="kepala-bagian"><Judul sebagai="h1">{t.judul}</Judul><p className="lead">{t.isi}</p></div>
         <Papan jenis="produk" data={PRODUK} locale={locale} tambahan={[{ href: getLocalizedPath('contact', locale), isi: teksBeranda(locale).layanan.hubungi }]} />
       </Babak>
