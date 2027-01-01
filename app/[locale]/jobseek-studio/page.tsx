@@ -13,6 +13,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function JobSeekPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!isValidLocale(locale)) notFound();
-  const schema = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'JobSeek Studio', applicationCategory: 'BusinessApplication', operatingSystem: 'Windows', description: getPageSeo('jobseek', locale).description, inLanguage: locale, publisher: { '@type': 'Organization', name: 'SAIKI', url: 'https://saiki.id/' } };
+  const schema = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'JobSeek Studio', applicationCategory: 'BusinessApplication', operatingSystem: 'Windows', description: getPageSeo('jobseek', locale).description, inLanguage: locale, publisher: { '@type': 'Organization', name: 'SAIKI', url: 'https://www.saiki.id/' } };
   return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} /><JobSeekLanding key={locale} locale={locale} /></>;
 }

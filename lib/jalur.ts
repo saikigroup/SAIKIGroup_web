@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import type { Rincian } from '@/content/rincian';
+import { ALAMAT } from './alamat';
 import { getLocalizedPath, type Locale } from './i18n';
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://saiki.id';
+const BASE_URL = ALAMAT;
 
 /** Alamat halaman detail produk atau layanan. */
 export const jalurRincian = (r: Pick<Rincian, 'jenis' | 'kunci'>, locale: Locale) =>

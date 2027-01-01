@@ -1,5 +1,6 @@
 import { getSupabaseAdmin, TABLES } from './supabase';
 import { seoData } from '@/content/seo';
+import { ALAMAT } from './alamat';
 import type { Locale } from './i18n';
 
 // ----- Types -----
@@ -50,8 +51,8 @@ export interface SeoConfig {
 export const defaultSeoConfig: SeoConfig = {
   global: {
     siteName: 'SAIKI Group',
-    siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://saiki.id',
-    defaultDescription: 'SAIKI Group | Consultancy, Branding & Technology',
+    siteUrl: ALAMAT,
+    defaultDescription: 'SAIKI membangun software, merancang brand, mendampingi karier, dan menjalankan empat produk digital: CargoGrid, JobSeek Studio, apick, dan LulusCPNS.',
     ogImage: '/og-image.png',
     favicon: '/favicon.svg',
   },
@@ -75,7 +76,7 @@ export const defaultSeoConfig: SeoConfig = {
     ])
   ),
   robots: {
-    disallow: ['/api/', '/_next/', '/admin/'],
+    disallow: ['/api/', '/admin/'],
   },
 };
 

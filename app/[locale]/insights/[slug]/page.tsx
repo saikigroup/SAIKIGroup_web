@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { ALAMAT } from '@/lib/alamat';
 import { redirect } from 'next/navigation';
 import { articleSlugMap, isValidLocale, type Locale } from '@/lib/i18n';
 import { findArticleByTranslationSlug, getArticle, getArticles, type ArticleData } from '@/lib/articles';
@@ -42,7 +43,7 @@ export default async function Artikel({ params }: Props) {
   }
   const t = teks(locale).insights;
   const terkait = (await getArticles(locale)).filter((x) => x.slug !== slug).sort((x, y) => +(y.categoryKey === a.categoryKey) - +(x.categoryKey === a.categoryKey)).slice(0, 3);
-  const schema = { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.excerpt, datePublished: a.date, inLanguage: locale, author: { '@type': 'Organization', name: 'SAIKI Group' }, publisher: { '@type': 'Organization', name: 'SAIKI Group' } };
+  const schema = { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.excerpt, datePublished: a.date, inLanguage: locale, image: `${ALAMAT}/og-image.png`, mainEntityOfPage: `${ALAMAT}${jalur(a, locale)[locale]}`, author: { '@type': 'Organization', name: 'SAIKI Group', url: ALAMAT }, publisher: { '@type': 'Organization', name: 'SAIKI Group' } };
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(schema)} />
