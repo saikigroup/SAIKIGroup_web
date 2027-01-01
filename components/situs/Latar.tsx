@@ -11,7 +11,8 @@ export const tanpaKain = (p: string | null) => /^\/(id|en)\/jobseek-studio(\/|$)
 /** Satu kanvas untuk semua halaman. Bagian dengan `data-pose` menentukan bentuk kainnya. */
 export function Latar() {
   const jalur = usePathname();
-  return tanpaKain(jalur) ? null : <Kanvas jalur={jalur} />;
+  // Beranda punya lima potongnya sendiri (components/potong).
+  return tanpaKain(jalur) || /^\/(id|en)\/?$/.test(jalur ?? '') ? null : <Kanvas jalur={jalur} />;
 }
 
 function Kanvas({ jalur }: { jalur: string | null }) {
