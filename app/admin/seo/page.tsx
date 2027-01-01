@@ -47,6 +47,15 @@ const PAGE_LABELS: Record<string, string> = {
   technology: 'Technology',
   insights: 'Insights',
   contact: 'Contact / Kontak',
+  products: 'Products / Produk',
+  cargogrid: 'CargoGrid',
+  'jobseek-studio': 'JobSeek Studio',
+  jobseek: 'JobSeek Studio (landing page)',
+  apick: 'apick',
+  luluscpns: 'LulusCPNS',
+  projects: 'Projects / Proyek',
+  privacy: 'Privacy Policy',
+  terms: 'Terms',
 };
 
 const TABS = [
