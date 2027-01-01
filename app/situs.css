@@ -84,20 +84,7 @@ p.kecil { font-size: max(15px, .86em); margin: 0; }
 .kutip { margin: clamp(56px, 9vh, 112px) calc(var(--tepi) * -1) 0; padding: clamp(32px, 6vh, 76px) var(--tepi); background: var(--tinta); color: var(--st); } .kutip p { margin: 0; font-weight: 900; font-size: clamp(30px, 5.2vw, 120px); line-height: .98; letter-spacing: -.05em; text-wrap: balance; } .kutip footer { margin-top: 18px; max-width: 46em; }
 .dua { display: grid; grid-template-columns: 1fr 1fr; gap: 40px clamp(32px, 5vw, 90px); margin-top: clamp(56px, 9vh, 112px); } .dua .prosa { margin-top: 18px; }
 
-/* Percobaan di halaman produk */
-.coba { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 28px clamp(32px, 5vw, 90px); margin-top: clamp(56px, 9vh, 112px); }
-.coba-teks p { margin: 12px 0 0; font-size: clamp(16px, 1.15vw, 25px); } .coba-alat { font-size: clamp(16px, 1.05vw, 23px); }
-.coba-alat { background: var(--tanah); padding: clamp(20px, 3vw, 44px); min-height: 380px; }
-.coba button { font: inherit; color: inherit; cursor: pointer; }
-.kiriman input { width: 100%; height: 44px; margin: 0; accent-color: var(--tinta); cursor: grab; }
-.rel { list-style: none; display: flex; justify-content: space-between; gap: 4px; margin: 0 0 20px; padding: 0; } .rel button { background: none; border: 0; padding: 8px 2px; min-height: 44px; font-size: 15px; font-weight: 700; color: var(--redup); } .rel button[aria-pressed='true'] { color: var(--tinta); text-decoration: underline 3px; text-underline-offset: 6px; }
-.kiriman dl { margin: 0; } .kiriman dl div { display: grid; grid-template-columns: 1fr 1.6fr; gap: 20px; padding: 13px 0; border-top: 1px solid var(--garis); min-height: 54px; } .kiriman dt { color: var(--redup); } .kiriman dd { margin: 0; font-weight: 700; clip-path: inset(0 100% 0 0); transition: clip-path .7s var(--keluar); } .kiriman .isi dd { clip-path: inset(0 0 0 0); }
 .pilih { display: flex; flex-wrap: wrap; gap: 8px; } .pilih button { min-height: 46px; padding: 8px 18px; border: 2px solid var(--tinta); background: none; border-radius: 0; font: inherit; font-weight: 700; color: inherit; cursor: pointer; } .pilih button[aria-pressed='true'] { background: var(--tinta); color: var(--tanah); }
-.coba .pilih button[aria-pressed='true'] { color: var(--tanah); }
-.jawaban p, .curang .soal p { font-size: clamp(20px, 1.8vw, 27px); line-height: 1.4; margin: 28px 0 0; } .jawaban dl { margin: 24px 0 0; } .jawaban dl div { display: grid; grid-template-columns: 6.5em 1fr; gap: 20px; padding: 13px 0; border-top: 1px solid var(--garis); } .jawaban dt { font-weight: 800; } .jawaban dd { margin: 0; }
-.curang { display: grid; gap: 24px; } .curang .soal { min-height: 7.5em; } .curang .soal p { margin: 0; } .curang .soal button { width: 100%; min-height: 7.5em; background: var(--tinta); color: var(--tanah); border: 0; font-weight: 700; padding: 20px; }
-.curang h3 { margin: 0 0 8px; font-size: 18px; font-weight: 800; } .curang ul { list-style: none; margin: 0; padding: 0; } .curang li { display: flex; gap: 18px; padding: 8px 0; border-top: 1px solid var(--garis); font-weight: 700; } .curang time { font-variant-numeric: tabular-nums; color: var(--redup); } .curang p { margin: 0; }
-.opsi { display: grid; gap: 10px; } .opsi button { display: flex; gap: 20px; align-items: center; min-height: 54px; padding: 8px 18px; border: 2px solid var(--garis); background: none; border-radius: 0; text-align: left; font-weight: 700; font-size: clamp(20px, 1.35vw, 29px); } .opsi span { color: var(--redup); } .opsi button:not(:disabled):hover { border-color: var(--tinta); } .opsi button:disabled { cursor: default; } .opsi .benar { background: var(--tinta); color: var(--tanah); border-color: var(--tinta); } .opsi .benar span { color: inherit; } .opsi .salah { text-decoration: line-through; }
 
 /* Daftar proyek dan insights */
 .proyek { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 6vh, 72px) clamp(28px, 2.4vw, 56px); } .proyek li:first-child:nth-last-child(odd) { grid-column: 1 / -1; } .proyek li:first-child:nth-last-child(odd) h2 { font-size: clamp(30px, 5.4vw, 124px); letter-spacing: -.055em; line-height: .96; } .lembar > .proyek:first-child { margin-top: 0; }
@@ -110,7 +97,7 @@ p.kecil { font-size: max(15px, .86em); margin: 0; }
 .kontak { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; background: var(--st); } .kontak-kanan { grid-column: 2; grid-row: 1 / 3; }
 .kontak-kanan { position: relative; z-index: 2; background: var(--kertas); padding: calc(var(--kepala) + 5vh) var(--tepi) 90px clamp(28px, 4vw, 72px); }
 .form { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 28px; } .form .penuh { grid-column: 1 / -1; } .form p { margin: 6px 0 0; } .form > p { margin: 0; }
-.form label { display: block; font-weight: 700; margin-bottom: 6px; } .form :is(input:not([type='checkbox']), select, textarea), .menu input, .curang input { width: 100%; min-height: 52px; padding: 11px 14px; border: 2px solid var(--redup); border-radius: 0; background: var(--kertas); color: var(--tinta); font: inherit; } @media (min-width: 1081px) { .kontak-kanan { display: flex; flex-direction: column; } .kontak-kanan form { flex: 1; grid-template-rows: repeat(4, auto) 1fr auto auto; } .form > :has(> textarea) { display: flex; flex-direction: column; } .form > :has(> textarea) textarea { flex: 1; } }
+.form label { display: block; font-weight: 700; margin-bottom: 6px; } .form :is(input:not([type='checkbox']), select, textarea), .menu input { width: 100%; min-height: 52px; padding: 11px 14px; border: 2px solid var(--redup); border-radius: 0; background: var(--kertas); color: var(--tinta); font: inherit; } @media (min-width: 1081px) { .kontak-kanan { display: flex; flex-direction: column; } .kontak-kanan form { flex: 1; grid-template-rows: repeat(4, auto) 1fr auto auto; } .form > :has(> textarea) { display: flex; flex-direction: column; } .form > :has(> textarea) textarea { flex: 1; } }
 .form textarea { resize: vertical; min-height: max(180px, 15vw); } .artikel .tombol { justify-self: start; } .form :is(input, select, textarea):focus { border-color: var(--tinta); outline: 2px solid var(--tinta); outline-offset: 0; } .form [aria-invalid] { border-color: var(--salah) !important; } .situs .salah:is(p) { color: var(--salah); font-weight: 700; }
 .form .setuju { display: flex; gap: 14px; font-weight: 500; cursor: pointer; margin: 0; min-height: 44px; } .setuju input { width: 24px; height: 24px; flex: none; accent-color: var(--tinta); } .kirim { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; } .kirim p { margin: 0; }
 .sukses { min-height: 60vh; } .sukses h2 { margin: 0; font-weight: 800; font-size: clamp(34px, 4vw, 64px); line-height: 1.05; letter-spacing: -.03em; outline: none; } .sukses > p { max-width: 34em; } .kabar { margin: 36px 0 20px; padding-top: 20px; border-top: 2px solid var(--tinta); max-width: 34em; }
@@ -130,7 +117,7 @@ p.kecil { font-size: max(15px, .86em); margin: 0; }
 
 @media (max-width: 1080px) { .kepala .lebar { display: none; } .sempit { display: inline-flex; } .menu ul { display: block; } }
 @media (max-width: 820px) {
-  .bagian, .coba, .dua, .proyek, .kontak, .form { grid-template-columns: minmax(0, 1fr); } .kontak { grid-template-rows: none; } .kontak-kanan { grid-column: 1; grid-row: auto; } .kontak-info { padding-top: 40px; }
+  .bagian, .dua, .proyek, .kontak, .form { grid-template-columns: minmax(0, 1fr); } .kontak { grid-template-rows: none; } .kontak-kanan { grid-column: 1; grid-row: auto; } .kontak-info { padding-top: 40px; }
   .langkah { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .kaki-kolom { grid-template-columns: 1fr 1fr; }
   .kontak-kanan { padding: 44px var(--tepi) 72px; }
@@ -139,5 +126,4 @@ p.kecil { font-size: max(15px, .86em); margin: 0; }
   .alat { gap: 14px; } .merek span { display: none; } .menu .merek span { display: inline; }
   .jajar a, .fitur > div { grid-template-columns: minmax(0, 1fr); }
   .aksi .tombol { flex: 1 1 100%; }
-  .rel { flex-wrap: wrap; justify-content: flex-start; gap: 0 16px; } .jawaban dl div { grid-template-columns: 1fr; gap: 2px; }
 }

@@ -24,7 +24,7 @@ export default async function Beranda({ params }: Props) {
   const artikel = (await getArticles(locale)).slice(0, 4);
   const proyek = PILIHAN.flatMap((s) => getProjects(locale).items.filter((p) => p.slug === s));
   const [cargo, jobseek, apick, cpns] = ['cargogrid', 'jobseek-studio', 'apick', 'luluscpns'].map((k) => rincian('produk', k)!);
-  const soal = t.coba.luluscpns, kontak = getLocalizedPath('contact', locale);
+  const soal = t.soal, kontak = getLocalizedPath('contact', locale);
   const kop = (r: Rincian) => <div className="kop"><Logo r={r} /><div><h2>{r.isi[locale].judul}</h2><p className="lead">{r.isi[locale].ringkas}</p><div className="aksi"><Tombol href={jalurRincian(r, locale)}>{`${t.tombol.lihat} ${r.nama}`}</Tombol></div></div></div>;
 
   return (

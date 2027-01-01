@@ -19,6 +19,7 @@ import './styles/ticker.css';
 import './styles/refinements.css';
 import './styles/logo.css';
 import './styles/integration.css';
+import './styles/practice.css';
 import './styles/subpages.css';
 import './styles/route-motion.css';
 
