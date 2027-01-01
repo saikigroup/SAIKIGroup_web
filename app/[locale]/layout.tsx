@@ -32,7 +32,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <Kepala locale={locale} />
         <main id="saiki-locale-main"><div id="isi" tabIndex={-1}>{children}</div></main>
         <Kaki locale={locale} />
-        {/* Sesudah isi: bagian halaman sudah ada saat bentuk kain dipilih. */}
+        {/* Sesudah isi: bagian halaman sudah ada saat ilustrasi dipilih. */}
         <Latar />
       </body>
     </html>

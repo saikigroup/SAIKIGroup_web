@@ -46,7 +46,7 @@ export default async function Artikel({ params }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(schema)} />
-      <Adegan pose="baris">
+      <Adegan pose="buku">
         <p className="asal"><Link href={`/${locale}/insights`}>{t.kembali}</Link></p>
         <Judul sebagai="h1" kelas="kecil">{a.title}</Judul>
         <p className="lead" data-muncul>{a.excerpt}</p>

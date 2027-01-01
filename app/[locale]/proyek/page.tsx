@@ -15,7 +15,7 @@ export default async function Proyek({ params }: Props) {
   const butir = getProjects(locale).items.map((p) => ({ href: jalurProyek(p.slug, locale), kategori: p.category, judul: p.title, isi: p.excerpt, bidang: p.industry, tahun: p.year }));
   return (
     <>
-      <Adegan pose="bungkus">
+      <Adegan pose="tertutup" tempat="kiri">
         <Judul sebagai="h1" kelas="sedang">{t.proyek.judul}</Judul>
         <p className="lead" data-muncul>{t.proyek.isi}</p>
       </Adegan>

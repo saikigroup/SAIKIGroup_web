@@ -14,10 +14,10 @@ export default async function Halaman({ params }: Props) {
   const t = teks(locale).layanan;
   return (
     <>
-      <Adegan pose={LAYANAN[0].pose}>
+      <Adegan pose="tiga" tempat="bawah">
         <Judul sebagai="h1" kelas="sedang">{t.judul}</Judul>
         <p className="lead" data-muncul>{t.isi}</p>
-        <DaftarSorot butir={LAYANAN.map((r) => ({ href: jalurRincian(r, locale), nama: r.nama.replace('SAIKI ', ''), isi: r.isi[locale].ringkas, pose: r.pose }))} />
+        <DaftarSorot butir={LAYANAN.map((r) => ({ href: jalurRincian(r, locale), nama: r.nama.replace('SAIKI ', ''), isi: r.isi[locale].ringkas }))} />
       </Adegan>
       <Lembar>
         <section className="bagian">

@@ -16,7 +16,7 @@ export default async function Insights({ params }: Props) {
   const artikel = await getArticles(locale);
   return (
     <>
-      <Adegan pose="baris">
+      <Adegan pose="buku" tempat="bawah">
         <Judul sebagai="h1">{t.judul}</Judul>
         <p className="lead" data-muncul>{t.isi}</p>
       </Adegan>

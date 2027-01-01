@@ -2,16 +2,16 @@
 
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
-import type { MesinKain, Tempat, Waktu } from '@/components/kain/mesin';
-import type { NamaPose } from '@/components/kain/pose';
+import type { MesinJarum, Tempat, Waktu } from '@/components/jarum/mesin';
+import type { NamaPose } from '@/components/jarum/pose';
 
-/** JobSeek Studio punya tampilan sendiri, jadi kepala, kaki, dan kain SAIKI tidak dipasang di sana. */
-export const tanpaKain = (p: string | null) => /^\/(id|en)\/jobseek-studio(\/|$)/.test(p ?? '');
+/** JobSeek Studio punya tampilan sendiri, jadi kepala, kaki, dan ruangan jarum tidak dipasang di sana. */
+export const tanpaRuang = (p: string | null) => /^\/(id|en)\/jobseek-studio(\/|$)/.test(p ?? '');
 
-/** Satu kanvas untuk semua halaman. Bagian dengan `data-pose` menentukan bentuk kainnya. */
+/** Satu kanvas untuk semua halaman. Bagian dengan `data-pose` menentukan ilustrasinya. */
 export function Latar() {
   const jalur = usePathname();
-  return tanpaKain(jalur) ? null : <Kanvas jalur={jalur} />;
+  return tanpaRuang(jalur) ? null : <Kanvas jalur={jalur} />;
 }
 
 function Kanvas({ jalur }: { jalur: string | null }) {
@@ -20,7 +20,7 @@ function Kanvas({ jalur }: { jalur: string | null }) {
 
   useEffect(() => {
     const kanvas = ref.current!;
-    let mesin: MesinKain | undefined, batal = false, raf = 0, gulirLalu = scrollY, sorot: HTMLElement | null = null;
+    let mesin: MesinJarum | undefined, batal = false, raf = 0, sorot: HTMLElement | null = null;
     const diam = matchMedia('(prefers-reduced-motion: reduce)');
     const akar = document.documentElement;
 
@@ -42,8 +42,7 @@ function Kanvas({ jalur }: { jalur: string | null }) {
     };
     pilih.current = cari;
     const jadwal = () => { raf ||= requestAnimationFrame(cari); };
-    const gulir = () => { mesin?.gulir(scrollY - gulirLalu); gulirLalu = scrollY; jadwal(); };
-    const gerak = (e: PointerEvent) => mesin?.sentuh(e.clientX, e.clientY, e.movementX, e.movementY);
+    const gerak = (e: PointerEvent) => mesin?.sentuh(e.clientX, e.clientY);
     const arah = (e: Event) => {
       const s = (e.target as Element | null)?.closest?.<HTMLElement>('[data-sorot]') ?? null;
       if (s && s !== sorot) { sorot = s; jadwal(); }
@@ -52,9 +51,9 @@ function Kanvas({ jalur }: { jalur: string | null }) {
     const waktu = () => mesin?.cahaya(akar.dataset.waktu as Waktu);
     const amati = new MutationObserver(waktu);
 
-    import('@/components/kain/mesin').then(({ MesinKain }) => {
+    import('@/components/jarum/mesin').then(({ MesinJarum }) => {
       if (batal) return;
-      try { mesin = new MesinKain(kanvas, diam.matches); } catch { return; }
+      try { mesin = new MesinJarum(kanvas, diam.matches); } catch { return; }
       mesin.cahaya((akar.dataset.waktu as Waktu) ?? 'siang', true);
       amati.observe(akar, { attributes: true, attributeFilter: ['data-waktu'] });
       kanvas.classList.add('siap');
@@ -62,7 +61,7 @@ function Kanvas({ jalur }: { jalur: string | null }) {
     });
     const hilang = (e: Event) => { e.preventDefault(); mesin?.lihat(false); kanvas.classList.remove('siap'); };
     kanvas.addEventListener('webglcontextlost', hilang);
-    addEventListener('scroll', gulir, { passive: true });
+    addEventListener('scroll', jadwal, { passive: true });
     addEventListener('pointermove', gerak, { passive: true });
     addEventListener('pointerover', arah, { passive: true });
     addEventListener('focusin', arah);
@@ -71,12 +70,12 @@ function Kanvas({ jalur }: { jalur: string | null }) {
     return () => {
       batal = true; cancelAnimationFrame(raf); amati.disconnect(); mesin?.tutup();
       kanvas.removeEventListener('webglcontextlost', hilang);
-      removeEventListener('scroll', gulir); removeEventListener('pointermove', gerak); removeEventListener('pointerover', arah);
+      removeEventListener('scroll', jadwal); removeEventListener('pointermove', gerak); removeEventListener('pointerover', arah);
       removeEventListener('focusin', arah); removeEventListener('resize', ukur); document.removeEventListener('visibilitychange', jadwal);
     };
   }, []);
 
-  // Pindah halaman: kain yang sama berubah ke bentuk halaman baru, lalu teksnya masuk.
+  // Pindah halaman: jarum yang sama membentuk ilustrasi halaman baru, lalu teksnya masuk.
   useEffect(() => {
     pilih.current();
     const lihat = new IntersectionObserver((d) => { for (const x of d) if (x.isIntersecting) { x.target.classList.add('masuk'); lihat.unobserve(x.target); } }, { rootMargin: '0px 0px -12% 0px' });

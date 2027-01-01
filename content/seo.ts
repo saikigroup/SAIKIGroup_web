@@ -34,12 +34,12 @@ export const seoData: SeoMap = {
   about: {
     id: {
       title: 'Tentang SAIKI | Saiki artinya sekarang',
-      description: 'Cerita di balik nama SAIKI, kenapa kami memakai kain lurik, dan cara kami bekerja dengan klien.',
+      description: 'Cerita di balik nama SAIKI, arti ribuan jarum di situs ini, dan cara kami bekerja dengan klien.',
       keywords: ['tentang SAIKI', 'profil perusahaan', 'ekosistem bisnis', 'konsultansi Indonesia'],
     },
     en: {
       title: 'About SAIKI | Saiki means now',
-      description: 'The story behind the SAIKI name, why we use lurik cloth and how we work with clients.',
+      description: 'The story behind the SAIKI name, what the thousands of pins mean and how we work with clients.',
       keywords: ['about SAIKI', 'company profile', 'business ecosystem', 'Indonesia consultancy'],
     },
   },

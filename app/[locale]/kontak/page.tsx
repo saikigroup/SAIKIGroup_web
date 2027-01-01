@@ -14,9 +14,9 @@ export default async function Kontak({ params, searchParams }: Props) {
   const kategori = getPreselectedCategory((await searchParams).product);
   return (
     <div className="kontak">
-      <section className="kontak-kiri" data-pose="simpul" data-tempat="sudut">
+      <section className="kontak-kiri" data-pose="amplop" data-tempat="sudut">
         <div className="isi">
-          <Judul sebagai="h1" kelas="sedang">{t.kontak.judul}</Judul>
+          <Judul sebagai="h1" kelas="kecil">{t.kontak.judul}</Judul>
           <p className="lead" data-muncul>{t.kontak.isi}</p>
         </div>
       </section>

@@ -22,7 +22,7 @@ export function Rincian({ data, locale }: { data: Data; locale: Locale }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(schema)} />
-      <Adegan pose={data.pose}>
+      <Adegan pose={data.pose} tempat={data.tempat}>
         <p className="asal"><Link href={getLocalizedPath(data.jenis === 'produk' ? 'products' : 'services', locale)}>{t.nav[data.jenis]}</Link><span aria-hidden="true">/</span>{data.nama}</p>
         <Judul sebagai="h1" kelas="sedang">{i.judul}</Judul>
         <p className="lead" data-muncul>{i.ringkas}</p>
@@ -39,7 +39,7 @@ export function Rincian({ data, locale }: { data: Data; locale: Locale }) {
           <dl className="fitur">{i.fitur.butir.map((b) => <div key={b.judul}><dt>{b.judul}</dt><dd>{b.isi}</dd></div>)}</dl>
         </section>
       </Lembar>
-      <div className="jendela" data-pose={data.pose} data-tempat="penuh" />
+      <div className="jendela" data-pose={data.pose} data-tempat={data.tempat} />
       <Lembar>
         <section className="bagian">
           <h2>{i.alur.judul}</h2>

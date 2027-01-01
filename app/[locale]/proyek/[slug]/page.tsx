@@ -21,11 +21,11 @@ export default async function Halaman({ params }: Props) {
   const { locale: l, slug } = await params;
   const locale = l as Locale, p = getProjectDetail(slug, locale);
   if (!p) notFound();
-  const t = teks(locale);
+  const t = teks(locale), layanan = rincian('layanan', p.category);
   const berikut = p.nextProject && getProjectDetail(p.nextProject.slug, locale);
   return (
     <>
-      <Adegan pose={rincian('layanan', p.category)?.pose ?? 'bungkus'}>
+      <Adegan pose={layanan?.pose ?? 'tertutup'} tempat={layanan?.tempat === 'kiri' ? 'kiri' : 'kanan'}>
         <p className="asal"><Link href={getLocalizedPath('projects', locale)}>{t.proyek.kembali}</Link></p>
         <Judul sebagai="h1" kelas="kecil">{p.title}</Judul>
         <p className="lead" data-muncul>{p.subtitle}</p>

@@ -1,5 +1,6 @@
 import type { Locale } from '@/lib/i18n';
-import type { NamaPose } from '@/components/kain/pose';
+import type { NamaPose } from '@/components/jarum/pose';
+import type { Tempat } from '@/components/jarum/mesin';
 
 /** Isi halaman detail produk dan layanan. Satu susunan untuk keduanya. */
 export type Butir = { judul: string; isi: string };
@@ -17,14 +18,16 @@ export type Rincian = {
   kunci: string;
   nama: string;
   jenis: 'produk' | 'layanan';
+  /** Ilustrasi ruangan jarum dan letaknya. */
   pose: NamaPose;
+  tempat: Tempat;
   situs?: string;
   isi: Record<Locale, IsiRincian>;
 };
 
 export const PRODUK: Rincian[] = [
   {
-    kunci: 'cargogrid', nama: 'CargoGrid', jenis: 'produk', pose: 'tenun', situs: 'https://www.cargogrid.net/',
+    kunci: 'cargogrid', nama: 'CargoGrid', jenis: 'produk', pose: 'kontainer', tempat: 'kiri', situs: 'https://www.cargogrid.net/',
     isi: {
       id: {
         judul: 'Dari permintaan harga sampai tagihan, satu alur.',
@@ -93,7 +96,7 @@ export const PRODUK: Rincian[] = [
     },
   },
   {
-    kunci: 'jobseek-studio', nama: 'JobSeek Studio', jenis: 'produk', pose: 'bicara',
+    kunci: 'jobseek-studio', nama: 'JobSeek Studio', jenis: 'produk', pose: 'percakapan', tempat: 'kanan',
     isi: {
       id: {
         judul: 'Latihan interview pakai cerita kamu sendiri.',
@@ -162,7 +165,7 @@ export const PRODUK: Rincian[] = [
     },
   },
   {
-    kunci: 'apick', nama: 'apick', jenis: 'produk', pose: 'bukaan', situs: 'https://www.apick.id/id',
+    kunci: 'apick', nama: 'apick', jenis: 'produk', pose: 'kunci', tempat: 'kiri', situs: 'https://www.apick.id/id',
     isi: {
       id: {
         judul: 'Tes rekrutmen yang susah dititipkan ke AI.',
@@ -229,7 +232,7 @@ export const PRODUK: Rincian[] = [
     },
   },
   {
-    kunci: 'luluscpns', nama: 'LulusCPNS', jenis: 'produk', pose: 'gunungan', situs: 'https://luluscpns.saiki.id',
+    kunci: 'luluscpns', nama: 'LulusCPNS', jenis: 'produk', pose: 'lembar', tempat: 'kanan', situs: 'https://luluscpns.saiki.id',
     isi: {
       id: {
         judul: 'Belajar SKD dari dasar, lalu ukur di simulasi.',
@@ -301,7 +304,7 @@ export const PRODUK: Rincian[] = [
 
 export const LAYANAN: Rincian[] = [
   {
-    kunci: 'technology', nama: 'SAIKI Technology', jenis: 'layanan', pose: 'kepang',
+    kunci: 'technology', nama: 'SAIKI Technology', jenis: 'layanan', pose: 'roda', tempat: 'kiri',
     isi: {
       id: {
         judul: 'Sistem yang mengikuti cara tim kamu bekerja.',
@@ -366,7 +369,7 @@ export const LAYANAN: Rincian[] = [
     },
   },
   {
-    kunci: 'imagery', nama: 'SAIKI Imagery', jenis: 'layanan', pose: 'kembang',
+    kunci: 'imagery', nama: 'SAIKI Imagery', jenis: 'layanan', pose: 'mekar', tempat: 'kanan',
     isi: {
       id: {
         judul: 'Brand yang dikenali sebelum namanya dibaca.',
@@ -431,7 +434,7 @@ export const LAYANAN: Rincian[] = [
     },
   },
   {
-    kunci: 'consultancy', nama: 'SAIKI Consultancy', jenis: 'layanan', pose: 'urai',
+    kunci: 'consultancy', nama: 'SAIKI Consultancy', jenis: 'layanan', pose: 'tangga', tempat: 'bawah',
     isi: {
       id: {
         judul: 'Urai dulu, baru tentukan langkah kariernya.',

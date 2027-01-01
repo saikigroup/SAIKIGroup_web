@@ -8,10 +8,10 @@ const id = {
   jam: 'Ganti suasana pagi, siang, sore, atau malam', waktu: { pagi: 'Pagi', siang: 'Siang', sore: 'Sore', malam: 'Malam' },
   tombol: { kontak: 'Ceritakan kebutuhan kamu', produk: 'Lihat produk', lihat: 'Lihat', situs: 'Buka situs', semuaProyek: 'Lihat semua proyek', semuaInsights: 'Baca semua insights', wa: 'Chat lewat WhatsApp', kembaliBeranda: 'Kembali ke beranda' },
   beranda: {
-    judul: 'Studio kreatif yang\nmengerjakannya sekarang.',
-    isi: 'Saiki berarti sekarang dalam bahasa Jawa. Kami membangun produk sendiri, lalu membantu bisnis dan perorangan lewat identitas, sistem, dan arah karier.',
+    judul: 'Brand, software,\ndan karier, dikerjakan\nsekarang.',
+    isi: 'SAIKI adalah studio kreatif di Indonesia. Kami bekerja dengan bisnis yang sedang tumbuh dan orang yang sedang menata karier, sambil menjalankan empat produk sendiri.',
     layanan: { judul: 'Kerja bareng\nlewat tiga layanan.', isi: 'Bisa satu saja, bisa digabung kalau memang perlu.' },
-    proyek: { judul: 'Nama klien kami tutup.\nKerjanya boleh dilihat.', isi: 'Sebagian besar klien meminta namanya dirahasiakan. Jadi kami ceritakan masalah dan cara menyelesaikannya.' },
+    proyek: { judul: 'Nama klien kami\ntutup. Kerjanya\nboleh dilihat.', isi: 'Sebagian besar klien meminta namanya dirahasiakan. Jadi kami ceritakan masalah dan cara menyelesaikannya.' },
     insights: { judul: 'Catatan dari\nmeja kerja kami.', isi: 'Soal karier, brand, dan teknologi, ditulis supaya bisa langsung dipakai.' },
   },
   produk: {
@@ -26,14 +26,14 @@ const id = {
   },
   rincian: { situs: 'Buka situs', jobseek: 'Buka halaman JobSeek Studio', tanya: 'Pertanyaan yang sering masuk', terkait: 'Proyek dari layanan ini', berikut: 'Berikutnya', coba: 'Coba sebentar', bahas: 'Bahas kebutuhan kamu' },
   proyek: {
-    judul: 'Nama klien kami tutup.\nKerjanya boleh dilihat.', isi: 'Identitas klien sengaja tidak ditampilkan karena sifatnya rahasia. Yang bisa kamu baca di sini: masalahnya, keputusannya, dan cara kami mengerjakannya.',
+    judul: 'Nama klien kami\ntutup. Kerjanya\nboleh dilihat.', isi: 'Identitas klien sengaja tidak ditampilkan karena sifatnya rahasia. Yang bisa kamu baca di sini: masalahnya, keputusannya, dan cara kami mengerjakannya.',
     semua: 'Semua', saring: 'Saring menurut layanan', ringkasan: 'Ringkasan', bidang: 'Bidang', tahun: 'Tahun', durasi: 'Durasi', layanan: 'Layanan', berikut: 'Proyek berikutnya', kembali: 'Semua proyek', tantangan: 'Tantangan', solusi: 'Solusi',
   },
   insights: { judul: 'Catatan dari\nmeja kerja kami.', isi: 'Soal karier, brand, dan teknologi. Ditulis tim SAIKI dari pekerjaan sehari-hari.', lain: 'Baca juga', kembali: 'Semua insights', bagikan: 'Bagikan', tersalin: 'Tautan tersalin' },
   tentang: {
     judul: 'Saiki artinya sekarang.', isi: 'Nama ini kami ambil dari bahasa Jawa, dan kami pakai juga sebagai cara kerja.',
     cerita: ['SAIKI mulai dari masalah yang kami alami sendiri. Pernah bingung soal karier. Pernah melihat usaha yang bagus tapi tidak ada yang tahu. Pernah mengerjakan laporan yang sama di tiga file.', 'Dari situ kami membuka tiga layanan: Technology, Imagery, dan Consultancy. Beberapa masalah ternyata dialami banyak orang, jadi kami membuatnya menjadi produk: CargoGrid, JobSeek Studio, apick, dan LulusCPNS.'],
-    kainJudul: 'Kenapa kain lurik?', kainIsi: 'Lurik adalah kain tenun bergaris dari Jawa. Benangnya sederhana, dan polanya baru muncul setelah disusun. Lima kain di situs ini mewakili lima huruf SAIKI. Kainnya selalu sama, bentuknya mengikuti pekerjaan yang sedang dibahas.',
+    jarumJudul: 'Kenapa\nribuan jarum?', jarumIsi: 'Satu jarum tidak membentuk apa-apa. Setelah digeser satu per satu, ribuan jarum bisa menjadi kontainer, gembok, atau tangga. Ruangannya selalu sama, dan isinya mengikuti pekerjaan yang sedang dibahas.',
     prinsipJudul: 'Yang kami pegang saat bekerja',
     prinsip: [['Mulai dari masalahnya', 'Kami bertanya dulu sebelum mengusulkan apa pun, termasuk apakah kamu memang butuh kami.'], ['Bicara apa adanya', 'Kalau ada yang tidak bisa kami kerjakan, kami bilang. Kalau ada cara yang lebih hemat, kami usulkan.'], ['Sedikit dulu, lalu dipakai', 'Lebih baik satu bagian yang sudah dipakai daripada rencana besar yang belum jalan.'], ['Jaga kerahasiaan', 'Nama dan data klien tidak kami pakai untuk promosi.']],
   },
@@ -62,8 +62,8 @@ const en: Teks = {
   jam: 'Switch between morning, noon, sunset and night', waktu: { pagi: 'Morning', siang: 'Noon', sore: 'Sunset', malam: 'Night' },
   tombol: { kontak: 'Tell us what you need', produk: 'See the products', lihat: 'See', situs: 'Open site', semuaProyek: 'See all projects', semuaInsights: 'Read all insights', wa: 'Chat on WhatsApp', kembaliBeranda: 'Back to home' },
   beranda: {
-    judul: 'A creative studio\nthat starts now.',
-    isi: 'Saiki means now in Javanese. We build our own products, then help businesses and individuals with identity, systems and career direction.',
+    judul: 'Brands, software\nand careers,\nstarted now.',
+    isi: 'SAIKI is a creative studio in Indonesia. We work with growing businesses and people shaping their careers, while running four products of our own.',
     layanan: { judul: 'Work with us\nin three ways.', isi: 'Take one, or combine them when the work calls for it.' },
     proyek: { judul: 'Client names stay covered.\nThe work is open.', isi: 'Most clients ask us to keep their names private. So we write about the problem and how we solved it.' },
     insights: { judul: 'Notes from\nour desk.', isi: 'On careers, brands and technology, written to be useful right away.' },
@@ -87,7 +87,7 @@ const en: Teks = {
   tentang: {
     judul: 'Saiki means now.', isi: 'We took the name from Javanese, and we use it as a way of working too.',
     cerita: ['SAIKI began with problems we had ourselves. Not knowing where a career was heading. Watching a good business go unnoticed. Typing the same report into three files.', 'From there we opened three services: Technology, Imagery and Consultancy. Some of those problems turned out to be shared by many people, so we turned them into products: CargoGrid, JobSeek Studio, apick and LulusCPNS.'],
-    kainJudul: 'Why lurik cloth?', kainIsi: 'Lurik is a striped handwoven cloth from Java. The threads are simple, and the pattern only appears once they are arranged. The five cloths on this site stand for the five letters of SAIKI. The cloth stays the same while its shape follows the work we are talking about.',
+    jarumJudul: 'Why thousands\nof pins?', jarumIsi: 'One pin makes no picture. Moved one by one, thousands of them become a container, a padlock or a staircase. The room stays the same, and what fills it follows the work we are talking about.',
     prinsipJudul: 'What we hold on to',
     prinsip: [['Start with the problem', 'We ask before we propose anything, including whether you need us at all.'], ['Speak plainly', 'If we cannot do something, we say so. If there is a cheaper way, we suggest it.'], ['Small first, then in use', 'One part that people already use beats a big plan that has not started.'], ['Keep it confidential', 'We do not use client names or data to promote ourselves.']],
   },

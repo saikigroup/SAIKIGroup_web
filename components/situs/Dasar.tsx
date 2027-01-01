@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import type { ReactNode } from 'react';
-import type { NamaPose } from '@/components/kain/pose';
-import type { Tempat } from '@/components/kain/mesin';
+import { Children, isValidElement, type ReactNode } from 'react';
+import type { NamaPose } from '@/components/jarum/pose';
+import type { Tempat } from '@/components/jarum/mesin';
 import { getLocalizedPath, type Locale } from '@/lib/i18n';
 import { teks } from '@/content/antarmuka';
 
@@ -14,12 +14,23 @@ export function Judul({ children, sebagai: T = 'h2', kelas = '' }: { children: s
   );
 }
 
-/** Satu layar terbuka: kain kelihatan, teks di sisi yang kosong. */
+/**
+ * Satu layar dengan satu ilustrasi. Teks selalu di sisi yang kosong: ilustrasi di kanan berarti teks di kiri,
+ * ilustrasi dari `bawah` berarti teks di atas, dan sebaliknya.
+ */
 export function Adegan({ pose, tempat = 'kanan', kelas = '', children }: { pose: NamaPose; tempat?: Tempat; kelas?: string; children: ReactNode }) {
-  return <section className={`adegan ${tempat} ${kelas}`} data-pose={pose} data-tempat={tempat}><div className="isi">{children}</div></section>;
+  const isi = Children.toArray(children), bentang = tempat === 'bawah' || tempat === 'atas';
+  // Kalau ada daftar, daftarnya di kolom kanan. Kalau tidak, semua yang ada setelah judul.
+  const daftar = isi.findIndex((x) => isValidElement(x) && (x.type === 'ul' || x.type === DaftarSorot)), potong = isi.findIndex((x) => isValidElement(x) && x.type === Judul) + 1;
+  const kolom = daftar < 0 ? [isi.slice(0, potong), isi.slice(potong)] : [isi.filter((_, i) => i !== daftar), isi[daftar]];
+  return (
+    <section className={`adegan ${tempat} ${kelas}`} data-pose={pose} data-tempat={tempat}>
+      <div className="isi">{bentang ? <><div>{kolom[0]}</div><div>{kolom[1]}</div></> : children}</div>
+    </section>
+  );
 }
 
-/** Halaman bacaan yang menutup kain, tepinya berumbai. */
+/** Halaman bacaan yang menutup ruangan. */
 export function Lembar({ children, kelas = '' }: { children: ReactNode; kelas?: string }) {
   return <div className={`lembar ${kelas}`} data-lembar>{children}</div>;
 }
@@ -37,7 +48,7 @@ export const WA = 'https://wa.me/6287788980088';
 export function Ajakan({ locale, produk }: { locale: Locale; produk?: string }) {
   const t = teks(locale);
   return (
-    <Adegan pose="simpul" kelas="penutup">
+    <Adegan pose="amplop" kelas="penutup">
       <Judul>{t.ajakan.judul}</Judul>
       <p className="lead" data-muncul>{t.ajakan.isi}</p>
       <div className="aksi">
@@ -48,7 +59,7 @@ export function Ajakan({ locale, produk }: { locale: Locale; produk?: string }) 
   );
 }
 
-/** Daftar besar. Menyorot satu baris mengubah bentuk kain. */
+/** Daftar besar. Menyorot satu baris mengubah ilustrasi. */
 export function DaftarSorot({ butir }: { butir: { href: string; nama: string; isi: string; pose?: NamaPose }[] }) {
   return (
     <ul className="sorot">

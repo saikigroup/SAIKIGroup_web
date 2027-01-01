@@ -15,7 +15,7 @@ export default async function Halaman({ params }: Props) {
   return (
     <>
       <Adegan pose={PRODUK[0].pose}>
-        <Judul sebagai="h1" kelas="sedang">{t.judul}</Judul>
+        <Judul sebagai="h1" kelas="kecil">{t.judul}</Judul>
         <p className="lead" data-muncul>{t.isi}</p>
         <DaftarSorot butir={PRODUK.map((r) => ({ href: jalurRincian(r, locale), nama: r.nama.replace('SAIKI ', ''), isi: r.isi[locale].ringkas, pose: r.pose }))} />
       </Adegan>

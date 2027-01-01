@@ -19,9 +19,9 @@ export default async function Tentang({ params }: Props) {
         <p className="pembuka">{t.cerita[0]}</p>
         <p className="pembuka lanjut">{t.cerita[1]}</p>
       </Lembar>
-      <Adegan pose="kata" tempat="atas" kelas="depan">
-        <Judul>{t.kainJudul}</Judul>
-        <p className="lead" data-muncul>{t.kainIsi}</p>
+      <Adegan pose="jampasir" tempat="kiri">
+        <Judul>{t.jarumJudul}</Judul>
+        <p className="lead" data-muncul>{t.jarumIsi}</p>
       </Adegan>
       <Lembar>
         <section className="bagian">
