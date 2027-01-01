@@ -13,7 +13,8 @@ function getPageUrl(page: string, locale: Locale, siteUrl?: string): string {
   return `${base}/${locale}${path ? `/${path}` : ''}`;
 }
 
-export async function generatePageMetadata(page: string, locale: Locale): Promise<Metadata> {
+/** `jalur` diisi untuk halaman yang alamatnya tidak ada di routeMap, misalnya detail produk. */
+export async function generatePageMetadata(page: string, locale: Locale, jalur?: Record<Locale, string>): Promise<Metadata> {
   const config = await getSeoConfig();
   const siteUrl = alamatUtama(config.global.siteUrl);
 
@@ -27,7 +28,8 @@ export async function generatePageMetadata(page: string, locale: Locale): Promis
     ),
   };
 
-  const pageUrl = getPageUrl(page, locale, siteUrl);
+  const alamat = (l: Locale) => (jalur ? `${siteUrl}${jalur[l]}` : getPageUrl(page, l, siteUrl));
+  const pageUrl = alamat(locale);
   const ogImage = `${siteUrl}${config.global.ogImage || '/og-image.png'}`;
 
   return {
@@ -59,9 +61,9 @@ export async function generatePageMetadata(page: string, locale: Locale): Promis
     alternates: {
       canonical: pageUrl,
       languages: {
-        'id': getPageUrl(page, 'id', siteUrl),
-        'en': getPageUrl(page, 'en', siteUrl),
-        'x-default': getPageUrl(page, 'id', siteUrl),
+        'id': alamat('id'),
+        'en': alamat('en'),
+        'x-default': alamat('id'),
       },
     },
     robots: {

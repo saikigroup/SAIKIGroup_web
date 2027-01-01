@@ -1,6 +1,7 @@
+import { revalidatePath } from 'next/cache';
 import { NextRequest, NextResponse } from 'next/server';
 import { getSupabaseAdmin, TABLES } from '@/lib/supabase';
-import { invalidateSeoCache, defaultSeoConfig } from '@/lib/seo-config';
+import { defaultSeoConfig, gabungSeo } from '@/lib/seo-config';
 
 function unauthorized() {
   return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
@@ -32,23 +33,9 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ success: true, data: defaultSeoConfig });
     }
 
-    // Merge with defaults – filter empty verification so env-var defaults are preserved
-    const dbConfig = data.config || {};
-    const dbVerification = dbConfig.verification ?? {};
-    const filteredVerification = Object.fromEntries(
-      Object.entries(dbVerification).filter(([, v]: [string, unknown]) => v !== '' && v != null)
-    );
-    const merged = {
-      global: { ...defaultSeoConfig.global, ...dbConfig.global },
-      verification: { ...defaultSeoConfig.verification, ...filteredVerification },
-      organization: { ...defaultSeoConfig.organization, ...dbConfig.organization },
-      pages: { ...defaultSeoConfig.pages, ...dbConfig.pages },
-      robots: { ...defaultSeoConfig.robots, ...dbConfig.robots },
-    };
-
     return NextResponse.json({
       success: true,
-      data: merged,
+      data: gabungSeo(data.config || {}),
       updatedAt: data.updated_at,
     });
   } catch {
@@ -94,8 +81,9 @@ export async function PUT(request: NextRequest) {
       );
     }
 
-    // Clear server-side cache
-    invalidateSeoCache();
+    // Halaman situs statis, jadi buat ulang semuanya supaya isi baru langsung tampil
+    revalidatePath('/', 'layout');
+    revalidatePath('/robots.txt');
 
     return NextResponse.json({ success: true });
   } catch {

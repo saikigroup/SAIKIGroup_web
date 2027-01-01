@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import { getSupabaseAdmin, TABLES } from './supabase';
 import { seoData } from '@/content/seo';
 import { ALAMAT } from './alamat';
@@ -80,66 +81,38 @@ export const defaultSeoConfig: SeoConfig = {
   },
 };
 
-// ----- Cache -----
-
-let cachedConfig: SeoConfig | null = null;
-let cacheTimestamp = 0;
-const CACHE_TTL_MS = 60_000; // 1 minute
+/** Isi admin menimpa bawaan per kolom, jadi kolom yang kosong tetap memakai teks bawaan. */
+export function gabungSeo(db: Partial<SeoConfig> = {}): SeoConfig {
+  const terisi = (o: object = {}) => Object.fromEntries(Object.entries(o).filter(([, v]) => v != null && v !== '' && !(Array.isArray(v) && !v.length)));
+  const pages: SeoConfig['pages'] = {};
+  for (const page of new Set([...Object.keys(defaultSeoConfig.pages), ...Object.keys(db.pages ?? {})])) {
+    pages[page] = {};
+    for (const locale of ['id', 'en']) pages[page][locale] = { ...defaultSeoConfig.pages[page]?.[locale], ...terisi(db.pages?.[page]?.[locale]) } as SeoPageData;
+  }
+  return {
+    global: { ...defaultSeoConfig.global, ...db.global },
+    verification: { ...defaultSeoConfig.verification, ...terisi(db.verification) },
+    organization: { ...defaultSeoConfig.organization, ...db.organization },
+    pages,
+    robots: { ...defaultSeoConfig.robots, ...db.robots },
+  };
+}
 
 /**
- * Fetch SEO config from Supabase with in-memory cache.
- * Falls back to defaults if Supabase is unavailable.
+ * Konfigurasi SEO dari Supabase, diambil sekali tiap render.
+ * Tidak disimpan di memori server, karena halaman statis yang dibuat ulang setelah admin
+ * menyimpan bisa ikut membekukan isi yang lama.
  */
-export async function getSeoConfig(): Promise<SeoConfig> {
-  const now = Date.now();
-  if (cachedConfig && now - cacheTimestamp < CACHE_TTL_MS) {
-    return cachedConfig;
-  }
-
+export const getSeoConfig = cache(async (): Promise<SeoConfig> => {
   const supabase = getSupabaseAdmin();
-  if (!supabase) {
-    cachedConfig = defaultSeoConfig;
-    cacheTimestamp = now;
-    return defaultSeoConfig;
-  }
-
+  if (!supabase) return defaultSeoConfig;
   try {
-    const { data, error } = await supabase
-      .from(TABLES.SEO_CONFIG)
-      .select('config')
-      .eq('id', 1)
-      .single();
-
-    if (error || !data?.config) {
-      cachedConfig = defaultSeoConfig;
-      cacheTimestamp = now;
-      return defaultSeoConfig;
-    }
-
-    // Deep merge DB config over defaults so missing fields use defaults
-    // Filter out empty strings from DB verification so env-var defaults are preserved
-    const dbConfig = data.config as Partial<SeoConfig>;
-    const dbVerification = dbConfig.verification ?? {};
-    const filteredVerification = Object.fromEntries(
-      Object.entries(dbVerification).filter(([, v]) => v !== '' && v != null)
-    );
-    const merged: SeoConfig = {
-      global: { ...defaultSeoConfig.global, ...dbConfig.global },
-      verification: { ...defaultSeoConfig.verification, ...filteredVerification },
-      organization: { ...defaultSeoConfig.organization, ...dbConfig.organization },
-      pages: { ...defaultSeoConfig.pages, ...dbConfig.pages },
-      robots: { ...defaultSeoConfig.robots, ...dbConfig.robots },
-    };
-
-    cachedConfig = merged;
-    cacheTimestamp = now;
-    return merged;
+    const { data, error } = await supabase.from(TABLES.SEO_CONFIG).select('config').eq('id', 1).single();
+    return error || !data?.config ? defaultSeoConfig : gabungSeo(data.config as Partial<SeoConfig>);
   } catch {
-    cachedConfig = defaultSeoConfig;
-    cacheTimestamp = now;
     return defaultSeoConfig;
   }
-}
+});
 
 /**
  * Get SEO data for a specific page & locale from the config.
@@ -154,12 +127,4 @@ export async function getPageSeoFromConfig(
     config.pages.home?.[locale] ??
     defaultSeoConfig.pages.home[locale]
   );
-}
-
-/**
- * Invalidate the cache (call after admin saves).
- */
-export function invalidateSeoCache(): void {
-  cachedConfig = null;
-  cacheTimestamp = 0;
 }
