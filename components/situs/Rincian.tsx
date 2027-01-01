@@ -35,7 +35,7 @@ export function Rincian({ data, locale, huruf = '' }: { data: Data; locale: Loca
       </Adegan>
       <Lembar>
         <p className="pembuka">{i.pembuka}</p>
-        {data.jenis === 'produk' && <Coba kunci={data.kunci} t={t.coba} />}
+        {data.jenis === 'produk' && <Coba kunci={data.kunci} t={t.coba} locale={locale} />}
         <section className="bagian">
           <h2>{i.fitur.judul}</h2>
           <dl className="fitur besar">{i.fitur.butir.map((b) => <div key={b.judul}><dt>{b.judul}</dt><dd>{b.isi}</dd></div>)}</dl>
