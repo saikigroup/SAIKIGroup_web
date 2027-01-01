@@ -1,4 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { PRODUK } from '@/content/rincian';
+import { jalurRincian } from '@/lib/jalur';
+import type { Locale } from '@/lib/i18n';
 import { getSupabaseAdmin, TABLES } from '@/lib/supabase';
 
 interface SearchResult {
@@ -12,7 +15,7 @@ interface SearchResult {
 // Static pages indexed for search (bilingual)
 const staticPages: Record<string, SearchResult[]> = {
   id: [
-    { type: 'page', title: 'Beranda', description: 'Halaman utama SAIKI Group — konsultansi, branding, dan teknologi.', url: '/id' },
+    { type: 'page', title: 'Beranda', description: 'Halaman utama SAIKI Group: produk, layanan, dan cerita proyek.', url: '/id' },
     { type: 'page', title: 'Tentang SAIKI', description: 'Visi, misi, nilai, dan tim di balik SAIKI Group.', url: '/id/tentang' },
     { type: 'page', title: 'Layanan', description: 'Ekosistem layanan terintegrasi: Consultancy, Imagery, Technology.', url: '/id/layanan' },
     { type: 'page', title: 'Insights', description: 'Artikel, perspektif, dan pemikiran dari tim SAIKI.', url: '/id/insights' },
@@ -25,7 +28,7 @@ const staticPages: Record<string, SearchResult[]> = {
     { type: 'service', title: 'SAIKI Technology', description: 'Pengembangan software, aplikasi web, custom development, white-label, dan sistem bisnis.', url: '/id/layanan/technology', category: 'Layanan' },
   ],
   en: [
-    { type: 'page', title: 'Home', description: 'SAIKI Group homepage — consultancy, branding, and technology.', url: '/en' },
+    { type: 'page', title: 'Home', description: 'SAIKI Group homepage: products, services, and project stories.', url: '/en' },
     { type: 'page', title: 'About SAIKI', description: 'Vision, mission, values, and the team behind SAIKI Group.', url: '/en/about' },
     { type: 'page', title: 'Services', description: 'Integrated service ecosystem: Consultancy, Imagery, Technology.', url: '/en/services' },
     { type: 'page', title: 'Insights', description: 'Articles, perspectives, and thoughts from the SAIKI team.', url: '/en/insights' },
@@ -45,7 +48,12 @@ function sanitize(input: string): string {
 }
 
 function searchStatic(query: string, locale: string): SearchResult[] {
-  const pages = staticPages[locale] || staticPages.id;
+  const l: Locale = locale === 'en' ? 'en' : 'id';
+  const pages: SearchResult[] = [
+    { type: 'page', title: l === 'en' ? 'Products' : 'Produk', description: 'CargoGrid, JobSeek Studio, apick, LulusCPNS.', url: l === 'en' ? '/en/products' : '/id/produk' },
+    ...PRODUK.map((r): SearchResult => ({ type: 'page', title: r.nama, description: r.isi[l].ringkas, url: jalurRincian(r, l), category: l === 'en' ? 'Products' : 'Produk' })),
+    ...staticPages[l],
+  ];
   const q = query.toLowerCase();
   return pages.filter(
     (p) => p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q)

@@ -1,110 +1,65 @@
-import { type Locale } from '@/lib/i18n';
-import { getHome } from '@/lib/content';
+import Link from 'next/link';
+import { getLocalizedPath, type Locale } from '@/lib/i18n';
+import { getProjects } from '@/lib/content';
+import { getArticles } from '@/lib/articles';
 import { generatePageMetadata } from '@/lib/metadata';
-import {
-  HeroEditorial,
-  BrandStatement,
-  ServiceOverviewGrid,
-  WhySaiki,
-  CapabilityScenarios,
-  OperatingModel,
-  JournalPreview,
-  ContactCTA,
-  MarqueeBanner,
-  ProductShowcase,
-} from '@/components/sections';
+import { jalurProyek, jalurRincian } from '@/lib/jalur';
+import { teks } from '@/content/antarmuka';
+import { LAYANAN, PRODUK } from '@/content/rincian';
+import { Adegan, Ajakan, DaftarSorot, Judul, Tombol } from '@/components/situs/Dasar';
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
-  return generatePageMetadata('home', locale as Locale);
-}
+type Props = { params: Promise<{ locale: string }> };
+export const revalidate = 60;
+export const generateMetadata = async ({ params }: Props) => generatePageMetadata('home', (await params).locale as Locale);
 
-const marqueeItemsId = ['Konsultansi', 'Branding', 'Teknologi', 'Karier', 'Inovasi', 'Strategi', 'Digital'];
-const marqueeItemsEn = ['Consultancy', 'Branding', 'Technology', 'Career', 'Innovation', 'Strategy', 'Digital'];
+const PILIHAN = ['logistics-backbone-system', 'brand-identity-fintech-startup', 'custom-erp-distributor-fmcg', 'business-process-optimization'];
 
-export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
-  const t = getHome(locale as Locale);
-  const marqueeItems = locale === 'id' ? marqueeItemsId : marqueeItemsEn;
+export default async function Beranda({ params }: Props) {
+  const locale = (await params).locale as Locale;
+  const t = teks(locale);
+  const artikel = (await getArticles(locale)).slice(0, 4);
+  const proyek = PILIHAN.flatMap((s) => getProjects(locale).items.filter((p) => p.slug === s));
 
   return (
     <>
-      <HeroEditorial
-        eyebrow={t.hero.eyebrow}
-        headline={t.hero.headline}
-        subheadline={t.hero.subheadline}
-        cta={t.hero.cta}
-        ctaSecondary={t.hero.ctaSecondary}
-        locale={locale as Locale}
-      />
+      <Adegan pose="kata" tempat="atas" kelas="depan">
+        <Judul sebagai="h1">{t.beranda.judul}</Judul>
+        <div>
+          <p className="lead" data-muncul>{t.beranda.isi}</p>
+          <div className="aksi"><Tombol href={getLocalizedPath('contact', locale)}>{t.tombol.kontak}</Tombol><Tombol garis href={getLocalizedPath('products', locale)}>{t.tombol.produk}</Tombol></div>
+        </div>
+      </Adegan>
 
-      <MarqueeBanner items={marqueeItems} variant="light" />
+      {PRODUK.map((r) => (
+        <Adegan key={r.kunci} pose={r.pose}>
+          <Judul kelas="nama">{r.nama}</Judul>
+          <p className="lead" data-muncul>{r.isi[locale].judul}</p>
+          <p data-muncul>{r.isi[locale].ringkas}</p>
+          <div className="aksi"><Tombol href={jalurRincian(r, locale)}>{`${t.tombol.lihat} ${r.nama}`}</Tombol></div>
+        </Adegan>
+      ))}
 
-      <BrandStatement
-        eyebrow={t.brand.eyebrow}
-        headline={t.brand.headline}
-        body={t.brand.body}
-        body2={t.brand.body2}
-      />
+      <Adegan pose="kepang">
+        <Judul>{t.beranda.layanan.judul}</Judul>
+        <p className="lead" data-muncul>{t.beranda.layanan.isi}</p>
+        <DaftarSorot butir={LAYANAN.map((r) => ({ href: jalurRincian(r, locale), nama: r.nama.replace('SAIKI ', ''), isi: r.isi[locale].ringkas, pose: r.pose }))} />
+      </Adegan>
 
-      <ServiceOverviewGrid
-        eyebrow={t.services.eyebrow}
-        headline={t.services.headline}
-        consultancy={t.services.consultancy}
-        imagery={t.services.imagery}
-        technology={t.services.technology}
-        locale={locale as Locale}
-      />
+      <Adegan pose="bungkus">
+        <Judul kelas="sedang">{t.beranda.proyek.judul}</Judul>
+        <p className="lead" data-muncul>{t.beranda.proyek.isi}</p>
+        <ul className="jajar">{proyek.map((p) => <li key={p.slug}><Link href={jalurProyek(p.slug, locale)}><strong>{p.title}</strong><span>{p.industry}</span></Link></li>)}</ul>
+        <div className="aksi"><Tombol garis href={getLocalizedPath('projects', locale)}>{t.tombol.semuaProyek}</Tombol></div>
+      </Adegan>
 
-      <WhySaiki
-        eyebrow={t.why.eyebrow}
-        headline={t.why.headline}
-        body={t.why.body}
-        points={t.why.points}
-      />
+      <Adegan pose="baris">
+        <Judul>{t.beranda.insights.judul}</Judul>
+        <p className="lead" data-muncul>{t.beranda.insights.isi}</p>
+        <ul className="jajar">{artikel.map((a) => <li key={a.slug}><Link href={`/${locale}/insights/${a.slug}`}><strong>{a.title}</strong><span>{a.category}, {a.readTime}</span></Link></li>)}</ul>
+        <div className="aksi"><Tombol garis href={getLocalizedPath('insights', locale)}>{t.tombol.semuaInsights}</Tombol></div>
+      </Adegan>
 
-      <MarqueeBanner
-        items={locale === 'id'
-          ? ['Bergerak Sekarang', 'Percaya Diri', 'Dampak Nyata', 'Masa Kini']
-          : ['Move Now', 'With Confidence', 'Real Impact', 'For the Present']
-        }
-        variant="gradient"
-      />
-
-      <CapabilityScenarios
-        eyebrow={t.capabilities.eyebrow}
-        headline={t.capabilities.headline}
-        scenarios={t.capabilities.scenarios}
-      />
-
-      <OperatingModel
-        eyebrow={t.operating.eyebrow}
-        headline={t.operating.headline}
-        body={t.operating.body}
-        stats={t.operating.stats}
-      />
-
-      <ProductShowcase
-        eyebrow={t.products.eyebrow}
-        headline={t.products.headline}
-        body={t.products.body}
-        products={t.products.items}
-      />
-
-      <JournalPreview
-        eyebrow={t.journal.eyebrow}
-        headline={t.journal.headline}
-        viewAll={t.journal.viewAll}
-        locale={locale as Locale}
-      />
-
-      <ContactCTA
-        eyebrow={t.contactCta.eyebrow}
-        headline={t.contactCta.headline}
-        body={t.contactCta.body}
-        cta={t.contactCta.cta}
-        locale={locale as Locale}
-      />
+      <Ajakan locale={locale} />
     </>
   );
 }

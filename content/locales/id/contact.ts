@@ -26,7 +26,7 @@ export const contact = {
       { value: 'technology', label: 'Butuh bantuan soal software & sistem' },
       { value: 'partnership', label: 'Tertarik kerja sama / kolaborasi' },
       { value: 'career', label: 'Mau gabung tim SAIKI' },
-      ...productCategories,
+      ...productCategories.filter((p) => p.value !== 'blastmail'),
     ],
     message: 'Ceritakan Situasi kamu',
     messagePlaceholder: 'Misalnya: Saya lagi bingung mau pivot karier ke bidang tech, tapi nggak tahu harus mulai dari mana...',

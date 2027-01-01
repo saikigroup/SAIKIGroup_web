@@ -11,47 +11,47 @@ type PageSeo = {
 type SeoMap = Record<string, Record<Locale, PageSeo>>;
 
 export const seoData: SeoMap = {
+  products: {
+    id: { title: 'Produk SAIKI: CargoGrid, JobSeek Studio, apick, LulusCPNS', description: 'Empat produk digital yang dibangun dan dijalankan SAIKI: sistem logistik, latihan interview, tes rekrutmen online, dan belajar CPNS.' },
+    en: { title: 'SAIKI products: CargoGrid, JobSeek Studio, apick, LulusCPNS', description: 'Four digital products built and run by SAIKI: logistics operations, interview practice, online hiring tests and civil service exam practice.' },
+  },
   jobseek: {
     id: { title: 'JobSeek Studio | Persiapan Karier & Interview dengan AI', description: 'Analisis CV dan lowongan, siapkan pertanyaan interview dan latih jawaban berdasarkan pengalamanmu dengan JobSeek Studio.' },
     en: { title: 'JobSeek Studio | AI Career & Interview Preparation', description: 'Analyze your CV and target vacancy, prepare interview questions and practice answers based on your career experience with JobSeek Studio.' },
   },
   home: {
     id: {
-      title: 'SAIKI Group | Konsultansi, Branding & Teknologi',
-      description: 'SAIKI Group adalah ekosistem terintegrasi untuk konsultansi karier, branding & pemasaran, dan pengembangan teknologi. Bergerak sekarang.',
-      ogTitle: 'SAIKI Group | Bergerak Sekarang',
-      ogDescription: 'Konsultansi karier, branding, dan teknologi dalam satu ekosistem.',
+      title: 'SAIKI Group | Studio kreatif: produk digital, brand, dan karier',
+      description: 'SAIKI membangun CargoGrid, JobSeek Studio, apick, dan LulusCPNS, serta mengerjakan identitas brand, sistem bisnis, dan arah karier untuk klien.',
       keywords: ['konsultansi karier', 'branding', 'teknologi', 'SAIKI Group', 'pengembangan bisnis', 'pemasaran digital', 'software development'],
     },
     en: {
-      title: 'SAIKI Group | Consultancy, Branding & Technology',
-      description: 'SAIKI Group is an integrated ecosystem for career consultancy, branding & marketing, and technology development. Move now.',
-      ogTitle: 'SAIKI Group | Move Now',
-      ogDescription: 'Career consultancy, branding, and technology in one ecosystem.',
+      title: 'SAIKI Group | Creative studio: digital products, brands and careers',
+      description: 'SAIKI builds CargoGrid, JobSeek Studio, apick and LulusCPNS, and works with clients on brand identity, business systems and career direction.',
       keywords: ['career consultancy', 'branding', 'technology', 'SAIKI Group', 'business development', 'digital marketing', 'software development'],
     },
   },
   about: {
     id: {
-      title: 'Tentang SAIKI | Dibangun untuk Masa Kini',
-      description: 'Pelajari bagaimana SAIKI Group menggabungkan konsultansi, branding, dan teknologi dalam satu ekosistem yang terintegrasi.',
+      title: 'Tentang SAIKI | Saiki artinya sekarang',
+      description: 'Cerita di balik nama SAIKI, kenapa kami memakai kain lurik, dan cara kami bekerja dengan klien.',
       keywords: ['tentang SAIKI', 'profil perusahaan', 'ekosistem bisnis', 'konsultansi Indonesia'],
     },
     en: {
-      title: 'About SAIKI | Built for the Present',
-      description: 'Learn how SAIKI Group combines consultancy, branding, and technology in one integrated ecosystem.',
+      title: 'About SAIKI | Saiki means now',
+      description: 'The story behind the SAIKI name, why we use lurik cloth and how we work with clients.',
       keywords: ['about SAIKI', 'company profile', 'business ecosystem', 'Indonesia consultancy'],
     },
   },
   services: {
     id: {
-      title: 'Layanan SAIKI | Konsultansi, Imagery, Technology',
-      description: 'Solusi lengkap dari SAIKI: konsultansi karier, branding & pemasaran, dan pengembangan software. Temukan solusi yang tepat untuk kebutuhan Anda.',
+      title: 'Layanan SAIKI | Technology, Imagery, Consultancy',
+      description: 'Tiga layanan SAIKI: pembuatan aplikasi dan sistem, identitas brand dan kampanye, serta pendampingan arah karier.',
       keywords: ['layanan konsultansi', 'jasa branding', 'pengembangan software', 'layanan teknologi', 'SAIKI services'],
     },
     en: {
-      title: 'SAIKI Services | Consultancy, Imagery, Technology',
-      description: 'Complete solutions from SAIKI: career consultancy, branding & marketing, and software development. Find the right solution for your needs.',
+      title: 'SAIKI services | Technology, Imagery, Consultancy',
+      description: 'Three SAIKI services: applications and systems, brand identity and campaigns, and career direction.',
       keywords: ['consultancy services', 'branding services', 'software development', 'technology services', 'SAIKI services'],
     },
   },
@@ -93,25 +93,25 @@ export const seoData: SeoMap = {
   },
   insights: {
     id: {
-      title: 'Insights SAIKI | Perspektif & Pemikiran',
-      description: 'Artikel dan analisis dari tim SAIKI tentang karier, branding, teknologi, dan dinamika bisnis.',
+      title: 'Insights SAIKI | Karier, brand, dan teknologi',
+      description: 'Catatan tim SAIKI soal karier, brand, dan teknologi, ditulis dari pekerjaan sehari-hari.',
       keywords: ['artikel bisnis', 'insight karier', 'branding tips', 'teknologi terbaru', 'blog SAIKI'],
     },
     en: {
-      title: 'SAIKI Insights | Perspectives & Thoughts',
-      description: 'Articles and analyses from the SAIKI team on careers, branding, technology, and business dynamics.',
+      title: 'SAIKI insights | Careers, brands and technology',
+      description: 'Notes from the SAIKI team on careers, brands and technology, written from everyday work.',
       keywords: ['business articles', 'career insights', 'branding tips', 'latest technology', 'SAIKI blog'],
     },
   },
   projects: {
     id: {
-      title: 'Proyek SAIKI | Portfolio & Studi Kasus',
-      description: 'Kumpulan project yang telah SAIKI selesaikan di bidang imagery, technology, dan consultancy. Cerita di balik setiap solusi.',
+      title: 'Proyek SAIKI | Studi kasus klien',
+      description: 'Masalah, keputusan, dan cara kerja di balik proyek brand, sistem, dan karier SAIKI. Nama klien dirahasiakan.',
       keywords: ['portfolio SAIKI', 'studi kasus', 'project teknologi', 'project branding', 'konsultansi bisnis'],
     },
     en: {
-      title: 'SAIKI Projects | Portfolio & Case Studies',
-      description: 'A collection of projects SAIKI has delivered across imagery, technology, and consultancy. The story behind every solution.',
+      title: 'SAIKI projects | Client case studies',
+      description: 'The problems, decisions and work behind SAIKI brand, system and career projects. Client names are confidential.',
       keywords: ['SAIKI portfolio', 'case studies', 'technology projects', 'branding projects', 'business consultancy'],
     },
   },
@@ -141,13 +141,13 @@ export const seoData: SeoMap = {
   },
   contact: {
     id: {
-      title: 'Kontak SAIKI | Hubungi Kami',
-      description: 'Hubungi SAIKI Group untuk konsultansi karier, branding, pengembangan software, atau kolaborasi.',
+      title: 'Kontak SAIKI | Ceritakan kebutuhan kamu',
+      description: 'Isi formulir atau chat lewat WhatsApp. Kami balas dalam 1 sampai 2 hari kerja, dan obrolan pertama gratis.',
       keywords: ['kontak SAIKI', 'hubungi kami', 'konsultasi gratis', 'kolaborasi bisnis'],
     },
     en: {
-      title: 'Contact SAIKI | Get in Touch',
-      description: 'Contact SAIKI Group for career consultancy, branding, software development, or collaboration.',
+      title: 'Contact SAIKI | Tell us what you need',
+      description: 'Fill in the form or chat on WhatsApp. We reply within 1 to 2 working days, and the first conversation is free.',
       keywords: ['contact SAIKI', 'get in touch', 'free consultation', 'business collaboration'],
     },
   },

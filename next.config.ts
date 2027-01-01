@@ -15,6 +15,8 @@ const nextConfig: NextConfig = {
       { source: '/en/about', destination: '/en/tentang' },
       { source: '/en/services', destination: '/en/layanan' },
       { source: '/en/services/:path*', destination: '/en/layanan/:path*' },
+      { source: '/en/products', destination: '/en/produk' },
+      { source: '/en/products/:path*', destination: '/en/produk/:path*' },
       { source: '/en/contact', destination: '/en/kontak' },
       { source: '/en/projects', destination: '/en/proyek' },
       { source: '/en/projects/:path*', destination: '/en/proyek/:path*' },

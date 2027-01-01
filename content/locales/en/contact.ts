@@ -26,7 +26,7 @@ export const contact = {
       { value: 'technology', label: 'Need help with software & systems' },
       { value: 'partnership', label: 'Interested in partnership / collaboration' },
       { value: 'career', label: 'Want to join the SAIKI team' },
-      ...productCategories,
+      ...productCategories.filter((p) => p.value !== 'blastmail'),
     ],
     message: 'Tell Us Your Situation',
     messagePlaceholder: 'For example: I\'m thinking about switching to tech but don\'t know where to start...',
