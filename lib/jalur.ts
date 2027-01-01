@@ -27,3 +27,6 @@ export function metaHalaman(locale: Locale, jalur: Partial<Record<Locale, string
 
 /** JSON-LD yang aman ditaruh di dalam <script>. */
 export const jsonLd = (d: unknown) => ({ __html: JSON.stringify(d).replace(/</g, '\\u003c') });
+
+/** JobSeek Studio punya tampilan sendiri, jadi kepala, kaki, dan potongan SAIKI tidak dipasang di sana. */
+export const tanpaPotong = (p: string | null) => /^\/(id|en)\/jobseek-studio(\/|$)/.test(p ?? '');

@@ -15,9 +15,9 @@ export default async function Proyek({ params }: Props) {
   const butir = getProjects(locale).items.map((p) => ({ href: jalurProyek(p.slug, locale), kategori: p.category, judul: p.title, isi: p.excerpt, bidang: p.industry, tahun: p.year }));
   return (
     <>
-      <Adegan pose="bungkus">
-        <Judul sebagai="h1" kelas="sedang">{t.proyek.judul}</Judul>
-        <p className="lead" data-muncul>{t.proyek.isi}</p>
+      <Adegan pose="gembok">
+        <Judul sebagai="h1">{t.proyek.judul}</Judul>
+        <p className="lead">{t.proyek.isi}</p>
       </Adegan>
       <Lembar><SaringProyek butir={butir} kategori={Object.entries(t.kategori)} semua={t.proyek.semua} label={t.proyek.saring} /></Lembar>
       <Ajakan locale={locale} />

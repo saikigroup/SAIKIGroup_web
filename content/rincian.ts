@@ -1,5 +1,5 @@
 import type { Locale } from '@/lib/i18n';
-import type { NamaPose } from '@/components/kain/pose';
+import type { NamaSimbol } from '@/components/potong/simbol';
 
 /** Isi halaman detail produk dan layanan. Satu susunan untuk keduanya. */
 export type Butir = { judul: string; isi: string };
@@ -17,18 +17,18 @@ export type Rincian = {
   kunci: string;
   nama: string;
   jenis: 'produk' | 'layanan';
-  pose: NamaPose;
+  pose: NamaSimbol;
   situs?: string;
   isi: Record<Locale, IsiRincian>;
 };
 
 export const PRODUK: Rincian[] = [
   {
-    kunci: 'cargogrid', nama: 'CargoGrid', jenis: 'produk', pose: 'tenun', situs: 'https://www.cargogrid.net/',
+    kunci: 'cargogrid', nama: 'CargoGrid', jenis: 'produk', pose: 'truk', situs: 'https://www.cargogrid.net/',
     isi: {
       id: {
-        judul: 'Dari permintaan harga sampai tagihan, satu alur.',
-        ringkas: 'Sistem operasional untuk freight forwarder, 3PL, dan perusahaan trucking.',
+        judul: 'Satu sistem logistik, dari permintaan harga sampai tagihan.',
+        ringkas: 'CargoGrid menyatukan kerja sales, operasional, gudang, dan keuangan untuk freight forwarder, 3PL, dan perusahaan trucking.',
         pembuka: 'Di banyak perusahaan logistik, satu pengiriman dicatat berkali-kali: di WhatsApp sales, di Excel operasional, lalu di aplikasi akuntansi. CargoGrid menyimpannya sekali. Data dari permintaan harga ikut terbawa sampai tagihan terbit, jadi tim berikutnya tinggal meneruskan.',
         fitur: {
           judul: 'Bagian yang sudah siap pakai',
@@ -59,8 +59,8 @@ export const PRODUK: Rincian[] = [
         meta: { title: 'CargoGrid: sistem operasional logistik | SAIKI', description: 'CargoGrid menghubungkan permintaan harga, tarif, armada, gudang, bukti terima, dan tagihan untuk freight forwarder, 3PL, dan perusahaan trucking di Indonesia.' },
       },
       en: {
-        judul: 'From rate request to invoice, in one flow.',
-        ringkas: 'Operations software for freight forwarders, 3PLs and trucking companies.',
+        judul: 'One logistics system, from rate request to invoice.',
+        ringkas: 'CargoGrid connects sales, operations, warehouse and finance for freight forwarders, 3PLs and trucking companies.',
         pembuka: 'In many logistics companies a single shipment gets typed in again and again: in a sales chat, in an operations spreadsheet, then in the accounting app. CargoGrid stores it once. Details from the rate request travel all the way to the invoice, so the next team simply carries on.',
         fitur: {
           judul: 'Parts that are ready to use',
@@ -93,11 +93,11 @@ export const PRODUK: Rincian[] = [
     },
   },
   {
-    kunci: 'jobseek-studio', nama: 'JobSeek Studio', jenis: 'produk', pose: 'bicara',
+    kunci: 'jobseek-studio', nama: 'JobSeek Studio', jenis: 'produk', pose: 'suara',
     isi: {
       id: {
-        judul: 'Latihan interview pakai cerita kamu sendiri.',
-        ringkas: 'Aplikasi Windows untuk menyiapkan CV, membaca lowongan, dan berlatih menjawab.',
+        judul: 'Latihan interview pakai pengalaman kamu sendiri.',
+        ringkas: 'JobSeek Studio adalah aplikasi Windows untuk menyiapkan CV, membaca lowongan, dan berlatih menjawab pertanyaan interview.',
         pembuka: 'Panggilan interview sudah datang, tapi bahannya tercecer: CV di satu file, lowongan di tautan, pengalaman di kepala. JobSeek Studio mengumpulkan ketiganya, lalu menyusun pertanyaan yang mungkin muncul dan menemani kamu berlatih menjawab.',
         fitur: {
           judul: 'Yang bisa kamu kerjakan di dalamnya',
@@ -128,8 +128,8 @@ export const PRODUK: Rincian[] = [
         meta: { title: 'JobSeek Studio: latihan interview dari CV kamu | SAIKI', description: 'Aplikasi Windows untuk membedah CV, membaca lowongan, menyiapkan pertanyaan interview, dan berlatih menjawab memakai pengalaman kamu sendiri.' },
       },
       en: {
-        judul: 'Practise interviews with your own story.',
-        ringkas: 'A Windows app for preparing your CV, reading vacancies and rehearsing answers.',
+        judul: 'Practise interviews with your own experience.',
+        ringkas: 'JobSeek Studio is a Windows app for preparing your CV, reading vacancies and rehearsing interview answers.',
         pembuka: 'The interview is booked, but the material is scattered: your CV in one file, the vacancy behind a link, your experience in your head. JobSeek Studio brings them together, suggests the questions you may face and keeps you company while you practise.',
         fitur: {
           judul: 'What you can do in it',
@@ -162,11 +162,11 @@ export const PRODUK: Rincian[] = [
     },
   },
   {
-    kunci: 'apick', nama: 'apick', jenis: 'produk', pose: 'bukaan', situs: 'https://www.apick.id/id',
+    kunci: 'apick', nama: 'apick', jenis: 'produk', pose: 'diafragma', situs: 'https://www.apick.id/id',
     isi: {
       id: {
-        judul: 'Tes rekrutmen yang susah dititipkan ke AI.',
-        ringkas: 'Tes online untuk menyaring pelamar, dengan catatan sesi di samping skornya.',
+        judul: 'Tes rekrutmen online yang susah dicontek pakai AI.',
+        ringkas: 'apick menyaring pelamar lewat tes di browser. Soal tertutup saat pelamar pindah jendela, dan percobaannya tercatat di samping skor.',
         pembuka: 'Sekarang pelamar bisa menyalin soal, menempelkannya ke asisten AI, lalu menyalin jawabannya. apick membuat cara itu sulit dari langkah pertama. Kalau masih dicoba, percobaannya tercatat bersama jamnya dan tim kamu bisa membacanya.',
         fitur: {
           judul: 'Isinya',
@@ -196,8 +196,8 @@ export const PRODUK: Rincian[] = [
         meta: { title: 'apick: tes rekrutmen online anti curang | SAIKI', description: 'apick menyaring pelamar lewat tes online dengan pengaman salin tempel, catatan sesi, skor yang terurut, dan isi siap pakai untuk lebih dari 100 jabatan.' },
       },
       en: {
-        judul: 'Hiring tests that are hard to hand to an AI.',
-        ringkas: 'Online tests for screening applicants, with session notes beside every score.',
+        judul: 'Online hiring tests that are hard to cheat with AI.',
+        ringkas: 'apick screens applicants with browser tests. Questions close when an applicant switches windows, and the attempt is logged beside the score.',
         pembuka: 'Applicants can now copy a question, paste it into an AI assistant and copy the answer back. apick makes that difficult from the first step. If someone still tries, the attempt is logged with its time and your team can read it.',
         fitur: {
           judul: 'What is inside',
@@ -229,11 +229,11 @@ export const PRODUK: Rincian[] = [
     },
   },
   {
-    kunci: 'luluscpns', nama: 'LulusCPNS', jenis: 'produk', pose: 'gunungan', situs: 'https://luluscpns.saiki.id',
+    kunci: 'luluscpns', nama: 'LulusCPNS', jenis: 'produk', pose: 'pensil', situs: 'https://luluscpns.saiki.id',
     isi: {
       id: {
-        judul: 'Belajar SKD dari dasar, lalu ukur di simulasi.',
-        ringkas: 'Kelas dan tryout CPNS 2026 dengan skor per subtes.',
+        judul: 'Belajar dan latihan SKD CPNS di satu tempat.',
+        ringkas: 'LulusCPNS berisi kelas dari dasar dan tryout CPNS 2026, dengan skor terpisah untuk TWK, TIU, dan TKP.',
         pembuka: 'Skor total saja belum cukup untuk tahu apa yang harus dipelajari. LulusCPNS memecah hasil kamu menjadi TWK, TIU, dan TKP, menunjukkan selisihnya dari nilai ambang, lalu mengarahkan kamu ke pelajaran yang masih lemah.',
         fitur: {
           judul: 'Yang kamu dapat',
@@ -264,8 +264,8 @@ export const PRODUK: Rincian[] = [
         meta: { title: 'LulusCPNS: kelas dan tryout SKD CPNS 2026 | SAIKI', description: 'Belajar TWK, TIU, dan TKP dari dasar, kerjakan simulasi CAT 110 soal, lalu baca skor per subtes dan selisihnya dari nilai ambang.' },
       },
       en: {
-        judul: 'Learn the basics, then test yourself for real.',
-        ringkas: 'Lessons and mock exams for Indonesia’s 2026 civil service selection.',
+        judul: 'Study and practise for the civil service test in one place.',
+        ringkas: 'LulusCPNS has lessons and mock exams for Indonesia’s 2026 civil service selection, with a separate score for each part.',
         pembuka: 'A total score does not tell you what to study next. LulusCPNS splits your result into the three parts of the basic competency test, shows how far each one is from the passing grade and points you to the lessons you still need. The product itself is in Indonesian, like the exam.',
         fitur: {
           judul: 'What you get',
@@ -301,10 +301,10 @@ export const PRODUK: Rincian[] = [
 
 export const LAYANAN: Rincian[] = [
   {
-    kunci: 'technology', nama: 'SAIKI Technology', jenis: 'layanan', pose: 'kepang',
+    kunci: 'technology', nama: 'SAIKI Technology', jenis: 'layanan', pose: 'kode',
     isi: {
       id: {
-        judul: 'Sistem yang mengikuti cara tim kamu bekerja.',
+        judul: 'Aplikasi dan sistem yang mengikuti cara kerja tim kamu.',
         ringkas: 'Aplikasi khusus, software siap pakai bermerek kamu, dan integrasi antarsistem.',
         pembuka: 'Biasanya masalahnya sudah kelihatan sebelum kami datang: angka yang beda di dua file, persetujuan yang nyangkut di chat, laporan yang baru jadi setelah rapat selesai. Kami mulai dari situ, lalu membangun bagian yang paling menghemat waktu lebih dulu.',
         fitur: {
@@ -334,7 +334,7 @@ export const LAYANAN: Rincian[] = [
         meta: { title: 'SAIKI Technology: aplikasi dan sistem bisnis', description: 'Pembuatan aplikasi khusus, software white-label, digitalisasi proses, dan integrasi sistem untuk bisnis di Indonesia.' },
       },
       en: {
-        judul: 'Systems that follow the way your team works.',
+        judul: 'Apps and systems that follow the way your team works.',
         ringkas: 'Custom applications, ready-made software under your brand, and integrations.',
         pembuka: 'The problem is usually visible before we arrive: two files with different numbers, an approval stuck in a chat, a report that is ready after the meeting. We start there and build the part that saves the most time first.',
         fitur: {
@@ -366,10 +366,10 @@ export const LAYANAN: Rincian[] = [
     },
   },
   {
-    kunci: 'imagery', nama: 'SAIKI Imagery', jenis: 'layanan', pose: 'kembang',
+    kunci: 'imagery', nama: 'SAIKI Imagery', jenis: 'layanan', pose: 'mekar',
     isi: {
       id: {
-        judul: 'Brand yang dikenali sebelum namanya dibaca.',
+        judul: 'Identitas visual dan konten supaya brand kamu mudah dikenali.',
         ringkas: 'Identitas visual, strategi komunikasi, konten, dan kampanye.',
         pembuka: 'Logo yang bagus tetap sulit diingat kalau warnanya berubah di tiap postingan dan nada bicaranya ikut siapa yang sedang memegang akun. Kami menyusun aturannya, membuat bahannya, lalu memastikan tim kamu bisa memakainya sendiri.',
         fitur: {
@@ -399,7 +399,7 @@ export const LAYANAN: Rincian[] = [
         meta: { title: 'SAIKI Imagery: identitas brand dan kampanye', description: 'Identitas visual, strategi komunikasi, konten, dan kampanye untuk bisnis baru maupun brand yang ingin diperbarui.' },
       },
       en: {
-        judul: 'A brand people know before they read the name.',
+        judul: 'Visual identity and content that make your brand easy to recognise.',
         ringkas: 'Visual identity, communication strategy, content and campaigns.',
         pembuka: 'A good logo is still hard to remember when the colours change with every post and the tone depends on who holds the account. We write the rules, make the materials and check that your team can use them without us.',
         fitur: {
@@ -431,10 +431,10 @@ export const LAYANAN: Rincian[] = [
     },
   },
   {
-    kunci: 'consultancy', nama: 'SAIKI Consultancy', jenis: 'layanan', pose: 'urai',
+    kunci: 'consultancy', nama: 'SAIKI Consultancy', jenis: 'layanan', pose: 'tangga',
     isi: {
       id: {
-        judul: 'Urai dulu, baru tentukan langkah kariernya.',
+        judul: 'Pendampingan untuk menentukan arah karier dan mulai melamar.',
         ringkas: 'Pendampingan arah karier, persiapan melamar, dan personal brand.',
         pembuka: 'Bingung soal karier sering terasa seperti satu masalah besar. Setelah diurai, isinya beberapa pertanyaan yang bisa dijawab satu per satu: apa yang kamu kuasai, apa yang kamu cari, dan siapa yang membutuhkannya. Tiap sesi ditutup dengan langkah yang bisa kamu kerjakan minggu itu.',
         fitur: {
@@ -464,7 +464,7 @@ export const LAYANAN: Rincian[] = [
         meta: { title: 'SAIKI Consultancy: konsultasi arah karier', description: 'Pendampingan arah karier, CV, LinkedIn, interview, dan personal brand untuk lulusan baru sampai manajer. Obrolan pertama gratis.' },
       },
       en: {
-        judul: 'Untangle it first, then choose the next step.',
+        judul: 'Guidance for choosing a career direction and applying for jobs.',
         ringkas: 'Support with career direction, applications and your personal brand.',
         pembuka: 'A career question often feels like one big knot. Once untangled, it is a handful of smaller questions you can answer one at a time: what you are good at, what you want and who needs it. Every session ends with something you can do that same week.',
         fitur: {

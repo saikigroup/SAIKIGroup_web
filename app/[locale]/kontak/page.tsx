@@ -2,7 +2,7 @@ import type { Locale } from '@/lib/i18n';
 import { getPreselectedCategory } from '@/lib/inquiry-categories';
 import { generatePageMetadata } from '@/lib/metadata';
 import { teks } from '@/content/antarmuka';
-import { Judul, Tombol, WA } from '@/components/situs/Dasar';
+import { Babak, Gambar, Judul, Tombol, WA } from '@/components/situs/Dasar';
 import { FormKontak } from '@/components/situs/FormKontak';
 
 type Props = { params: Promise<{ locale: string }>; searchParams: Promise<{ product?: string | string[] }> };
@@ -14,12 +14,13 @@ export default async function Kontak({ params, searchParams }: Props) {
   const kategori = getPreselectedCategory((await searchParams).product);
   return (
     <div className="kontak">
-      <section className="kontak-kiri" data-pose="simpul" data-tempat="sudut">
+      <Babak nama="kontak-kiri" bebas>
         <div className="isi">
-          <Judul sebagai="h1" kelas="sedang">{t.kontak.judul}</Judul>
-          <p className="lead" data-muncul>{t.kontak.isi}</p>
+          <Judul sebagai="h1">{t.kontak.judul}</Judul>
+          <p className="lead">{t.kontak.isi}</p>
         </div>
-      </section>
+        <Gambar nama="amplop" />
+      </Babak>
       <section className="kontak-kanan" aria-label={t.kontak.form}>
         <FormKontak key={`${locale}:${kategori}`} locale={locale} kategori={kategori} />
         <div className="kontak-info">

@@ -16,9 +16,9 @@ export default async function Insights({ params }: Props) {
   const artikel = await getArticles(locale);
   return (
     <>
-      <Adegan pose="baris">
+      <Adegan pose="buku">
         <Judul sebagai="h1">{t.judul}</Judul>
-        <p className="lead" data-muncul>{t.isi}</p>
+        <p className="lead">{t.isi}</p>
       </Adegan>
       <Lembar>
         <ul className="proyek">{artikel.map((a) => <li key={a.slug}><Link href={`/${locale}/insights/${a.slug}`}><h2>{a.title}</h2><p>{a.excerpt}</p><p className="kecil">{a.category}, {a.date}, {a.readTime}</p></Link></li>)}</ul>

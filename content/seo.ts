@@ -21,12 +21,12 @@ export const seoData: SeoMap = {
   },
   home: {
     id: {
-      title: 'SAIKI Group | Studio kreatif: produk digital, brand, dan karier',
+      title: 'SAIKI Group | Software, brand, karier, dan produk digital',
       description: 'SAIKI membangun CargoGrid, JobSeek Studio, apick, dan LulusCPNS, serta mengerjakan identitas brand, sistem bisnis, dan arah karier untuk klien.',
       keywords: ['konsultansi karier', 'branding', 'teknologi', 'SAIKI Group', 'pengembangan bisnis', 'pemasaran digital', 'software development'],
     },
     en: {
-      title: 'SAIKI Group | Creative studio: digital products, brands and careers',
+      title: 'SAIKI Group | Software, brands, careers and digital products',
       description: 'SAIKI builds CargoGrid, JobSeek Studio, apick and LulusCPNS, and works with clients on brand identity, business systems and career direction.',
       keywords: ['career consultancy', 'branding', 'technology', 'SAIKI Group', 'business development', 'digital marketing', 'software development'],
     },
@@ -34,12 +34,12 @@ export const seoData: SeoMap = {
   about: {
     id: {
       title: 'Tentang SAIKI | Saiki artinya sekarang',
-      description: 'Cerita di balik nama SAIKI, kenapa kami memakai kain lurik, dan cara kami bekerja dengan klien.',
+      description: 'Cerita di balik nama SAIKI, kenapa logonya lima potong, dan cara kami bekerja dengan klien.',
       keywords: ['tentang SAIKI', 'profil perusahaan', 'ekosistem bisnis', 'konsultansi Indonesia'],
     },
     en: {
       title: 'About SAIKI | Saiki means now',
-      description: 'The story behind the SAIKI name, why we use lurik cloth and how we work with clients.',
+      description: 'The story behind the SAIKI name, why the logo has five pieces and how we work with clients.',
       keywords: ['about SAIKI', 'company profile', 'business ecosystem', 'Indonesia consultancy'],
     },
   },
