@@ -20,7 +20,7 @@ export const diafragma = (buka: number) => Array.from({ length: 5 }, (_, i) => {
 });
 
 /** Lambang SAIKI, dipecah menjadi lima. Ukurannya mengikuti LAMBANG_KOTAK. */
-export const LAMBANG_KOTAK = '74 5 220 392';
+export const LAMBANG_KOTAK = '10 5 280 390';
 export const LAMBANG = [
   'M92.83 309.88l9-13.44a98.2 98.2 0 0 1 14.71-178L114 78.08a137.49 137.49 0 0 0-34.12 251Z',
   'M143.44 8.85 120.34 36.35 131.52 210.71 162.76 150.6 167.22 34.65Z',

@@ -1,7 +1,7 @@
 /** Lambang SAIKI, lima potong, ikut warna teks. */
 export function Lambang() {
   return (
-    <svg viewBox="74 5 220 392" aria-hidden="true" className="lambang">
+    <svg viewBox="10 5 280 390" aria-hidden="true" className="lambang">
       <path d="M186.78 190.43 112.05 301.43 77.45 352.82 84.89 391.33 123.03 378.78 160.57 308.42 214.95 206.47Z" />
       <path opacity=".55" d="M143.44 8.85 120.34 36.35 131.52 210.71 162.76 150.6 167.22 34.65Z" />
       <path d="M233.08 62.95 202.94 73.24 131.54 210.71 154.02 223.19 239.32 93.43Z" />
