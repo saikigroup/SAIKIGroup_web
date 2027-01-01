@@ -1,7 +1,10 @@
 export const productCategories = [
-  { value: 'blastmail', label: 'BlastMail' },
-  { value: 'apick', label: 'apick' },
+  { value: 'cargogrid', label: 'CargoGrid' },
   { value: 'jobseek-studio', label: 'JobSeek Studio' },
+  { value: 'apick', label: 'apick' },
+  { value: 'luluscpns', label: 'LulusCPNS' },
+  // Tidak aktif lagi: disimpan supaya pesan dan tautan lama tetap terbaca, tidak tampil di formulir.
+  { value: 'blastmail', label: 'BlastMail' },
 ] as const;
 
 export const inquiryCategoryValues = [

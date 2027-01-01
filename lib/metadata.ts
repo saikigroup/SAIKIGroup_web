@@ -30,7 +30,7 @@ export async function generatePageMetadata(page: string, locale: Locale): Promis
   const ogImage = `${siteUrl}${config.global.ogImage || '/og-image.png'}`;
 
   return {
-    title: seo.title,
+    title: { absolute: seo.title },
     description: seo.description,
     keywords: seo.keywords,
     openGraph: {
@@ -60,6 +60,7 @@ export async function generatePageMetadata(page: string, locale: Locale): Promis
       languages: {
         'id': getPageUrl(page, 'id', siteUrl),
         'en': getPageUrl(page, 'en', siteUrl),
+        'x-default': getPageUrl(page, 'id', siteUrl),
       },
     },
     robots: {
