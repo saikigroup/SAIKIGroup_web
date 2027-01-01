@@ -1,11 +1,9 @@
-import { kotakSimbol, SIMBOL, type NamaSimbol } from './simbol';
-
 /**
  * Mesin lima potong. Satu untuk seluruh situs.
  *
  * Tiap bagian halaman (`[data-babak]`) menyediakan lima tempat (`[data-p="0".."4"]`) yang tata letaknya diatur CSS.
  * Lima potong yang sama pindah dari satu bagian ke bagian berikutnya, juga dari satu halaman ke halaman lain.
- * Kalau bagiannya punya `data-simbol`, potongannya singgah dulu menjadi gambar itu sebelum mengisi tempatnya.
+ * Potongannya langsung menuju tempat baru, tanpa bentuk perantara.
  * Setiap titik di tepi potongan punya pegas sendiri, jadi potongannya mencair saat berangkat dan memantul saat sampai.
  *
  * Aturannya satu gerakan tiap pindah bagian, lalu diam. Teks masuk (`.masuk`) setelah potongannya hampir sampai.
@@ -14,12 +12,11 @@ const N = 140; // jumlah titik per potong
 const PEGAS = 120, REDAM = 13, IKAT = 420; // kekakuan, redaman, dan ikatan antartitik
 const SUSUL = 0.05, SERET = 0.15; // jeda antarpotong dan jeda ujung belakang (detik)
 const LUNAK = 11, RIAK = 0.022; // seberapa bulat saat mencair, dan tinggi riaknya dibanding ukuran potongan
-const SINGGAH = 0.95; // lama potongannya menjadi gambar sebelum mengisi tempatnya (detik)
 const AMBANG = 1.25; // bagian berikutnya menang kalau tempatnya x 1,25 lebih banyak terlihat daripada bagian sekarang
 
 type Warna = [number, number, number];
 type Potong = { p: Float32Array; v: Float32Array; t: Float32Array; jeda: Float32Array; w: Warna; wt: Warna; isi: HTMLElement | null; geser: string; redam: number; cair: number; cairSampai: number; d: Float32Array };
-type Babak = { el: HTMLElement; tempat: HTMLElement[]; atas: number; bawah: number; bebas: boolean; simbol: NamaSimbol | null; pernah: boolean };
+type Babak = { el: HTMLElement; tempat: HTMLElement[]; atas: number; bawah: number; bebas: boolean;  };
 type Batas = { y: number; atas: Warna; bawah: Warna; o: Float32Array; v: Float32Array };
 
 const jepit = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -53,7 +50,7 @@ const tempat = (el: HTMLElement) => { const ada = [0, 1, 2, 3, 4].map((k) => el.
 export class MesinPotong {
   private g: CanvasRenderingContext2D; private babak: Babak[] = []; private potong: Potong[] = [];
   private aktif = -1; private raf = 0; private lalu = 0; private kini = 0; private W = 0; private H = 0; private tinggi = 0; private puncak = 0; private jangkar = -1e9; private Q = 1;
-  private gulirLalu = 0; private singgah = 0; private batas: Batas[] = []; private disentuh = false; private melaju = 0; private halus = 0; private jari: [number, number] | null = null; private jeda = 0; private hening = 0; private pembatal = new AbortController(); private amati: ResizeObserver;
+  private gulirLalu = 0; private batas: Batas[] = []; private disentuh = false; private melaju = 0; private halus = 0; private jari: [number, number] | null = null; private jeda = 0; private hening = 0; private pembatal = new AbortController(); private amati: ResizeObserver;
   private bentuk = new Map<string, number[][]>();
 
   constructor(private akar: HTMLElement, private kanvas: HTMLCanvasElement, private diam: boolean) {
@@ -75,8 +72,8 @@ export class MesinPotong {
   }
 
   private muat() {
-    this.babak = [...this.akar.querySelectorAll<HTMLElement>('[data-babak]')].map((el) => ({ el, tempat: tempat(el), atas: 0, bawah: 0, bebas: el.hasAttribute('data-bebas'), simbol: (el.dataset.simbol as NamaSimbol) || null, pernah: false })).filter((b) => b.tempat[0]);
-    this.aktif = -1; this.singgah = 0;
+    this.babak = [...this.akar.querySelectorAll<HTMLElement>('[data-babak]')].map((el) => ({ el, tempat: tempat(el), atas: 0, bawah: 0, bebas: el.hasAttribute('data-bebas') })).filter((b) => b.tempat[0]);
+    this.aktif = -1;
   }
 
   /** Halaman berganti. Potongan yang sama berangkat dari letaknya di layar menuju halaman baru. */
@@ -97,10 +94,10 @@ export class MesinPotong {
       this.kanvas.width = Math.round(W * this.Q); this.kanvas.height = Math.round(this.tinggi * this.Q); this.kanvas.style.height = `${this.tinggi}px`; this.jangkar = -1e9;
     }
     this.puncak = this.akar.getBoundingClientRect().top + scrollY;
-    for (const b of this.babak) { const k = b.tempat.map((e) => e.getBoundingClientRect()), o = scrollY - this.puncak; b.atas = Math.min(...k.map((x) => x.top)) + o; b.bawah = Math.max(...k.map((x) => x.bottom)) + o; }
+    for (const b of this.babak) { const k = b.tempat.map((e) => e.getBoundingClientRect()), o = scrollY - this.puncak; const s = b.el.getBoundingClientRect(); b.atas = Math.max(s.top, Math.min(...k.map((x) => x.top))) + o; b.bawah = Math.min(s.bottom, Math.max(...k.map((x) => x.bottom))) + o; }
     this.ukurBatas();
     if (!this.babak.length) { this.potong = []; this.kepala(); this.gambar(); return; }
-    if (this.aktif < 0) { this.aktif = this.cari(); if (this.potong.length) this.datang(); else this.mulai(); } else if (!this.singgah) this.tuju(false);
+    if (this.aktif < 0) { this.aktif = this.cari(); if (this.potong.length) this.datang(); else this.mulai(); } else this.tuju(false);
     this.pilih(); this.kepala(); this.bangun();
   }
 
@@ -112,14 +109,6 @@ export class MesinPotong {
       this.bentuk.set(d, titik);
     }
     return titik;
-  }
-
-  /** Gambar singgah, diletakkan di tengah kelima tempat. */
-  private gambarSinggah(b: Babak) {
-    const k = b.tempat.map((e) => e.getBoundingClientRect()), o = scrollY - this.puncak, x0 = Math.max(0, Math.min(...k.map((r) => r.left))), x1 = Math.min(this.W, Math.max(...k.map((r) => r.right))), y0 = Math.min(...k.map((r) => r.top)) + o, y1 = Math.max(...k.map((r) => r.bottom)) + o;
-    const [vx, vy, vw, vh] = kotakSimbol(b.simbol!).split(' ').map(Number), s = Math.min((x1 - x0) / vw, (y1 - y0) / vh), px = (x0 + x1 - vw * s) / 2, py = (y0 + y1 - vh * s) / 2;
-    if (Math.min(vw, vh) * s < Math.min(this.W, this.H) * 0.42) return null; // terlalu kecil untuk dibaca, langsung isi tempatnya saja
-    return SIMBOL[b.simbol!].map((d) => this.titik(d).map(([x, y]) => [px + (x - vx) * s, py + (y - vy) * s]));
   }
 
   /** Garis tepi satu tempat, dalam koordinat halaman. */
@@ -147,7 +136,7 @@ export class MesinPotong {
     });
     this.cat(); for (const q of this.potong) q.w = [...q.wt];
     this.potong.forEach((q, k) => { for (let i = 0; i < N; i++) q.jeda[i] = this.kini + 0.1 + k * 0.07; });
-    b.pernah = true; b.el.classList.add('masuk'); this.hadir(0);
+    b.el.classList.add('masuk'); this.hadir(0);
   }
 
   /** Warna potongan mengikuti `--isi` di tempatnya. */
@@ -161,17 +150,15 @@ export class MesinPotong {
 
   /** Potongan berangkat ke bagian yang baru aktif. */
   private datang() {
-    const b = this.babak[this.aktif]; for (const x of this.babak) if (x !== b) x.el.classList.remove('hadir', 'singgah');
-    const gambar = b.simbol && !b.pernah && !this.diam ? this.gambarSinggah(b) : null;
-    if (gambar) { this.singgah = this.kini + SINGGAH; b.el.classList.add('singgah'); this.tuju(true, gambar); clearTimeout(this.jeda); }
-    else { this.singgah = 0; this.tuju(true); this.hadir(480); }
-    b.pernah = true; clearTimeout(this.halus); this.halus = window.setTimeout(() => b.el.classList.add('masuk'), this.diam ? 0 : 320);
+    const b = this.babak[this.aktif]; for (const x of this.babak) if (x !== b) x.el.classList.remove('hadir');
+    this.tuju(true); this.hadir(480);
+    clearTimeout(this.halus); this.halus = window.setTimeout(() => b.el.classList.add('masuk'), this.diam ? 0 : 320);
   }
 
-  private tuju(lompat: boolean, gambar?: number[][][]) {
+  private tuju(lompat: boolean) {
     const b = this.babak[this.aktif]; if (!b) return;
     b.tempat.forEach((e, k) => {
-      const q = this.potong[k], t = jajarkan(ratakan(gambar?.[k] ?? this.garis(e)), q.t), a = kotak(q.p), z = kotak(t); q.t = t;
+      const q = this.potong[k], t = jajarkan(ratakan(this.garis(e)), q.t), a = kotak(q.p), z = kotak(t); q.t = t;
       // Potongan yang mengecil banyak tidak boleh memantul, karena bentuknya akan terbalik.
       q.redam = Math.max(a.w / z.w, a.h / z.h) > 1.5 ? 22 : REDAM;
       if (this.diam) { q.p.set(t); q.v.fill(0); return; }
@@ -302,7 +289,6 @@ export class MesinPotong {
   private bingkai(t: number) {
     const dt = jepit((t - this.lalu) / 1000, 0.001, 0.034); this.lalu = t; this.kini += dt; let ramai = false;
     const n = Math.max(1, Math.round(dt * 120)), h = dt / n;
-    if (this.singgah && this.kini > this.singgah) { const b = this.babak[this.aktif]; this.singgah = 0; b.el.classList.remove('singgah'); this.tuju(true); this.hadir(420); }
     for (const b of this.batas) for (let s = 0; s < n; s++) for (let i = 1; i < 12; i++) {
       if (!b.o[i] && !b.v[i]) continue;
       b.v[i] += (-90 * b.o[i] - 13 * b.v[i] + 260 * (b.o[i - 1] + b.o[i + 1] - 2 * b.o[i])) * h; b.o[i] += b.v[i] * h; if (Math.abs(b.o[i]) + Math.abs(b.v[i]) > 0.4) ramai = true; else b.o[i] = b.v[i] = 0;
@@ -324,7 +310,6 @@ export class MesinPotong {
       const siap = q.isi && this.babak[this.aktif]?.el.classList.contains('hadir'), g = siap && Math.hypot(gx, gy) / N > 0.3 ? `translate(${(gx / N).toFixed(1)}px,${(gy / N).toFixed(1)}px)` : '';
       if (q.isi && g !== q.geser) { q.isi.style.transform = g; q.geser = g; }
     }
-    if (this.singgah) ramai = true;
     if (!ramai) for (const q of this.potong) { q.p.set(q.t); q.v.fill(0); q.cair = 0; }
     this.gambar(); this.raf = 0; if (ramai) { const l = this.lalu; this.bangun(); this.lalu = l; }
   }

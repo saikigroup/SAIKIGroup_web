@@ -2,7 +2,7 @@ import { diafragma, HURUF, LAMBANG, LAMBANG_KOTAK } from './bentuk';
 
 /**
  * Gambar yang disusun dari lima potong, dalam kotak 1000 x 1000. Potongan kelima memakai warna aksen dan digambar paling atas.
- * Dipakai di layar pertama tiap halaman, dan sebagai bentuk singgah sebelum potongannya menjadi isi bagian.
+ * Dipakai di layar pertama tiap halaman.
  */
 type Titik = [number, number];
 const jalur = (p: number[][]) => 'M' + p.map(([x, y]) => `${Math.round(x)} ${Math.round(y)}`).join('L') + 'Z';

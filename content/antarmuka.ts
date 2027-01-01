@@ -2,7 +2,7 @@ import type { Locale } from '@/lib/i18n';
 
 /** Teks antarmuka dan halaman umum. Kedua bahasa memakai susunan yang sama. */
 const id = {
-  nav: { produk: 'Produk', layanan: 'Layanan', proyek: 'Proyek', insights: 'Insights', tentang: 'Tentang', kontak: 'Kontak' },
+  nav: { beranda: 'Beranda', produk: 'Produk', layanan: 'Layanan', proyek: 'Proyek', insights: 'Insights', tentang: 'Tentang', kontak: 'Kontak' },
   lewati: 'Langsung ke isi', menu: 'Menu', tutup: 'Tutup', keBeranda: 'SAIKI, ke beranda', bahasaLain: 'English', bahasaPendek: 'EN',
   cari: 'Cari', cariPetunjuk: 'Cari halaman atau artikel', cariKosong: 'Tidak ada yang cocok. Coba kata lain.',
   jam: 'Ganti suasana pagi, siang, sore, atau malam', waktu: { pagi: 'Pagi', siang: 'Siang', sore: 'Sore', malam: 'Malam' },
@@ -49,7 +49,7 @@ const id = {
 };
 type Teks = typeof id;
 const en: Teks = {
-  nav: { produk: 'Products', layanan: 'Services', proyek: 'Projects', insights: 'Insights', tentang: 'About', kontak: 'Contact' },
+  nav: { beranda: 'Home', produk: 'Products', layanan: 'Services', proyek: 'Projects', insights: 'Insights', tentang: 'About', kontak: 'Contact' },
   lewati: 'Skip to content', menu: 'Menu', tutup: 'Close', keBeranda: 'SAIKI, back to home', bahasaLain: 'Bahasa Indonesia', bahasaPendek: 'ID',
   cari: 'Search', cariPetunjuk: 'Search pages or articles', cariKosong: 'Nothing matches. Try another word.',
   jam: 'Switch between morning, noon, sunset and night', waktu: { pagi: 'Morning', siang: 'Noon', sore: 'Sunset', malam: 'Night' },

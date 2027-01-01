@@ -7,8 +7,8 @@ import { teks } from '@/content/antarmuka';
 import type { Rincian } from '@/content/rincian';
 
 /** Satu bagian dengan lima tempat untuk lima potong. `satu` berarti tingginya dikunci satu layar. */
-export function Babak({ nama, simbol, bebas, satu, kelas = '', children }: { nama: string; simbol?: NamaSimbol; bebas?: boolean; satu?: boolean; kelas?: string; children: ReactNode }) {
-  return <section className={`babak ${nama} ${kelas}`} data-babak={nama} data-simbol={simbol} data-bebas={bebas || undefined} data-satu={satu || undefined}>{children}</section>;
+export function Babak({ nama, bebas, satu, kelas = '', children }: { nama: string; bebas?: boolean; satu?: boolean; kelas?: string; children: ReactNode }) {
+  return <section className={`babak ${nama} ${kelas}`} data-babak={nama} data-bebas={bebas || undefined} data-satu={satu || undefined}>{children}</section>;
 }
 
 /** Garis tepi bentuk yang bukan kotak. */
@@ -48,8 +48,10 @@ const LOGO: Record<string, [string, number, number]> = {
   cargogrid: ['/images/potong/cargogrid.svg', 300, 225], 'jobseek-studio': ['/images/potong/jobseek-studio.svg', 910, 860], apick: ['/images/potong/apick.svg', 196, 57], luluscpns: ['/images/potong/luluscpns.svg', 500, 400],
   technology: ['/brand/saiki-technology-white-01.svg', 360, 50], imagery: ['/brand/SAIKI-IMAGERY-WHITE-01.svg', 290, 50], consultancy: ['/brand/saiki-consultancy-white-01.svg', 375, 50],
 };
-export const Logo = ({ r }: { r: Pick<Rincian, 'kunci' | 'nama'> }) => {
-  const [src, width, height] = LOGO[r.kunci];
+/** Warna logo asli, untuk latar terang di halaman detail produk. */
+const ASLI: Record<string, string> = { cargogrid: '/images/products/cargogrid_vertical.svg', apick: '/images/potong/apick-asli.svg' };
+export const Logo = ({ r, asli }: { r: Pick<Rincian, 'kunci' | 'nama'>; asli?: boolean }) => {
+  const [bawaan, width, height] = LOGO[r.kunci], src = (asli && ASLI[r.kunci]) || bawaan;
   // eslint-disable-next-line @next/next/no-img-element
   return <img className={`logo logo-${r.kunci}`} src={src} width={width} height={height} alt={r.nama} />;
 };

@@ -11,7 +11,7 @@ import { Pencarian } from './Pencarian';
 import { tanpaPotong } from '@/lib/jalur';
 
 const URUT = ['pagi', 'siang', 'sore', 'malam'] as const;
-const TAUTAN = [['produk', 'products'], ['layanan', 'services'], ['proyek', 'projects'], ['insights', 'insights'], ['tentang', 'about']] as const;
+const TAUTAN = [['beranda', 'home'], ['tentang', 'about'], ['produk', 'products'], ['layanan', 'services'], ['proyek', 'projects'], ['insights', 'insights']] as const;
 
 export function Kepala({ locale }: { locale: Locale }) {
   const jalur = usePathname();
@@ -26,7 +26,7 @@ function Isi({ locale, jalur }: { locale: Locale; jalur: string }) {
   const bahasa = (
     <Link className="tautan bahasa" href={switchLocale(jalur, lain)} hrefLang={lain} lang={lain} aria-label={t.bahasaLain} onClick={() => analytics.languageSwitch(locale, lain)}>{t.bahasaPendek}</Link>
   );
-  const daftar = TAUTAN.map(([k, r]) => <li key={k}><Link className="tautan" href={getLocalizedPath(r, locale)}>{t.nav[k]}</Link></li>);
+  const daftar = TAUTAN.map(([k, r]) => <li key={k}><Link className="tautan" href={getLocalizedPath(r, locale)} aria-current={jalur === getLocalizedPath(r, locale) ? 'page' : undefined}>{t.nav[k]}</Link></li>);
 
   return (
     <header className="kepala">

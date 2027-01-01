@@ -8,7 +8,7 @@ import { Adegan, Ajakan, Babak, Judul, Lembar, Logo, Tombol } from './Dasar';
 import { Coba } from './Coba';
 
 /** Halaman detail satu produk atau satu layanan. */
-export function Rincian({ data, locale }: { data: Data; locale: Locale }) {
+export function Rincian({ data, locale, huruf = '' }: { data: Data; locale: Locale; huruf?: string }) {
   const t = teks(locale), i = data.isi[locale];
   const saudara = data.jenis === 'produk' ? PRODUK : LAYANAN;
   const berikut = saudara[(saudara.indexOf(data) + 1) % saudara.length];
@@ -21,11 +21,11 @@ export function Rincian({ data, locale }: { data: Data; locale: Locale }) {
   ];
 
   return (
-    <div className={`halaman-rincian warna ${data.kunci}`}>
+    <div className={`halaman-rincian warna ${data.kunci} ${data.jenis} ${huruf}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(schema)} />
       <Adegan pose={data.pose}>
         <p className="asal"><Link href={getLocalizedPath(data.jenis === 'produk' ? 'products' : 'services', locale)}>{t.nav[data.jenis]}</Link><span aria-hidden="true">/</span>{data.nama}</p>
-        <Logo r={data} />
+        <Logo r={data} asli={data.jenis === 'produk'} />
         <Judul sebagai="h1">{i.judul}</Judul>
         <p className="lead">{i.ringkas}</p>
         <div className="aksi">
@@ -38,13 +38,13 @@ export function Rincian({ data, locale }: { data: Data; locale: Locale }) {
         {data.jenis === 'produk' && <Coba kunci={data.kunci} t={t.coba} />}
         <section className="bagian">
           <h2>{i.fitur.judul}</h2>
-          <dl className="fitur">{i.fitur.butir.map((b) => <div key={b.judul}><dt>{b.judul}</dt><dd>{b.isi}</dd></div>)}</dl>
+          <dl className="fitur besar">{i.fitur.butir.map((b) => <div key={b.judul}><dt>{b.judul}</dt><dd>{b.isi}</dd></div>)}</dl>
         </section>
       </Lembar>
-      <Babak nama="alur">
+      <Babak nama="alur" kelas="blok">
         <Judul>{i.alur.judul}</Judul>
         <ol className="undak">
-          {i.alur.langkah.slice(0, 4).map((b, k) => <li key={b.judul} className="p" data-p={k}><div className="dalam"><h3>{b.judul}</h3><p>{b.isi}</p></div></li>)}
+          {i.alur.langkah.slice(0, 4).map((b, k) => <li key={b.judul} className="p" data-p={k}><div className="dalam"><div><h3>{b.judul}</h3><p>{b.isi}</p></div><b aria-hidden="true">{k + 1}</b></div></li>)}
           <li className="ajak"><Link className="p" data-p="4" href={kontak}><span className="dalam"><strong>{t.rincian.bahas}</strong></span></Link></li>
         </ol>
       </Babak>
