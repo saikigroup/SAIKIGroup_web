@@ -357,6 +357,6 @@ export class MesinPotong {
       for (let i = 1; i < 12; i++) g.quadraticCurveTo(X(i), b.y - jepit(b.o[i], -90, 90), (X(i) + X(i + 1)) / 2, b.y - jepit((b.o[i] + b.o[i + 1]) / 2, -90, 90));
       g.lineTo(this.W, b.y); g.closePath(); g.fill();
     }
-    for (const q of this.potong) { const k = kotak(q.p); if (k.w < 8 || k.h < 8) continue; g.fillStyle = `rgb(${q.w.map(Math.round).join()})`; this.cairkan(q); g.beginPath(); g.moveTo(q.d[0], q.d[1]); for (let i = 1; i < N; i++) g.lineTo(q.d[i * 2], q.d[i * 2 + 1]); g.closePath(); g.fill(); }
+    for (const q of this.potong) { const k = kotak(q.p); if (k.w < 8 || k.h < 8) continue; g.fillStyle = `rgb(${q.w.map(Math.round).join()})`; this.cairkan(q); g.beginPath(); g.moveTo(q.d[0], q.d[1]); for (let i = 1; i < N; i++) g.lineTo(q.d[i * 2], q.d[i * 2 + 1]); g.closePath(); g.fill(); g.strokeStyle = g.fillStyle; g.lineWidth = 1; g.stroke(); } // garis tipis menutup sambungan lubang huruf A
   }
 }
